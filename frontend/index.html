@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mango Leaf Lab</title>
+</head>
+<body>
+  <main>
+    <h1>Mango Leaf Lab</h1>
+    <p id="status" role="status">Not signed in.</p>
+
+    <div>
+      <button id="signup">Sign Up</button>
+      <button id="signin">Sign In</button>
+      <button id="signout" hidden>Sign Out</button>
+    </div>
+
+    <section id="private-panel" hidden>
+      <h2>Upload a Mango Leaf</h2>
+
+      <form id="upload-form">
+        <input
+          id="image"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          required
+        >
+        <button type="submit">Upload Image</button>
+      </form>
+
+      <h2>Prediction History</h2>
+      <button id="history">Refresh History</button>
+      <pre id="results"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

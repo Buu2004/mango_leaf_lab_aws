@@ -1,18 +1,25 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
 
-# Other files and folders
-.settings/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+.aws-sam/
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+.env
+.env.*
+!.env.example
+
+weight/
+*.h5
+*.keras
+
+node_modules/
+dist/
+build/
+
+.vscode/
+.idea/
+worker-source.zip
+20211231_123105.jpg
+mango-leaf-disease-dataset/

@@ -1,0 +1,44 @@
+Mango Leaf Lab / Scientific Frontend — Deployment Checklist
+
+This folder is a separate candidate UI and does NOT replace existing frontend files.
+
+LOCAL VISUAL PREVIEW
+  cd <unpacked-folder>
+  python -m http.server 8001
+  Open http://localhost:8001/
+
+BEFORE AUTHENTICATED TESTING
+  Cognito domain and public app client ID have been copied from the existing
+  frontend/config.js. Do not copy or embed Cognito client secrets.
+  Existing frontend and backend API shapes may differ. Compare the new app.js
+  POST /predictions, GET /predictions and GET /predictions/{id} handling
+  with your known-working frontend/app.js before production deployment.
+
+PUBLIC HOSTING
+  Hosting proposal: existing website bucket (private) -> CloudFront (OAC) -> HTTPS domain.
+  infra/frontend-hosting.yaml is a starter template, not yet applied.
+  IMPORTANT: Check whether the existing website bucket policy is managed by the
+  main CloudFormation stack before deploying a separate AWS::S3::BucketPolicy.
+  Do NOT execute the template if another stack owns that policy; integrate the
+  policy change into the owner stack instead.
+  Use CloudFront /callback/index.html as the exact OAuth redirect URI.
+  Register that callback and CloudFront root logout URL with Cognito while retaining localhost callbacks.
+  Update API Gateway HTTP API CORS allowed origins for the CloudFront domain.
+  Update S3 data bucket CORS allowed origins for the CloudFront domain.
+  Keep CloudFront cache duration low for config.js and auth.js as those change during deployment.
+  Do not open the uploaded-images S3 bucket publicly.
+  Do not enable automatic SQS inference during a frontend-only test unless intended.
+
+NOTES
+  Web fonts currently use Google Fonts; fallback fonts are provided.
+  The interface presents model output scores, NOT medical/clinical certainty.
+  AWS hosting can incur costs depending on usage and plan; check billing.
+
+2026-11-22 INTEGRATION
+  The provided config.js is configured with the existing public Cognito app client ID.
+  Authentication has NOT been end-to-end tested in the new frontend.
+  The CloudFront template uses PriceClass_100 and managed CachingDisabled while testing.
+  This can increase S3 origin reads; review cache policy later.
+  Verify bucket has no existing bucket policy before applying this template.
+  Recheck frontend request/response fields against the working original app.js.
+  SQS mapping is disabled by default, so uploads will not be processed automatically.

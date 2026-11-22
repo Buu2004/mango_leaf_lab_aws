@@ -1,0 +1,21 @@
+
+version: 0.2
+
+phases:
+  pre_build:
+    on-failure: ABORT
+    commands:
+      - 'REGISTRY="${ECR_IMAGE_URI%%/*}"'
+      - 'aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin "$REGISTRY"'
+
+  build:
+    on-failure: ABORT
+    commands:
+      - 'docker build --platform linux/amd64 --file backend/worker/Dockerfile --tag "${ECR_IMAGE_URI}:step8-6" .'
+      - 'docker run --rm --entrypoint python "${ECR_IMAGE_URI}:step8-6" -c "import tensorflow as tf; from ml.model import build_model; model = build_model(); assert model.output_shape == (None, 8); print(tf.__version__, model.output_shape)"'
+
+  post_build:
+    on-failure: ABORT
+    commands:
+      - 'test "$CODEBUILD_BUILD_SUCCEEDING" = "1"'
+      - 'docker push "${ECR_IMAGE_URI}:step8-6"'

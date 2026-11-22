@@ -1,0 +1,146 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Mango Leaf Lab remote inference worker build infrastructure
+
+Parameters:
+  SourceBucketName:
+    Type: String
+    Description: Existing private S3 bucket containing the source archive
+
+  SourceObjectKey:
+    Type: String
+    Default: build/worker-source.zip
+
+Resources:
+  WorkerRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: mango-leaf-lab-worker
+      ImageTagMutability: MUTABLE
+      EncryptionConfiguration:
+        EncryptionType: AES256
+      LifecyclePolicy:
+        LifecyclePolicyText: |
+          {
+            "rules": [
+              {
+                "rulePriority": 1,
+                "description": "Expire untagged images after seven days",
+                "selection": {
+                  "tagStatus": "untagged",
+                  "countType": "sinceImagePushed",
+                  "countUnit": "days",
+                  "countNumber": 7
+                },
+                "action": {
+                  "type": "expire"
+                }
+              }
+            ]
+          }
+
+  BuildLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/codebuild/${AWS::StackName}'
+      RetentionInDays: 7
+
+  BuildServiceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: codebuild.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: WorkerBuildPermissions
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: ReadBuildSource
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:GetObjectVersion
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${SourceBucketName}/${SourceObjectKey}'
+
+              - Sid: ReadSourceBucketLocation
+                Effect: Allow
+                Action:
+                  - s3:GetBucketLocation
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${SourceBucketName}'
+
+              - Sid: AuthenticateECR
+                Effect: Allow
+                Action:
+                  - ecr:GetAuthorizationToken
+                Resource: '*'
+
+              - Sid: PushWorkerImage
+                Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:CompleteLayerUpload
+                  - ecr:InitiateLayerUpload
+                  - ecr:PutImage
+                  - ecr:UploadLayerPart
+                Resource: !GetAtt WorkerRepository.Arn
+
+              - Sid: WriteBuildLogs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/codebuild/${AWS::StackName}:*'
+
+  WorkerBuildProject:
+    Type: AWS::CodeBuild::Project
+    Properties:
+      Name: !Ref AWS::StackName
+      Description: Build the Python 3.14 TensorFlow inference worker
+      ServiceRole: !GetAtt BuildServiceRole.Arn
+      ConcurrentBuildLimit: 1
+      TimeoutInMinutes: 30
+      QueuedTimeoutInMinutes: 30
+
+      Source:
+        Type: S3
+        Location: !Sub '${SourceBucketName}/${SourceObjectKey}'
+        BuildSpec: buildspec.yml
+
+      Artifacts:
+        Type: NO_ARTIFACTS
+
+      Environment:
+        Type: LINUX_CONTAINER
+        ComputeType: BUILD_GENERAL1_SMALL
+        Image: aws/codebuild/standard:7.0
+        PrivilegedMode: true
+        EnvironmentVariables:
+          - Name: ECR_IMAGE_URI
+            Type: PLAINTEXT
+            Value: !GetAtt WorkerRepository.RepositoryUri
+
+      LogsConfig:
+        CloudWatchLogs:
+          Status: ENABLED
+          GroupName: !Ref BuildLogGroup
+
+Outputs:
+  WorkerRepositoryName:
+    Value: !Ref WorkerRepository
+
+  WorkerRepositoryUri:
+    Value: !GetAtt WorkerRepository.RepositoryUri
+
+  CodeBuildProjectName:
+    Value: !Ref WorkerBuildProject
+
+  BuildLogGroupName:
+    Value: !Ref BuildLogGroup
+
+  SourceArchive:
+    Value: !Sub 's3://${SourceBucketName}/${SourceObjectKey}'
