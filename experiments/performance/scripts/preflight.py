@@ -48,23 +48,12 @@ def queue_snapshot(sqs, name):
         return {"name": name, "error": error.response["Error"]["Code"]}
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--run-id", required=True)
-    parser.add_argument(
-        "--phase",
-        choices=["before", "after", "snapshot"],
-        default="snapshot",
-    )
-    parser.add_argument("--expect-memory", type=int)
-    parser.add_argument(
-        "--expect-digest",
-        help="Approved worker image digest, e.g. sha256:abc...",
-    )
-    add_aws_args(parser)
-    args = parser.parse_args()
+def check_environment(session, run_id, phase, expect_memory=None, expect_digest=None):
+    """Snapshot the worker, mapping and queues; save JSON; return (checks, path).
 
-    session = aws_session(args)
+    checks is a list of (level, message) with level PASS / WARN / FAIL / INFO.
+    phase "before"/"after" require the SQS mapping to be Disabled.
+    """
     lam = session.client("lambda")
     sqs = session.client("sqs")
 
@@ -89,10 +78,10 @@ def main() -> None:
     )["EventSourceMappings"]
 
     snapshot = {
-        "run_id": args.run_id,
-        "phase": args.phase,
+        "run_id": run_id,
+        "phase": phase,
         "taken_at_utc": iso_utc(taken_at),
-        "region": args.region,
+        "region": session.region_name,
         "function": {
             "name": config["FunctionName"],
             "memory_mb": config["MemorySize"],
@@ -102,6 +91,7 @@ def main() -> None:
             "state": config.get("State"),
             "last_update_status": config.get("LastUpdateStatus"),
             "last_modified": config.get("LastModified"),
+            "description": config.get("Description", ""),
             "ephemeral_storage_mb": config.get("EphemeralStorage", {}).get("Size"),
             "environment_keys": sorted(
                 config.get("Environment", {}).get("Variables", {})
@@ -132,13 +122,13 @@ def main() -> None:
     function = snapshot["function"]
     check("FAIL", function["last_update_status"] == "Successful",
           f"LastUpdateStatus = {function['last_update_status']}")
-    if args.expect_memory:
-        check("FAIL", function["memory_mb"] == args.expect_memory,
-              f"MemorySize = {function['memory_mb']} (expected {args.expect_memory})")
+    if expect_memory:
+        check("FAIL", function["memory_mb"] == expect_memory,
+              f"MemorySize = {function['memory_mb']} (expected {expect_memory})")
     else:
         checks.append(("INFO", f"MemorySize = {function['memory_mb']}"))
-    if args.expect_digest:
-        check("FAIL", digest == args.expect_digest,
+    if expect_digest:
+        check("FAIL", digest == expect_digest,
               f"Image digest = {digest or 'unknown'}")
     else:
         checks.append(("INFO", f"Image digest = {digest or 'unknown'}"))
@@ -149,7 +139,7 @@ def main() -> None:
 
     check("FAIL", len(mappings) == 1, f"{len(mappings)} SQS mapping(s) found")
     for item in snapshot["mappings"]:
-        if args.phase in ("before", "after"):
+        if phase in ("before", "after"):
             check("FAIL", item["state"] == "Disabled",
                   f"Mapping {item['uuid'][:8]} state = {item['state']}")
         else:
@@ -181,14 +171,39 @@ def main() -> None:
 
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     stamp = taken_at.strftime("%Y%m%dT%H%M%SZ")
-    out = CONFIG_DIR / f"{args.run_id}_{args.phase}_{stamp}.json"
+    out = CONFIG_DIR / f"{run_id}_{phase}_{stamp}.json"
     out.write_text(json.dumps(snapshot, indent=2), encoding="utf-8")
+    return checks, out, digest
 
+
+def print_checks(checks, out) -> bool:
     for level, message in checks:
         print(f"[{level:4}] {message}")
     print(f"Saved {out}")
+    return not any(level == "FAIL" for level, _ in checks)
 
-    if any(level == "FAIL" for level, _ in checks):
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--run-id", required=True)
+    parser.add_argument(
+        "--phase",
+        choices=["before", "after", "snapshot"],
+        default="snapshot",
+    )
+    parser.add_argument("--expect-memory", type=int)
+    parser.add_argument(
+        "--expect-digest",
+        help="Approved worker image digest, e.g. sha256:abc...",
+    )
+    add_aws_args(parser)
+    args = parser.parse_args()
+
+    checks, out, _ = check_environment(
+        aws_session(args), args.run_id, args.phase,
+        args.expect_memory, args.expect_digest,
+    )
+    if not print_checks(checks, out):
         raise SystemExit(1)
 
 

@@ -2,3 +2,4 @@
 # Only results/dataset_manifest.csv (checksums) is committed.
 pictures_archive/
 dataset/
+local_site/

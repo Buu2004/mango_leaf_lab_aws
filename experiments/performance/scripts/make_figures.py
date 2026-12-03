@@ -24,6 +24,7 @@ from common import FIGURES_DIR, RESULTS_DIR
 
 BLUE = "#257de0"
 ORANGE = "#f47230"
+AQUA = "#00b894"
 TEXT = "#191919"
 TEXT_2 = "#666666"
 GRID = "#e6e6e6"
@@ -129,6 +130,7 @@ def cold_vs_warm(runs, summary):
         cold = rows[rows["cold_classification"] == "cold"]
         cold_handler = num(cold["duration_ms"]) / 1000
         cold_init = (num(cold["init_ms"]) / 1000).fillna(0)
+        cold_timeout = (num(cold["init_timeout_ms"]) / 1000).fillna(0)
 
         warm_x, cold_x = x[i] - width / 2 - gap / 2, x[i] + width / 2 + gap / 2
         if len(warm):
@@ -136,20 +138,26 @@ def cold_vs_warm(runs, summary):
             ax.text(warm_x, warm.median(), f"warm\nn={len(warm)}", ha="center",
                     va="bottom", fontsize=8, color=TEXT_2)
         if len(cold):
+            timeout_mean = cold_timeout.mean()
             init_mean, handler_mean = cold_init.mean(), cold_handler.mean()
-            ax.bar(cold_x, init_mean, width, color=ORANGE, zorder=3)
-            ax.bar(cold_x, handler_mean, width, bottom=init_mean, color=BLUE,
-                   edgecolor="white", linewidth=1.5, zorder=3)
-            ax.text(cold_x, init_mean + handler_mean, f"cold\nn={len(cold)}",
-                    ha="center", va="bottom", fontsize=8, color=TEXT_2)
+            bottom = 0.0
+            for value, color in ((timeout_mean, AQUA), (init_mean, ORANGE), (handler_mean, BLUE)):
+                if value > 0:
+                    ax.bar(cold_x, value, width, bottom=bottom, color=color,
+                           edgecolor="white", linewidth=1.5, zorder=3)
+                    bottom += value
+            n_timeout = int((cold_timeout > 0).sum())
+            label = f"cold\nn={len(cold)}" + (f"\n{n_timeout} init timeout" if n_timeout else "")
+            ax.text(cold_x, bottom, label, ha="center", va="bottom", fontsize=8, color=TEXT_2)
         if not len(warm) and not len(cold):
             ax.annotate("no completed\ninvocations", (x[i], 0), xytext=(0, 8),
                         textcoords="offset points", ha="center", va="bottom",
                         fontsize=8, color=TEXT)
 
     handles = [
-        Patch(color=BLUE, label="Handler duration (cold: includes model load)"),
+        Patch(color=BLUE, label="Handler duration (cold: incl. model load, and re-run init after a timeout)"),
         Patch(color=ORANGE, label="Platform init duration"),
+        Patch(color=AQUA, label="Timed-out init attempt (10 s limit)"),
     ]
     ax.set_xticks(x, [str(m) for m in memories])
     ax.set_xlabel("Lambda memory (MB)")

@@ -150,10 +150,12 @@ def parse_event(row):
             detail = f"timeout_s={found.group(1)}"
         elif kind == "init_report":
             duration = re.search(r"Init Duration: ([\d.]+) ms", body)
+            phase = re.search(r"Phase: (\w+)", body)
             status = re.search(r"Status: (\w+)", body)
             detail = ";".join(
                 part for part in (
                     f"init_ms={duration.group(1)}" if duration else "",
+                    f"phase={phase.group(1)}" if phase else "",
                     f"status={status.group(1)}" if status else "",
                 ) if part
             )

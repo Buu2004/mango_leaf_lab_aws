@@ -11,8 +11,11 @@ for every run whose `include` column is not "no", then writes:
 
 Cold/warm classification (an invocation, not an image, is cold or warm):
     cold     REPORT carries an Init Duration                (evidence: init_duration)
-    cold     first invocation in a log stream created during the run, without a
-             separate Init Duration, e.g. a suppressed init (first_in_new_stream)
+    cold     the stream logged an INIT_REPORT with Status: timeout, i.e. the
+             init phase hit Lambda's 10 s limit and was re-run inside the
+             invocation (suppressed init)                    (init_timeout)
+    cold     first invocation in a log stream created during the run, without
+             any init evidence                               (first_in_new_stream)
     cold     first invocation after a timeout/crash reset in the same stream
                                                             (after_env_reset)
     warm     a later invocation in the same log stream      (later_in_stream)
@@ -20,6 +23,12 @@ Cold/warm classification (an invocation, not an image, is cold or warm):
 
 Latency columns in memory_summary.csv (mean/p50/p95) use WARM, COMPLETED
 invocations only. Cold invocations are summarised in separate columns.
+
+For a cold invocation, cold_total_ms = init_timeout_ms + init_ms + duration_ms
+approximates the time the execution environment spent before the result
+existed: a timed-out init attempt (not part of duration), a completed
+platform init, and the handler duration (which, after a timed-out init,
+also contains the re-run of the init code).
 """
 
 import csv
@@ -38,13 +47,17 @@ from common import (
 )
 
 STREAM_GRACE = timedelta(minutes=2)
+# A prediction counts as completed in a run only if it finished before the
+# run's end_utc (+ grace). Later completions (e.g. from --drain) do not count.
+COMPLETION_GRACE = timedelta(minutes=2)
 
 RUN_COLUMNS = [
     "run_id", "memory_mb", "git_sha", "image_id", "prediction_id",
     "lambda_request_id", "cold_classification", "duration_ms", "init_ms",
     "billed_ms", "max_memory_mb", "status",
     # extra columns
-    "timestamp_utc", "log_stream", "cold_evidence", "gb_seconds",
+    "timestamp_utc", "log_stream", "cold_evidence", "init_status",
+    "init_timeout_ms", "cold_total_ms", "gb_seconds",
     "e2e_ms", "md5_match", "error_type",
 ]
 
@@ -53,8 +66,9 @@ SUMMARY_COLUMNS = [
     "mean_latency_ms", "p50_ms", "p95_ms", "peak_memory_mb",
     "gb_seconds_per_success",
     # extra columns
-    "n_warm", "n_cold", "n_unknown", "cold_mean_duration_ms",
-    "cold_mean_init_ms", "model_load_est_ms", "e2e_p50_ms", "e2e_p95_ms",
+    "n_warm", "n_cold", "n_unknown", "n_init_timeouts", "cold_mean_duration_ms",
+    "cold_mean_init_ms", "cold_mean_total_ms", "model_load_est_ms",
+    "e2e_p50_ms", "e2e_p95_ms",
     "n_timeouts", "n_oom", "n_errors", "headroom_pct", "runs",
 ]
 
@@ -76,8 +90,23 @@ def to_time(value):
     return parse_utc(value) if value else None
 
 
+def init_attempts(events):
+    """Timed-out init attempts per log stream, from INIT_REPORT lines."""
+    attempts = {}
+    if events.empty:
+        return attempts
+    for row in events[events["kind"] == "init_report"].itertuples():
+        fields = dict(
+            part.split("=", 1) for part in (row.detail or "").split(";") if "=" in part
+        )
+        if fields.get("status") == "timeout":
+            attempts.setdefault(row.log_stream, []).append(to_float(fields.get("init_ms")))
+    return attempts
+
+
 def classify_invocations(reports, events, streams, run_start):
     reports = reports.copy()
+    timed_out = init_attempts(events)
     reports["ts"] = reports["timestamp_utc"].map(to_time)
     reports = reports.sort_values("ts").reset_index(drop=True)
 
@@ -99,12 +128,22 @@ def classify_invocations(reports, events, streams, run_start):
     for row in reports.itertuples():
         status_of[row.request_id] = invocation_failure(row, failed_requests, events)
 
-    classes, evidence = [], []
+    classes, evidence, init_status, init_timeout = [], [], [], []
     previous_in_stream = {}
     for row in reports.itertuples():
         before = previous_in_stream.get(row.log_stream)
+        attempts = timed_out.get(row.log_stream, []) if before is None else []
+        init_timeout.append(sum(attempts) if attempts else math.nan)
+        if not math.isnan(to_float(row.init_ms)):
+            init_status.append("timeout_then_ok" if attempts else "ok")
+        elif attempts:
+            init_status.append("timeout")
+        else:
+            init_status.append("")
         if not math.isnan(to_float(row.init_ms)):
             label, why = "cold", "init_duration"
+        elif attempts:
+            label, why = "cold", "init_timeout"
         elif before is not None:
             if status_of.get(before) in ("TIMEOUT", "OOM", "CRASH"):
                 label, why = "cold", "after_env_reset"
@@ -122,6 +161,8 @@ def classify_invocations(reports, events, streams, run_start):
 
     reports["cold_classification"] = classes
     reports["cold_evidence"] = evidence
+    reports["init_status"] = init_status
+    reports["init_timeout_ms"] = init_timeout
     reports["failure"] = reports["request_id"].map(status_of)
     return reports
 
@@ -176,6 +217,7 @@ def build_run(run, manifest):
     by_filename = {}
     if not manifest.empty:
         by_filename = {row.filename: row for row in manifest.itertuples()}
+    run_end = parse_utc(run["end_utc"])
     prediction_info = {}
     for row in predictions.itertuples() if not predictions.empty else []:
         entry = by_filename.get(row.filename)
@@ -187,11 +229,15 @@ def build_run(run, manifest):
         md5_match = ""
         if entry is not None and row.s3_etag and "-" not in row.s3_etag:
             md5_match = str(row.s3_etag == entry.md5).lower()
+        final_status = row.status
+        if (row.status == "COMPLETED" and row.completed_utc
+                and parse_utc(row.completed_utc) > run_end + COMPLETION_GRACE):
+            final_status = "COMPLETED_AFTER_RUN"
         prediction_info[row.prediction_id] = {
             "image_id": entry.image_id if entry is not None else "",
             "e2e_ms": e2e,
             "md5_match": md5_match,
-            "final_status": row.status,
+            "final_status": final_status,
             "filename": row.filename,
         }
 
@@ -208,6 +254,12 @@ def build_run(run, manifest):
         else:
             status = "NO_PREDICTION"
         billed = to_float(row.billed_ms)
+        cold_total = math.nan
+        if row.cold_classification == "cold":
+            cold_total = sum(
+                0 if math.isnan(value) else value
+                for value in (row.init_timeout_ms, to_float(row.init_ms), to_float(row.duration_ms))
+            )
         rows.append({
             "run_id": run_id,
             "memory_mb": memory_mb,
@@ -224,8 +276,13 @@ def build_run(run, manifest):
             "timestamp_utc": row.timestamp_utc,
             "log_stream": row.log_stream,
             "cold_evidence": row.cold_evidence,
+            "init_status": row.init_status,
+            "init_timeout_ms": "" if math.isnan(row.init_timeout_ms) else round(row.init_timeout_ms, 2),
+            "cold_total_ms": "" if math.isnan(cold_total) else round(cold_total, 2),
             "gb_seconds": "" if math.isnan(billed) else round(memory_mb / 1024 * billed / 1000, 6),
-            "e2e_ms": "" if status != "COMPLETED" or math.isnan(info.get("e2e_ms", math.nan))
+            "e2e_ms": "" if (status != "COMPLETED"
+                             or info.get("final_status") != "COMPLETED"
+                             or math.isnan(info.get("e2e_ms", math.nan)))
                       else round(info["e2e_ms"]),
             "md5_match": info.get("md5_match", ""),
             "error_type": row.error_type,
@@ -276,12 +333,18 @@ def summarise(invocations, predictions):
         warm_ms = list(duration[warm & completed])
         cold_ms = list(duration[cold & completed])
         cold_init = list(group.loc[cold & completed, "init_ms"].map(to_float))
+        cold_total = list(group.loc[cold & completed, "cold_total_ms"].map(to_float))
+        # Model-load estimate only from cold starts whose init completed normally:
+        # after a timed-out init, the handler duration also contains the re-run init.
+        clean_cold = cold & completed & (group["init_status"] == "ok")
+        clean_cold_ms = list(duration[clean_cold])
         e2e = list(group["e2e_ms"].map(to_float))
         gb = group["gb_seconds"].map(to_float).sum()
         peak = group["max_memory_mb"].map(to_float).max()
 
         p50 = stat(warm_ms, np.median)
         cold_mean = stat(cold_ms, np.mean)
+        clean_cold_mean = stat(clean_cold_ms, np.mean)
         rows.append({
             "memory_mb": memory_mb,
             "n_images": n_images,
@@ -296,9 +359,14 @@ def summarise(invocations, predictions):
             "n_warm": int((warm & completed).sum()),
             "n_cold": int((cold & completed).sum()),
             "n_unknown": int((group["cold_classification"] == "unknown").sum()),
+            "n_init_timeouts": int(group["init_status"].isin(["timeout", "timeout_then_ok"]).sum()),
             "cold_mean_duration_ms": cold_mean,
             "cold_mean_init_ms": stat(cold_init, np.mean),
-            "model_load_est_ms": round(cold_mean - p50, 1) if cold_mean != "" and p50 != "" else "",
+            "cold_mean_total_ms": stat(cold_total, np.mean),
+            "model_load_est_ms": (
+                round(clean_cold_mean - p50, 1)
+                if clean_cold_mean != "" and p50 != "" else ""
+            ),
             "e2e_p50_ms": stat(e2e, np.median),
             "e2e_p95_ms": stat(e2e, lambda v: np.percentile(v, 95)),
             "n_timeouts": int((group["status"] == "TIMEOUT").sum()),

@@ -121,6 +121,41 @@ def run_window(args) -> tuple[datetime, datetime]:
     return start_dt, end_dt
 
 
+def git_sha() -> str:
+    import subprocess
+
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=PERF_DIR, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+
+
+def dataset_fingerprint() -> str:
+    """Same fingerprint make_manifest.py prints, read back from the manifest."""
+    import hashlib
+
+    if not MANIFEST_CSV.is_file():
+        return ""
+    with MANIFEST_CSV.open(newline="", encoding="utf-8-sig") as handle:
+        hashes = [row["sha256"] for row in csv.DictReader(handle)]
+    if not hashes:
+        return ""
+    return "sha256:" + hashlib.sha256("".join(hashes).encode()).hexdigest()[:12]
+
+
+def append_run(row: dict) -> None:
+    exists = RUNS_CSV.is_file() and RUNS_CSV.stat().st_size > 0
+    RUNS_CSV.parent.mkdir(parents=True, exist_ok=True)
+    with RUNS_CSV.open("a", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=RUN_FIELDS, extrasaction="ignore")
+        if not exists:
+            writer.writeheader()
+        writer.writerow(row)
+
+
 def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as handle:
