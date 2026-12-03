@@ -1,0 +1,349 @@
+"""Combine raw exports into the two result tables required by the guide.
+
+Usage:
+    python build_tables.py
+
+Reads results/runs.csv, results/dataset_manifest.csv and results/raw/<run>_*.csv
+for every run whose `include` column is not "no", then writes:
+
+    results/performance_runs.csv   one row per Lambda invocation
+    results/memory_summary.csv     one row per memory setting
+
+Cold/warm classification (an invocation, not an image, is cold or warm):
+    cold     REPORT carries an Init Duration                (evidence: init_duration)
+    cold     first invocation in a log stream created during the run, without a
+             separate Init Duration, e.g. a suppressed init (first_in_new_stream)
+    cold     first invocation after a timeout/crash reset in the same stream
+                                                            (after_env_reset)
+    warm     a later invocation in the same log stream      (later_in_stream)
+    unknown  first invocation of a stream that existed before the run
+
+Latency columns in memory_summary.csv (mean/p50/p95) use WARM, COMPLETED
+invocations only. Cold invocations are summarised in separate columns.
+"""
+
+import csv
+import math
+from datetime import timedelta
+
+import numpy as np
+import pandas as pd
+
+from common import (
+    MANIFEST_CSV,
+    RAW_DIR,
+    RESULTS_DIR,
+    load_runs,
+    parse_utc,
+)
+
+STREAM_GRACE = timedelta(minutes=2)
+
+RUN_COLUMNS = [
+    "run_id", "memory_mb", "git_sha", "image_id", "prediction_id",
+    "lambda_request_id", "cold_classification", "duration_ms", "init_ms",
+    "billed_ms", "max_memory_mb", "status",
+    # extra columns
+    "timestamp_utc", "log_stream", "cold_evidence", "gb_seconds",
+    "e2e_ms", "md5_match", "error_type",
+]
+
+SUMMARY_COLUMNS = [
+    "memory_mb", "n_images", "n_invocations", "n_completed", "success_rate",
+    "mean_latency_ms", "p50_ms", "p95_ms", "peak_memory_mb",
+    "gb_seconds_per_success",
+    # extra columns
+    "n_warm", "n_cold", "n_unknown", "cold_mean_duration_ms",
+    "cold_mean_init_ms", "model_load_est_ms", "e2e_p50_ms", "e2e_p95_ms",
+    "n_timeouts", "n_oom", "n_errors", "headroom_pct", "runs",
+]
+
+
+def read_csv(path):
+    if not path.is_file():
+        return pd.DataFrame()
+    return pd.read_csv(path, dtype=str, keep_default_na=False)
+
+
+def to_float(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return math.nan
+
+
+def to_time(value):
+    return parse_utc(value) if value else None
+
+
+def classify_invocations(reports, events, streams, run_start):
+    reports = reports.copy()
+    reports["ts"] = reports["timestamp_utc"].map(to_time)
+    reports = reports.sort_values("ts").reset_index(drop=True)
+
+    created = {
+        row.log_stream: to_time(row.creation_utc)
+        for row in streams.itertuples()
+    } if not streams.empty else {}
+
+    failed_requests = set()
+    if not events.empty:
+        failed_requests = set(
+            events.loc[
+                events["kind"].isin(["failed", "timeout", "runtime_error"]),
+                "request_id",
+            ]
+        )
+
+    status_of = {}
+    for row in reports.itertuples():
+        status_of[row.request_id] = invocation_failure(row, failed_requests, events)
+
+    classes, evidence = [], []
+    previous_in_stream = {}
+    for row in reports.itertuples():
+        before = previous_in_stream.get(row.log_stream)
+        if not math.isnan(to_float(row.init_ms)):
+            label, why = "cold", "init_duration"
+        elif before is not None:
+            if status_of.get(before) in ("TIMEOUT", "OOM", "CRASH"):
+                label, why = "cold", "after_env_reset"
+            else:
+                label, why = "warm", "later_in_stream"
+        else:
+            stream_created = created.get(row.log_stream)
+            if stream_created and stream_created >= run_start - STREAM_GRACE:
+                label, why = "cold", "first_in_new_stream"
+            else:
+                label, why = "unknown", "stream_predates_run"
+        classes.append(label)
+        evidence.append(why)
+        previous_in_stream[row.log_stream] = row.request_id
+
+    reports["cold_classification"] = classes
+    reports["cold_evidence"] = evidence
+    reports["failure"] = reports["request_id"].map(status_of)
+    return reports
+
+
+def invocation_failure(row, failed_requests, events):
+    status = (row.report_status or "").lower()
+    error_type = row.error_type or ""
+    memory = to_float(row.memory_size_mb)
+    peak = to_float(row.max_memory_mb)
+    timed_out = status == "timeout"
+    if not events.empty:
+        timed_out = timed_out or bool(
+            ((events["request_id"] == row.request_id) & (events["kind"] == "timeout")).any()
+        )
+    if timed_out:
+        return "TIMEOUT"
+    if "OutOfMemory" in error_type or (status == "error" and peak >= memory):
+        return "OOM"
+    if status == "error" or error_type:
+        return "CRASH"
+    if row.request_id in failed_requests:
+        return "ERROR"
+    return ""
+
+
+def build_run(run, manifest):
+    run_id = run["run_id"].strip()
+    reports = read_csv(RAW_DIR / f"{run_id}_reports.csv")
+    if reports.empty:
+        print(f"SKIP {run_id}: no results/raw/{run_id}_reports.csv")
+        return pd.DataFrame(), pd.DataFrame()
+    events = read_csv(RAW_DIR / f"{run_id}_events.csv")
+    streams = read_csv(RAW_DIR / f"{run_id}_streams.csv")
+    predictions = read_csv(RAW_DIR / f"{run_id}_predictions.csv")
+
+    memory_mb = int(float(run["memory_mb"]))
+    observed = {int(float(v)) for v in reports["memory_size_mb"] if v}
+    if observed and observed != {memory_mb}:
+        print(f"WARNING {run_id}: runs.csv says {memory_mb} MB, logs show {sorted(observed)}")
+
+    invocations = classify_invocations(
+        reports, events, streams, parse_utc(run["start_utc"])
+    )
+
+    request_to_prediction, request_kind = {}, {}
+    if not events.empty:
+        linked = events[events["kind"].isin(["completed", "already_completed"])]
+        for row in linked.itertuples():
+            request_to_prediction[row.request_id] = row.prediction_id
+            request_kind[row.request_id] = row.kind
+
+    by_filename = {}
+    if not manifest.empty:
+        by_filename = {row.filename: row for row in manifest.itertuples()}
+    prediction_info = {}
+    for row in predictions.itertuples() if not predictions.empty else []:
+        entry = by_filename.get(row.filename)
+        e2e = math.nan
+        if row.completed_utc and row.s3_last_modified_utc:
+            e2e = (
+                parse_utc(row.completed_utc) - parse_utc(row.s3_last_modified_utc)
+            ).total_seconds() * 1000
+        md5_match = ""
+        if entry is not None and row.s3_etag and "-" not in row.s3_etag:
+            md5_match = str(row.s3_etag == entry.md5).lower()
+        prediction_info[row.prediction_id] = {
+            "image_id": entry.image_id if entry is not None else "",
+            "e2e_ms": e2e,
+            "md5_match": md5_match,
+            "final_status": row.status,
+            "filename": row.filename,
+        }
+
+    rows = []
+    for row in invocations.itertuples():
+        prediction_id = request_to_prediction.get(row.request_id, "")
+        info = prediction_info.get(prediction_id, {})
+        if row.failure:
+            status = row.failure
+        elif request_kind.get(row.request_id) == "completed":
+            status = "COMPLETED"
+        elif request_kind.get(row.request_id) == "already_completed":
+            status = "DUPLICATE_SKIPPED"
+        else:
+            status = "NO_PREDICTION"
+        billed = to_float(row.billed_ms)
+        rows.append({
+            "run_id": run_id,
+            "memory_mb": memory_mb,
+            "git_sha": run.get("git_sha", ""),
+            "image_id": info.get("image_id", ""),
+            "prediction_id": prediction_id,
+            "lambda_request_id": row.request_id,
+            "cold_classification": row.cold_classification,
+            "duration_ms": row.duration_ms,
+            "init_ms": row.init_ms,
+            "billed_ms": row.billed_ms,
+            "max_memory_mb": row.max_memory_mb,
+            "status": status,
+            "timestamp_utc": row.timestamp_utc,
+            "log_stream": row.log_stream,
+            "cold_evidence": row.cold_evidence,
+            "gb_seconds": "" if math.isnan(billed) else round(memory_mb / 1024 * billed / 1000, 6),
+            "e2e_ms": "" if status != "COMPLETED" or math.isnan(info.get("e2e_ms", math.nan))
+                      else round(info["e2e_ms"]),
+            "md5_match": info.get("md5_match", ""),
+            "error_type": row.error_type,
+        })
+
+    unmatched = [
+        pid for pid, info in prediction_info.items()
+        if pid and not info["image_id"]
+    ]
+    if unmatched and not manifest.empty:
+        print(f"WARNING {run_id}: {len(unmatched)} prediction(s) whose filename is not in the manifest")
+
+    pred_frame = pd.DataFrame([
+        {"run_id": run_id, "memory_mb": memory_mb, "prediction_id": pid,
+         "final_status": info["final_status"]}
+        for pid, info in prediction_info.items()
+    ])
+    if pred_frame.empty:
+        # No DynamoDB export: fall back to predictions seen in the logs.
+        seen = {pid for pid in request_to_prediction.values() if pid}
+        pred_frame = pd.DataFrame([
+            {"run_id": run_id, "memory_mb": memory_mb, "prediction_id": pid,
+             "final_status": "COMPLETED"}
+            for pid in sorted(seen)
+        ])
+        print(f"NOTE {run_id}: no predictions export; counting completed IDs from logs only")
+    return pd.DataFrame(rows, columns=RUN_COLUMNS), pred_frame
+
+
+def stat(values, fn):
+    values = [v for v in values if not math.isnan(v)]
+    return round(float(fn(values)), 1) if values else ""
+
+
+def summarise(invocations, predictions):
+    rows = []
+    for memory_mb, group in invocations.groupby("memory_mb"):
+        preds = predictions[predictions["memory_mb"] == memory_mb] if not predictions.empty else pd.DataFrame()
+        n_images = preds["prediction_id"].nunique() if not preds.empty else 0
+        n_completed = (
+            preds.drop_duplicates("prediction_id")["final_status"].eq("COMPLETED").sum()
+            if not preds.empty else 0
+        )
+        duration = group["duration_ms"].map(to_float)
+        completed = group["status"] == "COMPLETED"
+        warm = group["cold_classification"] == "warm"
+        cold = group["cold_classification"] == "cold"
+        warm_ms = list(duration[warm & completed])
+        cold_ms = list(duration[cold & completed])
+        cold_init = list(group.loc[cold & completed, "init_ms"].map(to_float))
+        e2e = list(group["e2e_ms"].map(to_float))
+        gb = group["gb_seconds"].map(to_float).sum()
+        peak = group["max_memory_mb"].map(to_float).max()
+
+        p50 = stat(warm_ms, np.median)
+        cold_mean = stat(cold_ms, np.mean)
+        rows.append({
+            "memory_mb": memory_mb,
+            "n_images": n_images,
+            "n_invocations": len(group),
+            "n_completed": int(n_completed),
+            "success_rate": round(n_completed / n_images, 3) if n_images else "",
+            "mean_latency_ms": stat(warm_ms, np.mean),
+            "p50_ms": p50,
+            "p95_ms": stat(warm_ms, lambda v: np.percentile(v, 95)),
+            "peak_memory_mb": "" if math.isnan(peak) else int(peak),
+            "gb_seconds_per_success": round(gb / n_completed, 4) if n_completed else "",
+            "n_warm": int((warm & completed).sum()),
+            "n_cold": int((cold & completed).sum()),
+            "n_unknown": int((group["cold_classification"] == "unknown").sum()),
+            "cold_mean_duration_ms": cold_mean,
+            "cold_mean_init_ms": stat(cold_init, np.mean),
+            "model_load_est_ms": round(cold_mean - p50, 1) if cold_mean != "" and p50 != "" else "",
+            "e2e_p50_ms": stat(e2e, np.median),
+            "e2e_p95_ms": stat(e2e, lambda v: np.percentile(v, 95)),
+            "n_timeouts": int((group["status"] == "TIMEOUT").sum()),
+            "n_oom": int((group["status"] == "OOM").sum()),
+            "n_errors": int(group["status"].isin(["ERROR", "CRASH"]).sum()),
+            "headroom_pct": "" if math.isnan(peak) else round(100 * (1 - peak / memory_mb), 1),
+            "runs": ";".join(sorted(group["run_id"].unique())),
+        })
+    return pd.DataFrame(rows, columns=SUMMARY_COLUMNS).sort_values(
+        "memory_mb", ascending=False
+    )
+
+
+def main() -> None:
+    manifest = read_csv(MANIFEST_CSV)
+    if manifest.empty:
+        print(f"NOTE: {MANIFEST_CSV.name} not found; image_id will be empty")
+
+    all_runs, all_preds = [], []
+    for run in load_runs():
+        if (run.get("include") or "yes").strip().lower() == "no":
+            continue
+        invocations, predictions = build_run(run, manifest)
+        if not invocations.empty:
+            all_runs.append(invocations)
+            all_preds.append(predictions)
+
+    if not all_runs:
+        raise SystemExit("No run data found in results/raw/")
+
+    invocations = pd.concat(all_runs, ignore_index=True)
+    predictions = pd.concat(all_preds, ignore_index=True)
+    summary = summarise(invocations, predictions)
+
+    invocations.to_csv(RESULTS_DIR / "performance_runs.csv", index=False, quoting=csv.QUOTE_MINIMAL)
+    summary.to_csv(RESULTS_DIR / "memory_summary.csv", index=False)
+
+    print(f"Wrote {len(invocations)} invocations and {len(summary)} memory settings")
+    with pd.option_context("display.width", 200, "display.max_columns", 12):
+        print(summary[[
+            "memory_mb", "n_images", "n_completed", "n_invocations",
+            "p50_ms", "p95_ms", "n_cold", "cold_mean_duration_ms",
+            "peak_memory_mb", "gb_seconds_per_success",
+        ]].to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
