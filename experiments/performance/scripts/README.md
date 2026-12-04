@@ -39,7 +39,7 @@ python -m http.server 8000     # open http://localhost:8000 (not 127.0.0.1)
 
 ## Deployment in your own account (reference)
 
-Done once on 2026-12-03 (account 975574401768, `ap-southeast-2`). Stack names
+Done once on 2026-12-03 in Member 2's own account (`ap-southeast-2`). Stack names
 must match exactly: resource names and these scripts derive from them.
 
 | Step | What | Command (from the repo root) |
@@ -101,7 +101,8 @@ Each round:
    starts from fresh execution environments and cold starts are comparable;
 3. enables the SQS mapping;
 4. asks you to upload `image_001.jpg` (smoke test) and waits for `COMPLETED`;
-5. asks you to upload all 16 images in one batch and waits for all of them;
+5. asks you to upload `image_002.jpg` … `image_016.jpg` in one batch and waits
+   for all of them, so every test image is uploaded exactly once per round;
 6. **always disables the mapping**, also after a failure or Ctrl+C;
 7. checks the environment again and appends the run to `results/runs.csv`
    (UTC window, git SHA, image digest, dataset fingerprint).

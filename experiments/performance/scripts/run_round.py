@@ -12,8 +12,9 @@ What one round does:
   2. Set Lambda memory, and change the function description so that every
      round starts from fresh execution environments (comparable cold starts).
   3. Enable the SQS mapping and wait until it is Enabled.
-  4. Ask you to upload the smoke image, wait until it completes.
-  5. Ask you to upload the evaluation images, wait until all complete.
+  4. Ask you to upload the smoke image (image_001), wait until it completes.
+  5. Ask you to upload the remaining images (image_002 ... image_016), wait
+     until all complete. Every test image is uploaded exactly once per round.
   6. ALWAYS disable the mapping, even after an error or Ctrl+C.
   7. Post-check and append the run to results/runs.csv.
 
@@ -27,7 +28,7 @@ import time
 from datetime import datetime, timezone
 
 from boto3.dynamodb.conditions import Attr
-from botocore.exceptions import ClientError
+from botocore.exceptions import BotoCoreError, ClientError
 
 from common import (
     FUNCTION_NAME,
@@ -46,6 +47,8 @@ from preflight import check_environment, print_checks
 BASELINE_MEMORY = 3008
 MAPPING_WAIT_S = 180
 POLL_S = 10
+NETWORK_RETRY_S = 10
+NETWORK_RETRIES = 60  # keep trying for ~10 minutes when the connection drops
 
 
 def stamp():
@@ -60,8 +63,14 @@ def mapping_uuid(lam):
 
 
 def set_mapping(lam, uuid, enabled):
+    """Switch the SQS mapping and wait for the new state.
+
+    Retries while the mapping is transitioning and while the network is down
+    (about 10 minutes), because leaving the mapping enabled is the one thing
+    this script must never do silently.
+    """
     target = "Enabled" if enabled else "Disabled"
-    for attempt in range(30):
+    for attempt in range(NETWORK_RETRIES):
         try:
             lam.update_event_source_mapping(UUID=uuid, Enabled=enabled)
             break
@@ -70,16 +79,24 @@ def set_mapping(lam, uuid, enabled):
             if code not in ("ResourceConflictException", "ResourceInUseException"):
                 raise
             time.sleep(3)  # mapping still transitioning
+        except BotoCoreError as error:
+            print(f"{stamp()}  cannot reach AWS ({type(error).__name__}); "
+                  f"retrying to set mapping {target}...")
+            time.sleep(NETWORK_RETRY_S)
     else:
-        raise RuntimeError(f"Could not set mapping to {target}; check it in the console NOW")
+        raise RuntimeError(f"Could not set mapping to {target}")
     deadline = time.monotonic() + MAPPING_WAIT_S
     while time.monotonic() < deadline:
-        state = lam.get_event_source_mapping(UUID=uuid)["State"]
+        try:
+            state = lam.get_event_source_mapping(UUID=uuid)["State"]
+        except BotoCoreError:
+            time.sleep(NETWORK_RETRY_S)
+            continue
         if state == target:
             print(f"{stamp()}  SQS mapping: {state}")
             return
         time.sleep(3)
-    raise RuntimeError(f"Mapping did not reach {target}; check it in the console NOW")
+    raise RuntimeError(f"Mapping did not reach {target}")
 
 
 def update_function(lam, memory, description):
@@ -113,7 +130,13 @@ def wait_for(table, start, expected, max_minutes):
     last = None
     while time.monotonic() < deadline:
         counts = {}
-        for item in round_predictions(table, start):
+        try:
+            items = round_predictions(table, start)
+        except BotoCoreError as error:
+            print(f"{stamp()}  cannot reach AWS ({type(error).__name__}); retrying...")
+            time.sleep(NETWORK_RETRY_S)
+            continue
+        for item in items:
             counts[item["status"]] = counts.get(item["status"], 0) + 1
         summary = "  ".join(f"{k}={v}" for k, v in sorted(counts.items())) or "no records yet"
         if summary != last:
@@ -164,6 +187,7 @@ def run_round(args, session):
 
     start = now_utc()
     outcome, note = "ok", ""
+    disable_error = None
     try:
         set_mapping(lam, uuid, True)
         expected = 0
@@ -175,19 +199,27 @@ def run_round(args, session):
             if outcome != "ok":
                 note = f"smoke test {outcome}"
         if outcome == "ok":
-            input(f"\n>>> Upload all {args.images} evaluation images "
-                  "(image_001 ... image_016), then press Enter... ")
-            expected += args.images
+            batch = args.images if args.images is not None else (16 if args.no_smoke else 15)
+            first = 1 if args.no_smoke else 2
+            input(f"\n>>> Upload {batch} images in one batch "
+                  f"(image_{first:03d} ... image_{first + batch - 1:03d}), then press Enter... ")
+            expected += batch
             outcome = wait_for(table, start, expected, args.max_wait)
             if outcome != "ok":
                 note = f"main batch {outcome}"
     except KeyboardInterrupt:
         outcome, note = "interrupted", "stopped with Ctrl+C"
         print("\nInterrupted.")
+    except Exception as error:  # e.g. AWS errors: record the run, then re-raise below
+        outcome, note = "error", f"script error: {type(error).__name__}"
+        print(f"\n{stamp()}  ERROR: {error}")
     finally:
         end = now_utc()
         print(f"{stamp()}  Disabling the SQS mapping...")
-        set_mapping(lam, uuid, False)
+        try:
+            set_mapping(lam, uuid, False)
+        except Exception as error:
+            disable_error = error
 
     append_run({
         "run_id": args.run_id,
@@ -201,6 +233,14 @@ def run_round(args, session):
         "notes": note,
     })
     print(f"Recorded {args.run_id} in results/runs.csv ({iso_utc(start)} -> {iso_utc(end)})")
+
+    if disable_error is not None:
+        print("\n" + "!" * 72)
+        print("!! THE SQS MAPPING COULD NOT BE DISABLED. Disable it as soon as AWS is reachable:")
+        print(f"!!   aws lambda update-event-source-mapping --uuid {uuid} --no-enabled")
+        print(f"!! Error: {disable_error}")
+        print("!" * 72)
+        raise SystemExit(1)
 
     time.sleep(5)
     checks, out, _ = check_environment(session, args.run_id, "after",
@@ -261,7 +301,8 @@ def main() -> None:
     mode.add_argument("--drain", action="store_true", help="Process leftover messages at 3008 MB")
     mode.add_argument("--restore", action="store_true", help="Restore 3008 MB, mapping disabled")
     parser.add_argument("--memory", type=int, help="Lambda memory in MB for this round")
-    parser.add_argument("--images", type=int, default=16, help="Evaluation images per round")
+    parser.add_argument("--images", type=int, default=None,
+                        help="Images in the main batch (default: 15 after the smoke image, 16 without it)")
     parser.add_argument("--smoke-image", default="image_001.jpg")
     parser.add_argument("--no-smoke", action="store_true")
     parser.add_argument("--expect-digest", help="Approved image digest (default: current)")

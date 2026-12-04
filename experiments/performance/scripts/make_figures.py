@@ -92,7 +92,12 @@ def latency_vs_memory(runs, summary):
 
     ok = summary.dropna(subset=["p50_ms"]).sort_values("memory_mb")
     ax.plot(ok["memory_mb"], ok["p50_ms"] / 1000, color=BLUE, lw=2,
-            marker="o", ms=7, label="p50", zorder=3)
+            marker="o", ms=7, label="p50 (bar: 95% bootstrap CI)", zorder=3)
+    if {"p50_ci_low_ms", "p50_ci_high_ms"} <= set(ok.columns):
+        low = (ok["p50_ms"] - num(ok["p50_ci_low_ms"])) / 1000
+        high = (num(ok["p50_ci_high_ms"]) - ok["p50_ms"]) / 1000
+        ax.errorbar(ok["memory_mb"], ok["p50_ms"] / 1000, yerr=[low, high], fmt="none",
+                    ecolor=BLUE, elinewidth=1.5, capsize=4, zorder=3)
     ax.plot(ok["memory_mb"], ok["p95_ms"] / 1000, color=ORANGE, lw=2,
             marker="s", ms=7, label="p95", zorder=3)
 
@@ -155,10 +160,12 @@ def cold_vs_warm(runs, summary):
                         fontsize=8, color=TEXT)
 
     handles = [
-        Patch(color=BLUE, label="Handler duration (cold: incl. model load, and re-run init after a timeout)"),
+        Patch(color=BLUE, label="Handler duration (cold: incl. model load)"),
         Patch(color=ORANGE, label="Platform init duration"),
-        Patch(color=AQUA, label="Timed-out init attempt (10 s limit)"),
     ]
+    if num(completed.get("init_timeout_ms", pd.Series(dtype=float))).fillna(0).gt(0).any():
+        handles[0] = Patch(color=BLUE, label="Handler duration (cold: incl. model load, and re-run init after a timeout)")
+        handles.append(Patch(color=AQUA, label="Timed-out init attempt (10 s limit)"))
     ax.set_xticks(x, [str(m) for m in memories])
     ax.set_xlabel("Lambda memory (MB)")
     ax.set_ylabel("Seconds")
@@ -170,21 +177,38 @@ def cold_vs_warm(runs, summary):
 
 
 def cost_vs_memory(summary):
-    fig, ax = plt.subplots(figsize=(7.5, 4.5))
+    """GB-seconds per warm and per cold invocation, in two panels.
+
+    Normalised per invocation type, because the number of cold starts per round
+    depends on Lambda's scaling and would bias a per-success average. The two
+    panels have their own axes since cold invocations cost ~40x more.
+    """
     ordered = summary.sort_values("memory_mb")
+    labels = [str(m) for m in ordered["memory_mb"]]
     x = np.arange(len(ordered))
-    values = num(ordered["gb_seconds_per_success"])
-    ax.bar(x, values.fillna(0), 0.6, color=BLUE, zorder=3)
-    for i, (value, (_, row)) in enumerate(zip(values, ordered.iterrows())):
-        label = f"{value:.2f}" if not pd.isna(value) else "no successful\nprediction"
-        ax.text(i, 0 if pd.isna(value) else value, label, ha="center",
-                va="bottom", fontsize=9, color=TEXT)
-    ax.set_xticks(x, [str(m) for m in ordered["memory_mb"]])
-    ax.set_xlabel("Lambda memory (MB)")
-    ax.set_ylabel("GB-seconds per successful prediction")
-    ax.set_title("Compute consumption by Lambda memory", pad=22)
-    subtitle(ax, "Measured billed duration; all invocations of the run, incl. cold starts and retries")
-    ax.margins(y=0.15)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
+    panels = (
+        (axes[0], "warm_gb_s_per_invocation", "Per warm invocation", "{:.3f}"),
+        (axes[1], "cold_gb_s_per_invocation", "Per cold invocation", "{:.1f}"),
+    )
+    for ax, column, title, fmt in panels:
+        values = num(ordered[column])
+        ax.bar(x, values.fillna(0), 0.6, color=BLUE, zorder=3)
+        for i, value in enumerate(values):
+            ax.text(i, 0 if pd.isna(value) else value,
+                    "n/a" if pd.isna(value) else fmt.format(value),
+                    ha="center", va="bottom", fontsize=9, color=TEXT)
+        ax.set_xticks(x, labels)
+        ax.set_xlabel("Lambda memory (MB)")
+        ax.set_title(title, fontsize=11, pad=8)
+        ax.margins(y=0.15)
+    axes[0].set_ylabel("Mean billed GB-seconds")
+    fig.suptitle("Compute consumption by Lambda memory", x=0.06, ha="left",
+                 fontsize=12, fontweight="bold", color=TEXT)
+    fig.text(0.06, 0.905, "Measured billed duration × memory; completed invocations; "
+             "a cold invocation's billed time includes its init",
+             fontsize=9, color=TEXT_2, ha="left")
+    fig.subplots_adjust(top=0.78, wspace=0.25)
     save(fig, "cost_vs_memory.png")
 
 
@@ -207,7 +231,8 @@ def memory_utilization(summary):
     ax.set_xlabel("Lambda memory (MB)")
     ax.set_ylabel("MB")
     ax.set_title("Configured vs peak memory used", pad=22)
-    subtitle(ax, "Measured Max Memory Used from Lambda REPORT lines")
+    subtitle(ax, "Measured Max Memory Used (REPORT lines); usage grows with the limit, "
+                 "so it is not the minimum requirement")
     ax.margins(y=0.15)
     ax.legend(loc="upper left")
     save(fig, "memory_utilization.png")

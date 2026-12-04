@@ -106,6 +106,18 @@ def number(value):
     return "" if value in (None, "") else value
 
 
+def megabytes(message, label, field_value):
+    """Memory in MB. Prefer the REPORT text ("Max Memory Used: 872 MB");
+    the Logs Insights fields @memorySize/@maxMemoryUsed are in bytes."""
+    found = re.search(rf"{label}: (\d+) MB", message)
+    if found:
+        return found.group(1)
+    if field_value in (None, ""):
+        return ""
+    value = float(field_value)
+    return str(round(value / 1_000_000)) if value > 100_000 else field_value
+
+
 def parse_report(row):
     message = row.get("@message", "")
     status = re.search(r"Status: (\w+)", message)
@@ -116,8 +128,8 @@ def parse_report(row):
         "log_stream": row.get("@logStream", ""),
         "duration_ms": number(row.get("@duration")),
         "billed_ms": number(row.get("@billedDuration")),
-        "memory_size_mb": number(row.get("@memorySize")),
-        "max_memory_mb": number(row.get("@maxMemoryUsed")),
+        "memory_size_mb": megabytes(message, "Memory Size", row.get("@memorySize")),
+        "max_memory_mb": megabytes(message, "Max Memory Used", row.get("@maxMemoryUsed")),
         "init_ms": number(row.get("@initDuration")),
         "report_status": status.group(1) if status else "",
         "error_type": error_type.group(1) if error_type else "",

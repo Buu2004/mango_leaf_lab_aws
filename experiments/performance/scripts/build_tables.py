@@ -24,6 +24,13 @@ Cold/warm classification (an invocation, not an image, is cold or warm):
 Latency columns in memory_summary.csv (mean/p50/p95) use WARM, COMPLETED
 invocations only. Cold invocations are summarised in separate columns.
 
+Cost is also reported per invocation type (warm_gb_s_per_invocation,
+cold_gb_s_per_invocation), because the number of cold starts per round
+depends on how Lambda happens to scale and would otherwise bias
+gb_seconds_per_success. gb_s_per_1000_* apply those per-type means to a fixed
+mix: 1 cold start in 8 requests (the 2-in-16 seen in most rounds), or every
+request cold (sparse traffic).
+
 For a cold invocation, cold_total_ms = init_timeout_ms + init_ms + duration_ms
 approximates the time the execution environment spent before the result
 existed: a timed-out init attempt (not part of duration), a completed
@@ -69,14 +76,29 @@ SUMMARY_COLUMNS = [
     "n_warm", "n_cold", "n_unknown", "n_init_timeouts", "cold_mean_duration_ms",
     "cold_mean_init_ms", "cold_mean_total_ms", "model_load_est_ms",
     "e2e_p50_ms", "e2e_p95_ms",
-    "n_timeouts", "n_oom", "n_errors", "headroom_pct", "runs",
+    "n_timeouts", "n_oom", "n_errors", "headroom_pct",
+    "warm_min_ms", "warm_max_ms", "p50_ci_low_ms", "p50_ci_high_ms",
+    "warm_gb_s_per_invocation", "cold_gb_s_per_invocation",
+    "gb_s_per_1000_cold_1_in_8", "gb_s_per_1000_all_cold",
+    "cold_e2e_mean_ms", "runs",
 ]
+
+BOOTSTRAP_SAMPLES = 10_000
+COLD_SHARE_MIX = 1 / 8
 
 
 def read_csv(path):
     if not path.is_file():
         return pd.DataFrame()
     return pd.read_csv(path, dtype=str, keep_default_na=False)
+
+
+def to_megabytes(value):
+    """Older exports stored Logs Insights memory fields in bytes (3008000000)."""
+    number = to_float(value)
+    if math.isnan(number):
+        return value
+    return str(round(number / 1_000_000)) if number > 100_000 else value
 
 
 def to_float(value):
@@ -194,6 +216,8 @@ def build_run(run, manifest):
     if reports.empty:
         print(f"SKIP {run_id}: no results/raw/{run_id}_reports.csv")
         return pd.DataFrame(), pd.DataFrame()
+    for column in ("memory_size_mb", "max_memory_mb"):
+        reports[column] = reports[column].map(to_megabytes)
     events = read_csv(RAW_DIR / f"{run_id}_events.csv")
     streams = read_csv(RAW_DIR / f"{run_id}_streams.csv")
     predictions = read_csv(RAW_DIR / f"{run_id}_predictions.csv")
@@ -317,6 +341,22 @@ def stat(values, fn):
     return round(float(fn(values)), 1) if values else ""
 
 
+def mean_or_blank(values):
+    values = [v for v in values if not math.isnan(v)]
+    return float(np.mean(values)) if values else ""
+
+
+def bootstrap_median_ci(values, level=0.95):
+    """Percentile bootstrap CI of the median (fixed seed, reproducible)."""
+    values = np.array([v for v in values if not math.isnan(v)])
+    if len(values) < 2:
+        return "", ""
+    rng = np.random.default_rng(0)
+    medians = np.median(rng.choice(values, (BOOTSTRAP_SAMPLES, len(values))), axis=1)
+    tail = (1 - level) / 2 * 100
+    return round(float(np.percentile(medians, tail)), 1), round(float(np.percentile(medians, 100 - tail)), 1)
+
+
 def summarise(invocations, predictions):
     rows = []
     for memory_mb, group in invocations.groupby("memory_mb"):
@@ -345,6 +385,16 @@ def summarise(invocations, predictions):
         p50 = stat(warm_ms, np.median)
         cold_mean = stat(cold_ms, np.mean)
         clean_cold_mean = stat(clean_cold_ms, np.mean)
+        ci_low, ci_high = bootstrap_median_ci(warm_ms)
+        gb_each = group["gb_seconds"].map(to_float)
+        warm_gb = mean_or_blank(gb_each[warm & completed])
+        cold_gb = mean_or_blank(gb_each[cold & completed])
+        cold_e2e = list(group.loc[cold & completed, "e2e_ms"].map(to_float))
+
+        def per_1000(cold_share):
+            if warm_gb == "" or cold_gb == "":
+                return ""
+            return round(1000 * (cold_share * cold_gb + (1 - cold_share) * warm_gb), 1)
         rows.append({
             "memory_mb": memory_mb,
             "n_images": n_images,
@@ -373,6 +423,15 @@ def summarise(invocations, predictions):
             "n_oom": int((group["status"] == "OOM").sum()),
             "n_errors": int(group["status"].isin(["ERROR", "CRASH"]).sum()),
             "headroom_pct": "" if math.isnan(peak) else round(100 * (1 - peak / memory_mb), 1),
+            "warm_min_ms": stat(warm_ms, np.min),
+            "warm_max_ms": stat(warm_ms, np.max),
+            "p50_ci_low_ms": ci_low,
+            "p50_ci_high_ms": ci_high,
+            "warm_gb_s_per_invocation": "" if warm_gb == "" else round(warm_gb, 4),
+            "cold_gb_s_per_invocation": "" if cold_gb == "" else round(cold_gb, 3),
+            "gb_s_per_1000_cold_1_in_8": per_1000(COLD_SHARE_MIX),
+            "gb_s_per_1000_all_cold": per_1000(1.0),
+            "cold_e2e_mean_ms": stat(cold_e2e, np.mean),
             "runs": ";".join(sorted(group["run_id"].unique())),
         })
     return pd.DataFrame(rows, columns=SUMMARY_COLUMNS).sort_values(
