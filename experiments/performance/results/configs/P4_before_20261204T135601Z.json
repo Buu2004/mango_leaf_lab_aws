@@ -1,0 +1,99 @@
+{
+  "run_id": "P4",
+  "phase": "before",
+  "taken_at_utc": "2026-12-04T13:56:01.314606Z",
+  "region": "ap-southeast-2",
+  "function": {
+    "name": "mango-leaf-lab-worker",
+    "memory_mb": 1536,
+    "timeout_s": 120,
+    "architectures": [
+      "x86_64"
+    ],
+    "package_type": "Image",
+    "state": "Active",
+    "last_update_status": "Successful",
+    "last_modified": "2026-12-04T13:38:46.000+0000",
+    "description": "perf P3 2026-12-04T13:38:44.362306Z",
+    "ephemeral_storage_mb": 512,
+    "environment_keys": [
+      "DATA_BUCKET",
+      "MODEL_BUCKET",
+      "PREDICTIONS_TABLE",
+      "TF_CPP_MIN_LOG_LEVEL"
+    ],
+    "image_digest": "sha256:9da672004b0175f9ab68cf8c9216634852ef4c8685d680ba4ada466a91830637"
+  },
+  "mappings": [
+    {
+      "uuid": "c69ed212-cbf7-4a6d-be8c-15726349b4c5",
+      "state": "Disabled",
+      "batch_size": 1,
+      "maximum_concurrency": 2,
+      "response_types": [
+        "ReportBatchItemFailures"
+      ]
+    }
+  ],
+  "queue": {
+    "name": "mango-leaf-lab-uploads",
+    "ApproximateNumberOfMessages": "0",
+    "ApproximateNumberOfMessagesNotVisible": "0",
+    "ApproximateNumberOfMessagesDelayed": "0",
+    "VisibilityTimeout": "720",
+    "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:ap-southeast-2:975574401768:mango-leaf-lab-uploads-dlq\",\"maxReceiveCount\":5}"
+  },
+  "dlq": {
+    "name": "mango-leaf-lab-uploads-dlq",
+    "ApproximateNumberOfMessages": "0",
+    "ApproximateNumberOfMessagesNotVisible": "0",
+    "ApproximateNumberOfMessagesDelayed": "0",
+    "VisibilityTimeout": "30"
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "message": "LastUpdateStatus = Successful"
+    },
+    {
+      "level": "INFO",
+      "message": "MemorySize = 1536"
+    },
+    {
+      "level": "INFO",
+      "message": "Image digest = sha256:9da672004b0175f9ab68cf8c9216634852ef4c8685d680ba4ada466a91830637"
+    },
+    {
+      "level": "PASS",
+      "message": "Timeout = 120 s (controlled value 120)"
+    },
+    {
+      "level": "PASS",
+      "message": "Architectures = ['x86_64']"
+    },
+    {
+      "level": "PASS",
+      "message": "1 SQS mapping(s) found"
+    },
+    {
+      "level": "PASS",
+      "message": "Mapping c69ed212 state = Disabled"
+    },
+    {
+      "level": "PASS",
+      "message": "Batch size = 1"
+    },
+    {
+      "level": "PASS",
+      "message": "Maximum concurrency = 2"
+    },
+    {
+      "level": "PASS",
+      "message": "Upload queue backlog (visible + in-flight + delayed) = 0"
+    },
+    {
+      "level": "INFO",
+      "message": "DLQ visible messages = 0 (compare before vs after)"
+    }
+  ]
+}
