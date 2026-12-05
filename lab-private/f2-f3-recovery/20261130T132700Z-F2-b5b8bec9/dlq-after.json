@@ -1,0 +1,14 @@
+{
+  "QueueArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads-dlq",
+  "ApproximateNumberOfMessages": "0",
+  "ApproximateNumberOfMessagesNotVisible": "0",
+  "ApproximateNumberOfMessagesDelayed": "0",
+  "CreatedTimestamp": "1795921046",
+  "LastModifiedTimestamp": "1795921046",
+  "VisibilityTimeout": "30",
+  "MaximumMessageSize": "1048576",
+  "MessageRetentionPeriod": "1209600",
+  "DelaySeconds": "0",
+  "ReceiveMessageWaitTimeSeconds": "0",
+  "SqsManagedSseEnabled": "true"
+}

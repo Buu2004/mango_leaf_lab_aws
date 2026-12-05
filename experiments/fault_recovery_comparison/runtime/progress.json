@@ -1,0 +1,138 @@
+{
+  "run": "26120316487aeeb",
+  "runner_state": "INCOMPLETE",
+  "current_phase": 2,
+  "remaining_cases": 5,
+  "elapsed_seconds": 89815.0,
+  "auth": "verified",
+  "error": "Global observation deadline reached",
+  "updated_utc": "2026-12-04T09:51:07.191169+00:00",
+  "cases": [
+    {
+      "case": "A-Baseline",
+      "phase": 1,
+      "prediction_id": "50303015-0c08-422b-b71a-e90ae16fa401",
+      "stage": "VERIFIED",
+      "latest_status": "COMPLETED",
+      "latest_attempt": 1,
+      "finding": "VERIFIED"
+    },
+    {
+      "case": "B-Baseline",
+      "phase": 1,
+      "prediction_id": "f33c00b0-9df2-4283-9858-99293b2f8a86",
+      "stage": "VERIFIED",
+      "latest_status": "COMPLETED",
+      "latest_attempt": 1,
+      "finding": "VERIFIED"
+    },
+    {
+      "case": "A1-R01",
+      "phase": 2,
+      "prediction_id": "fd93d42f-8089-4d8c-b6e0-c215c9711651",
+      "stage": "VERIFIED",
+      "latest_status": "COMPLETED",
+      "latest_attempt": 2,
+      "finding": "VERIFIED"
+    },
+    {
+      "case": "B1-R01",
+      "phase": 2,
+      "prediction_id": "e2722444-889c-45e4-b02f-b75137747f9d",
+      "stage": "VERIFIED",
+      "latest_status": "COMPLETED",
+      "latest_attempt": 2,
+      "finding": "VERIFIED"
+    },
+    {
+      "case": "A1-R02",
+      "phase": 2,
+      "prediction_id": "b3207ad1-9da6-4a97-bf29-d5de4bf09e48",
+      "stage": "VERIFIED",
+      "latest_status": "COMPLETED",
+      "latest_attempt": 2,
+      "finding": "VERIFIED"
+    },
+    {
+      "case": "B1-R02",
+      "phase": 2,
+      "prediction_id": "03729dfb-5c99-49cc-9be4-f3edc76d61bd",
+      "stage": "VERIFIED",
+      "latest_status": "COMPLETED",
+      "latest_attempt": 2,
+      "finding": "VERIFIED"
+    },
+    {
+      "case": "A1-R03",
+      "phase": 2,
+      "prediction_id": "f158968c-0f4f-4d7d-9a70-5575268f8860",
+      "stage": "VERIFIED",
+      "latest_status": "COMPLETED",
+      "latest_attempt": 2,
+      "finding": "VERIFIED"
+    },
+    {
+      "case": "B1-R03",
+      "phase": 2,
+      "prediction_id": "99f3eec7-e86d-4b97-8cda-7fbce103f979",
+      "stage": "NEW",
+      "latest_status": null,
+      "latest_attempt": 0,
+      "finding": null
+    },
+    {
+      "case": "A1-R04",
+      "phase": 2,
+      "prediction_id": "544a998f-83af-4a25-897b-5c5bcce096f8",
+      "stage": "VERIFIED",
+      "latest_status": "COMPLETED",
+      "latest_attempt": 2,
+      "finding": "VERIFIED"
+    },
+    {
+      "case": "B1-R04",
+      "phase": 2,
+      "prediction_id": "29dcc499-9b56-4d14-b6c8-db9c98db844b",
+      "stage": "NEW",
+      "latest_status": null,
+      "latest_attempt": 0,
+      "finding": null
+    },
+    {
+      "case": "A1-R05",
+      "phase": 2,
+      "prediction_id": "db3b8c8b-bb43-46dd-bfe5-4997bebd1702",
+      "stage": "VERIFIED",
+      "latest_status": "COMPLETED",
+      "latest_attempt": 2,
+      "finding": "VERIFIED"
+    },
+    {
+      "case": "B1-R05",
+      "phase": 2,
+      "prediction_id": "6ea64203-bc9a-4ff3-85e9-1800f11f63d0",
+      "stage": "NEW",
+      "latest_status": null,
+      "latest_attempt": 0,
+      "finding": null
+    },
+    {
+      "case": "A-HardTimeout",
+      "phase": 3,
+      "prediction_id": "5b5a3463-d56e-4dd8-a40b-05e2931714e1",
+      "stage": "NEW",
+      "latest_status": null,
+      "latest_attempt": 0,
+      "finding": null
+    },
+    {
+      "case": "A-Duplicate",
+      "phase": 4,
+      "prediction_id": "07a91713-a5f4-42ab-a57e-7c9753ce90a4",
+      "stage": "NEW",
+      "latest_status": null,
+      "latest_attempt": 0,
+      "finding": null
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+    "Contents": [
+        {
+            "Key": "uploads/native/01c61d52-5617-4e8d-a82d-03a3229a6aaa.jpg",
+            "LastModified": "2026-12-03T07:44:50+00:00",
+            "ETag": "\"17682e41d970dd1e6e2a64c8bd39eb37\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 38349,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "uploads/native/1725c365-b284-4691-ace2-768adbfb3daa.jpg",
+            "LastModified": "2026-12-03T07:35:58+00:00",
+            "ETag": "\"17682e41d970dd1e6e2a64c8bd39eb37\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 38349,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "uploads/native/8cb1bb06-522f-4ab1-af2a-324b0f11b3e6.jpg",
+            "LastModified": "2026-12-03T07:38:42+00:00",
+            "ETag": "\"17682e41d970dd1e6e2a64c8bd39eb37\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 38349,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "uploads/native/ce62fd84-4c43-40ef-a1a7-378fe6c7709e.jpg",
+            "LastModified": "2026-12-03T07:40:38+00:00",
+            "ETag": "\"17682e41d970dd1e6e2a64c8bd39eb37\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 38349,
+            "StorageClass": "STANDARD"
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": ""
+}

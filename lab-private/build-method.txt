@@ -1,0 +1,3 @@
+build_method=local_docker
+platform=linux/amd64
+image=236843345549.dkr.ecr.ap-southeast-2.amazonaws.com/mango-fr-phat-worker@sha256:9fb9611c95464694733a08913d3cd6e62826bfd5d370c0cb2bd3df474c2cf255

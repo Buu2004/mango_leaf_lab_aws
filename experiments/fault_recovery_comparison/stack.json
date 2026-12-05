@@ -1,0 +1,672 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Phase 2 isolated AWS comparison lab",
+  "Parameters": {
+    "WorkerImage": {
+      "Type": "String",
+      "AllowedPattern": ".*@sha256:[a-f0-9]{64}"
+    },
+    "ModelBucket": {
+      "Type": "String",
+      "AllowedPattern": "mango-fr-phat-model-[0-9]{12}-ap-southeast-2"
+    },
+    "ModesA": {
+      "Type": "String"
+    },
+    "ModesB": {
+      "Type": "String"
+    },
+    "EnableTest": {
+      "Type": "String",
+      "Default": "0",
+      "AllowedValues": [
+        "0",
+        "1"
+      ]
+    }
+  },
+  "Conditions": {
+    "Enabled": {
+      "Fn::Equals": [
+        {
+          "Ref": "EnableTest"
+        },
+        "1"
+      ]
+    }
+  },
+  "Resources": {
+    "FailureBucket": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "DeadLetterQueue": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "SqsManagedSseEnabled": true,
+        "MessageRetentionPeriod": 1209600
+      }
+    },
+    "Queue": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "SqsManagedSseEnabled": true,
+        "VisibilityTimeout": 720,
+        "ReceiveMessageWaitTimeSeconds": 10,
+        "MessageRetentionPeriod": 345600,
+        "RedrivePolicy": {
+          "deadLetterTargetArn": {
+            "Fn::GetAtt": [
+              "DeadLetterQueue",
+              "Arn"
+            ]
+          },
+          "maxReceiveCount": 5
+        }
+      }
+    },
+    "QueuePolicy": {
+      "Type": "AWS::SQS::QueuePolicy",
+      "Properties": {
+        "Queues": [
+          {
+            "Ref": "Queue"
+          }
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "sqs:SendMessage",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "Queue",
+                  "Arn"
+                ]
+              },
+              "Principal": {
+                "Service": "s3.amazonaws.com"
+              },
+              "Condition": {
+                "ArnEquals": {
+                  "aws:SourceArn": {
+                    "Fn::Sub": "arn:${AWS::Partition}:s3:::${AWS::StackName}-${AWS::AccountId}-b"
+                  }
+                },
+                "StringEquals": {
+                  "aws:SourceAccount": {
+                    "Ref": "AWS::AccountId"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "TableA": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "predictionId",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "predictionId",
+            "KeyType": "HASH"
+          }
+        ]
+      }
+    },
+    "LogA": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-a"
+        },
+        "RetentionInDays": 7
+      }
+    },
+    "RoleA": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "IsolatedComparison",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "LogA",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:GetObject",
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:s3:::${AWS::StackName}-${AWS::AccountId}-a/uploads/comparison/*"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:s3:::${ModelBucket}/models/efficientnetb0-mango-diseases-weights.h5"
+                    }
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:UpdateItem"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "TableA",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:ListBucket",
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "FailureBucket",
+                      "Arn"
+                    ]
+                  },
+                  "Condition": {
+                    "StringEquals": {
+                      "s3:ResourceAccount": {
+                        "Ref": "AWS::AccountId"
+                      }
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:PutObject",
+                  "Resource": {
+                    "Fn::Sub": "${FailureBucket.Arn}/*"
+                  },
+                  "Condition": {
+                    "StringEquals": {
+                      "s3:ResourceAccount": {
+                        "Ref": "AWS::AccountId"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "WorkerA": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "${AWS::StackName}-a"
+        },
+        "Architectures": [
+          "x86_64"
+        ],
+        "PackageType": "Image",
+        "Code": {
+          "ImageUri": {
+            "Ref": "WorkerImage"
+          }
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "RoleA",
+            "Arn"
+          ]
+        },
+        "MemorySize": 3008,
+        "Timeout": 120,
+        "Environment": {
+          "Variables": {
+            "CMP_ARCH": "A",
+            "CMP_MODES": {
+              "Ref": "ModesA"
+            },
+            "DATA_BUCKET": {
+              "Fn::Sub": "${AWS::StackName}-${AWS::AccountId}-a"
+            },
+            "MODEL_BUCKET": {
+              "Ref": "ModelBucket"
+            },
+            "PREDICTIONS_TABLE": {
+              "Ref": "TableA"
+            }
+          }
+        }
+      }
+    },
+    "TableB": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "predictionId",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "predictionId",
+            "KeyType": "HASH"
+          }
+        ]
+      }
+    },
+    "LogB": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-b"
+        },
+        "RetentionInDays": 7
+      }
+    },
+    "RoleB": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "IsolatedComparison",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "LogB",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:GetObject",
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:s3:::${AWS::StackName}-${AWS::AccountId}-b/uploads/comparison/*"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:s3:::${ModelBucket}/models/efficientnetb0-mango-diseases-weights.h5"
+                    }
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:UpdateItem"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "TableB",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:ReceiveMessage",
+                    "sqs:DeleteMessage",
+                    "sqs:GetQueueAttributes"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "Queue",
+                      "Arn"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "WorkerB": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "${AWS::StackName}-b"
+        },
+        "Architectures": [
+          "x86_64"
+        ],
+        "PackageType": "Image",
+        "Code": {
+          "ImageUri": {
+            "Ref": "WorkerImage"
+          }
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "RoleB",
+            "Arn"
+          ]
+        },
+        "MemorySize": 3008,
+        "Timeout": 120,
+        "Environment": {
+          "Variables": {
+            "CMP_ARCH": "B",
+            "CMP_MODES": {
+              "Ref": "ModesB"
+            },
+            "DATA_BUCKET": {
+              "Fn::Sub": "${AWS::StackName}-${AWS::AccountId}-b"
+            },
+            "MODEL_BUCKET": {
+              "Ref": "ModelBucket"
+            },
+            "PREDICTIONS_TABLE": {
+              "Ref": "TableB"
+            }
+          }
+        }
+      }
+    },
+    "AsyncConfig": {
+      "Type": "AWS::Lambda::EventInvokeConfig",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "WorkerA"
+        },
+        "Qualifier": "$LATEST",
+        "MaximumRetryAttempts": 2,
+        "MaximumEventAgeInSeconds": 3600,
+        "DestinationConfig": {
+          "OnFailure": {
+            "Destination": {
+              "Fn::GetAtt": [
+                "FailureBucket",
+                "Arn"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Permission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "WorkerA",
+            "Arn"
+          ]
+        },
+        "Principal": "s3.amazonaws.com",
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "SourceArn": {
+          "Fn::Sub": "arn:${AWS::Partition}:s3:::${AWS::StackName}-${AWS::AccountId}-a"
+        }
+      }
+    },
+    "Mapping": {
+      "Type": "AWS::Lambda::EventSourceMapping",
+      "Properties": {
+        "EventSourceArn": {
+          "Fn::GetAtt": [
+            "Queue",
+            "Arn"
+          ]
+        },
+        "FunctionName": {
+          "Ref": "WorkerB"
+        },
+        "Enabled": {
+          "Fn::If": [
+            "Enabled",
+            true,
+            false
+          ]
+        },
+        "BatchSize": 1,
+        "MaximumBatchingWindowInSeconds": 0,
+        "FunctionResponseTypes": [
+          "ReportBatchItemFailures"
+        ],
+        "ScalingConfig": {
+          "MaximumConcurrency": 2
+        }
+      }
+    },
+    "IntakeA": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        },
+        "BucketName": {
+          "Fn::Sub": "${AWS::StackName}-${AWS::AccountId}-a"
+        },
+        "NotificationConfiguration": {
+          "Fn::If": [
+            "Enabled",
+            {
+              "LambdaConfigurations": [
+                {
+                  "Event": "s3:ObjectCreated:*",
+                  "Function": {
+                    "Fn::GetAtt": [
+                      "WorkerA",
+                      "Arn"
+                    ]
+                  },
+                  "Filter": {
+                    "S3Key": {
+                      "Rules": [
+                        {
+                          "Name": "prefix",
+                          "Value": "uploads/comparison/"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "Ref": "AWS::NoValue"
+            }
+          ]
+        }
+      },
+      "DependsOn": [
+        "AsyncConfig",
+        "Permission"
+      ]
+    },
+    "IntakeB": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        },
+        "BucketName": {
+          "Fn::Sub": "${AWS::StackName}-${AWS::AccountId}-b"
+        },
+        "NotificationConfiguration": {
+          "Fn::If": [
+            "Enabled",
+            {
+              "QueueConfigurations": [
+                {
+                  "Event": "s3:ObjectCreated:*",
+                  "Queue": {
+                    "Fn::GetAtt": [
+                      "Queue",
+                      "Arn"
+                    ]
+                  },
+                  "Filter": {
+                    "S3Key": {
+                      "Rules": [
+                        {
+                          "Name": "prefix",
+                          "Value": "uploads/comparison/"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "Ref": "AWS::NoValue"
+            }
+          ]
+        }
+      },
+      "DependsOn": "QueuePolicy"
+    }
+  },
+  "Outputs": {
+    "IntakeA": {
+      "Value": {
+        "Ref": "IntakeA"
+      }
+    },
+    "IntakeB": {
+      "Value": {
+        "Ref": "IntakeB"
+      }
+    },
+    "TableA": {
+      "Value": {
+        "Ref": "TableA"
+      }
+    },
+    "TableB": {
+      "Value": {
+        "Ref": "TableB"
+      }
+    },
+    "WorkerA": {
+      "Value": {
+        "Ref": "WorkerA"
+      }
+    },
+    "WorkerB": {
+      "Value": {
+        "Ref": "WorkerB"
+      }
+    },
+    "FailureBucket": {
+      "Value": {
+        "Ref": "FailureBucket"
+      }
+    },
+    "Queue": {
+      "Value": {
+        "Ref": "Queue"
+      }
+    },
+    "DeadLetterQueue": {
+      "Value": {
+        "Ref": "DeadLetterQueue"
+      }
+    },
+    "Mapping": {
+      "Value": {
+        "Ref": "Mapping"
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+    "Item": {
+        "completedAt": {
+            "S": "2026-11-29T06:54:24.016890+00:00"
+        },
+        "confidence": {
+            "N": "0.34316813945770264"
+        },
+        "contentType": {
+            "S": "image/jpeg"
+        },
+        "createdAt": {
+            "S": "2026-11-29T06:29:15.900897+00:00"
+        },
+        "filename": {
+            "S": "mango_leaf_disease.jpeg"
+        },
+        "imageKey": {
+            "S": "uploads/794e4498-a0e1-7087-a504-0eb9d0f816d0/5801207e-e962-498c-8d54-223c61332399.jpg"
+        },
+        "label": {
+            "S": "Healthy"
+        },
+        "predictionId": {
+            "S": "5801207e-e962-498c-8d54-223c61332399"
+        },
+        "status": {
+            "S": "COMPLETED"
+        },
+        "top3": {
+            "L": [
+                {
+                    "M": {
+                        "confidence": {
+                            "N": "0.34316813945770264"
+                        },
+                        "label": {
+                            "S": "Healthy"
+                        }
+                    }
+                },
+                {
+                    "M": {
+                        "confidence": {
+                            "N": "0.22524449229240417"
+                        },
+                        "label": {
+                            "S": "Powdery Mildew"
+                        }
+                    }
+                },
+                {
+                    "M": {
+                        "confidence": {
+                            "N": "0.11779209971427917"
+                        },
+                        "label": {
+                            "S": "Anthracnose"
+                        }
+                    }
+                }
+            ]
+        },
+        "updatedAt": {
+            "S": "2026-11-29T06:54:24.016890+00:00"
+        },
+        "userId": {
+            "S": "794e4498-a0e1-7087-a504-0eb9d0f816d0"
+        }
+    }
+}

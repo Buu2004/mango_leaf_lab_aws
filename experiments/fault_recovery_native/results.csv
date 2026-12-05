@@ -1,0 +1,5 @@
+case,prediction_id,status,attempts_observed,faults_observed,first_failure_utc,first_retry_utc,completed_utc,failed_utc,recovery_seconds,first_retry_wait_seconds,successful_processing_seconds,end_to_end_seconds,terminal_failure_seconds,billed_ms,gb_seconds,duplicate_signals,unexpected_reports,destination_verified,a1_target_met,smoke_ok
+A0,1725c365-b284-4691-ace2-768adbfb3daa,COMPLETED,1,0,,,2026-12-03T07:38:00.927769+00:00,,,,5.141466,122.651769,,110972,325.98024999999996,0,[],False,,True
+A1,8cb1bb06-522f-4ab1-af2a-324b0f11b3e6,COMPLETED,2,1,2026-12-03T07:38:43.268207+00:00,2026-12-03T07:39:41.433358+00:00,2026-12-03T07:39:41.676175+00:00,,58.407968,58.165151,0.242817,59.735175,,277,0.8136875000000001,0,[],False,True,True
+A2,ce62fd84-4c43-40ef-a1a7-378fe6c7709e,COMPLETED,3,2,2026-12-03T07:40:39.152100+00:00,2026-12-03T07:41:44.336886+00:00,2026-12-03T07:43:54.796572+00:00,,195.644472,65.184786,0.255273,196.733572,,331,0.9723125,0,[],False,,True
+A3,01c61d52-5617-4e8d-a82d-03a3229a6aaa,FAILED,3,3,2026-12-03T07:44:50.975161+00:00,2026-12-03T07:45:57.149033+00:00,,2026-12-03T07:47:57.338929+00:00,,66.173872,,,186.363768,71,0.20856249999999998,0,[],True,,True

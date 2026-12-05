@@ -1,7 +1,15 @@
 # Member 1 — Fault Recovery and Reliability Evaluation
 
+**Báo cáo kết quả thực nghiệm 29/11/2026:** [report.md](report.md), gồm một request lỗi 10 lần rồi recovery ở lần 11,
+F1 bổ trợ, CSV và biểu đồ từ evidence đã thu.
+
 **Owner:** Team Member 1  
 **Focus:** Automatic retries, fault tolerance, recovery time, and dead-letter handling.
+
+**Dựng một AWS lab riêng từ đầu:** [Hướng dẫn tiếng Việt](AWS_SETUP_VI.md).
+Đã có file `model_mango_disease.h5`: xem [checklist những việc cần làm](BAT_DAU_TU_DAY_VI.md).
+Hướng dẫn này dùng tên tài nguyên riêng, build image thử nghiệm và chạy F0–F3.
+Worker local đã có cơ chế fault injection mặc định tắt; không suy ra image đang chạy trên AWS đã được cập nhật.
 
 [Main Repository](https://github.com/Buu2004/mango_leaf_lab_aws) | [Live Website](https://d15q1s5d81kerr.cloudfront.net/)
 
@@ -109,7 +117,12 @@ Existing tests already cover:
 - Duplicate completed predictions.
 - Processing lease recovery.
 
-### Additional unit tests to implement
+### Additional fault-injection unit tests
+
+The local source now includes these cases in `tests/test_worker_fault_injection.py`.
+For control-flow testing without installing TensorFlow, run
+`python experiments/fault_recovery/scripts/run_unit_tests.py` with boto3 installed.
+This runner mocks the ML boundary and does not validate actual model inference.
 
 Create `experiments/fault_recovery/scripts/` test utilities or add new tests under `tests/`.
 
@@ -129,7 +142,8 @@ Save a short test summary with passing counts and command output.
 
 The current deployed worker does not expose a production fault-injection switch.
 
-Implement a **test-only mechanism** in your feature branch.
+The local worker now includes a **test-only mechanism** using the environment variables below.
+Build and deploy that source into an isolated lab to use it; this does not update the shared deployed image.
 
 The mechanism must be:
 

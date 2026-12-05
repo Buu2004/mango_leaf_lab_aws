@@ -1,0 +1,33 @@
+{
+    "events": [
+        {
+            "logStreamName": "2026/11/29/[$LATEST]c3bdbcbf37474d1b9494271251a6c3f3",
+            "timestamp": 1795936338918,
+            "message": "[INFO]\t2026-11-29T07:12:18.918Z\t1988fea4-5c78-54ca-b27e-9d218ef6b161\tATTEMPT utc=2026-11-29T07:12:18.918467+00:00 prediction=a0e65fc0-7ad3-4eb5-80fb-883ea8081cc1 receive_count=1\n",
+            "ingestionTime": 1795936347779,
+            "eventId": "40050718686992254400089979435924199098408259715704750081"
+        },
+        {
+            "logStreamName": "2026/11/29/[$LATEST]c3bdbcbf37474d1b9494271251a6c3f3",
+            "timestamp": 1795936338918,
+            "message": "[WARNING]\t2026-11-29T07:12:18.918Z\t1988fea4-5c78-54ca-b27e-9d218ef6b161\tFAULT_TEST utc=2026-11-29T07:12:18.918688+00:00 prediction=a0e65fc0-7ad3-4eb5-80fb-883ea8081cc1 receive_count=1\n",
+            "ingestionTime": 1795936347779,
+            "eventId": "40050718686992254400089979435924199098408259715704750082"
+        },
+        {
+            "logStreamName": "2026/11/29/[$LATEST]e6c6b44e23b847daa57122f7d933c236",
+            "timestamp": 1795937059363,
+            "message": "[INFO]\t2026-11-29T07:24:19.363Z\ta9dbba08-ec3e-54c1-95e1-d98d39639530\tATTEMPT utc=2026-11-29T07:24:19.363056+00:00 prediction=a0e65fc0-7ad3-4eb5-80fb-883ea8081cc1 receive_count=2\n",
+            "ingestionTime": 1795937068225,
+            "eventId": "40050734753452628955484769510590501701982423362099806209"
+        },
+        {
+            "logStreamName": "2026/11/29/[$LATEST]e6c6b44e23b847daa57122f7d933c236",
+            "timestamp": 1795937063814,
+            "message": "[INFO]\t2026-11-29T07:24:23.814Z\ta9dbba08-ec3e-54c1-95e1-d98d39639530\tPrediction a0e65fc0-7ad3-4eb5-80fb-883ea8081cc1 completed\n",
+            "ingestionTime": 1795937068225,
+            "eventId": "40050734852713245834144573113565983733540280425218637826"
+        }
+    ],
+    "searchedLogStreams": []
+}

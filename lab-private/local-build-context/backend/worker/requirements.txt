@@ -1,0 +1,4 @@
+
+tensorflow-cpu==2.22.0rc1
+Pillow==12.0.0
+boto3>=1.35,<2

@@ -1,0 +1,3 @@
+run_id,scenario,prediction_id,injected_failures,observed_claimed_attempts,max_receive_count,first_failure_utc,completed_utc,recovery_seconds,final_status,evidence_scope
+20261129T075627Z-85e94132,TEN_FAULT_EXTENDED,85e94132-2d05-4c7b-8cbd-09417276bbd2,10,11,11,2026-11-29T07:59:14.781835+00:00,2026-11-29T09:59:23.818728+00:00,7209.036893,COMPLETED,saved_logs_and_record
+F1-a0e65fc0,F1,a0e65fc0-7ad3-4eb5-80fb-883ea8081cc1,1,2,2,2026-11-29T07:12:18.918688+00:00,2026-11-29T07:24:23.807421+00:00,724.888733,COMPLETED,saved_logs_and_record

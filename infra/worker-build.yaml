@@ -3,6 +3,14 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: Mango Leaf Lab remote inference worker build infrastructure
 
 Parameters:
+  RepositoryName:
+    Type: String
+    Default: mango-leaf-lab-worker
+
+  ImageTag:
+    Type: String
+    Default: step8-6
+
   SourceBucketName:
     Type: String
     Description: Existing private S3 bucket containing the source archive
@@ -15,7 +23,7 @@ Resources:
   WorkerRepository:
     Type: AWS::ECR::Repository
     Properties:
-      RepositoryName: mango-leaf-lab-worker
+      RepositoryName: !Ref RepositoryName
       ImageTagMutability: MUTABLE
       EncryptionConfiguration:
         EncryptionType: AES256
@@ -123,6 +131,9 @@ Resources:
           - Name: ECR_IMAGE_URI
             Type: PLAINTEXT
             Value: !GetAtt WorkerRepository.RepositoryUri
+          - Name: IMAGE_TAG
+            Type: PLAINTEXT
+            Value: !Ref ImageTag
 
       LogsConfig:
         CloudWatchLogs:

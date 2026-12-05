@@ -1,0 +1,274 @@
+diff --git a/.gitignore b/.gitignore
+index 1151dc7..7c1f931 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -5,6 +5,7 @@ __pycache__/
+ .pytest_cache/
+ 
+ .aws-sam/
++lab-private/
+ 
+ .env
+ .env.*
+@@ -22,4 +23,4 @@ build/
+ .idea/
+ worker-source.zip
+ 20211231_123105.jpg
+-mango-leaf-disease-dataset/
+\ No newline at end of file
++mango-leaf-disease-dataset/
+diff --git a/backend/worker/handler.py b/backend/worker/handler.py
+index c534355..c505177 100644
+--- a/backend/worker/handler.py
++++ b/backend/worker/handler.py
+@@ -31,6 +31,25 @@ def utc_now():
+     return datetime.now(timezone.utc).isoformat()
+ 
+ 
++def should_fail_for_test(prediction_id, receive_count):
++    """Opt-in deterministic faults for an explicitly allowlisted lab request."""
++    if os.getenv("MANGO_FAULT_TEST_ENABLED") != "1":
++        return False
++    allowed = {
++        value.strip()
++        for value in os.getenv("MANGO_FAULT_TEST_PREDICTION_IDS", "").split(",")
++        if value.strip()
++    }
++    if prediction_id not in allowed:
++        return False
++    try:
++        attempts = int(os.getenv("MANGO_FAULT_TEST_FAIL_ATTEMPTS", "0"))
++    except ValueError:
++        logger.warning("Invalid fault-test attempt count; injection disabled")
++        return False
++    return 1 <= receive_count <= min(attempts, MAX_RECEIVE_COUNT)
++
++
+ @lru_cache(maxsize=1)
+ def get_s3():
+     return boto3.client(
+@@ -282,6 +301,17 @@ def process_upload(event, receive_count):
+         return
+ 
+     try:
++        logger.info(
++            "ATTEMPT utc=%s prediction=%s receive_count=%s",
++            utc_now(), prediction_id, receive_count,
++        )
++        if should_fail_for_test(prediction_id, receive_count):
++            logger.warning(
++                "FAULT_TEST utc=%s prediction=%s receive_count=%s",
++                utc_now(), prediction_id, receive_count,
++            )
++            raise RuntimeError("InjectedTransientFailure")
++
+         s3_object = get_s3().get_object(
+             Bucket=bucket,
+             Key=key,
+diff --git a/buildspec.yml b/buildspec.yml
+index c6a0c99..26c0082 100644
+--- a/buildspec.yml
++++ b/buildspec.yml
+@@ -11,11 +11,12 @@ phases:
+   build:
+     on-failure: ABORT
+     commands:
+-      - 'docker build --platform linux/amd64 --file backend/worker/Dockerfile --tag "${ECR_IMAGE_URI}:step8-6" .'
+-      - 'docker run --rm --entrypoint python "${ECR_IMAGE_URI}:step8-6" -c "import tensorflow as tf; from ml.model import build_model; model = build_model(); assert model.output_shape == (None, 8); print(tf.__version__, model.output_shape)"'
++      - 'docker build --platform linux/amd64 --file backend/worker/Dockerfile --tag "${ECR_IMAGE_URI}:${IMAGE_TAG:-step8-6}" .'
++      - 'docker run --rm --entrypoint python "${ECR_IMAGE_URI}:${IMAGE_TAG:-step8-6}" -c "import tensorflow as tf; from ml.model import build_model; model = build_model(); assert model.output_shape == (None, 8); print(tf.__version__, model.output_shape)"'
++      - 'docker run --rm --entrypoint python "${ECR_IMAGE_URI}:${IMAGE_TAG:-step8-6}" -c "import backend.worker.handler"'
+ 
+   post_build:
+     on-failure: ABORT
+     commands:
+       - 'test "$CODEBUILD_BUILD_SUCCEEDING" = "1"'
+-      - 'docker push "${ECR_IMAGE_URI}:step8-6"'
++      - 'docker push "${ECR_IMAGE_URI}:${IMAGE_TAG:-step8-6}"'
+diff --git a/experiments/fault_recovery/README.md b/experiments/fault_recovery/README.md
+index 76c79b6..861f4f1 100644
+--- a/experiments/fault_recovery/README.md
++++ b/experiments/fault_recovery/README.md
+@@ -3,6 +3,11 @@
+ **Owner:** Team Member 1  
+ **Focus:** Automatic retries, fault tolerance, recovery time, and dead-letter handling.
+ 
++**Dựng một AWS lab riêng từ đầu:** [Hướng dẫn tiếng Việt](AWS_SETUP_VI.md).
++Đã có file `model_mango_disease.h5`: xem [checklist những việc cần làm](BAT_DAU_TU_DAY_VI.md).
++Hướng dẫn này dùng tên tài nguyên riêng, build image thử nghiệm và chạy F0–F3.
++Worker local đã có cơ chế fault injection mặc định tắt; không suy ra image đang chạy trên AWS đã được cập nhật.
++
+ [Main Repository](https://github.com/Buu2004/mango_leaf_lab_aws) | [Live Website](https://d15q1s5d81kerr.cloudfront.net/)
+ 
+ ## 1. Research Objective
+@@ -109,7 +114,12 @@ Existing tests already cover:
+ - Duplicate completed predictions.
+ - Processing lease recovery.
+ 
+-### Additional unit tests to implement
++### Additional fault-injection unit tests
++
++The local source now includes these cases in `tests/test_worker_fault_injection.py`.
++For control-flow testing without installing TensorFlow, run
++`python experiments/fault_recovery/scripts/run_unit_tests.py` with boto3 installed.
++This runner mocks the ML boundary and does not validate actual model inference.
+ 
+ Create `experiments/fault_recovery/scripts/` test utilities or add new tests under `tests/`.
+ 
+@@ -129,7 +139,8 @@ Save a short test summary with passing counts and command output.
+ 
+ The current deployed worker does not expose a production fault-injection switch.
+ 
+-Implement a **test-only mechanism** in your feature branch.
++The local worker now includes a **test-only mechanism** using the environment variables below.
++Build and deploy that source into an isolated lab to use it; this does not update the shared deployed image.
+ 
+ The mechanism must be:
+ 
+diff --git a/infra/worker-build.yaml b/infra/worker-build.yaml
+index 771ceb7..48c6095 100644
+--- a/infra/worker-build.yaml
++++ b/infra/worker-build.yaml
+@@ -3,6 +3,14 @@ AWSTemplateFormatVersion: '2010-09-09'
+ Description: Mango Leaf Lab remote inference worker build infrastructure
+ 
+ Parameters:
++  RepositoryName:
++    Type: String
++    Default: mango-leaf-lab-worker
++
++  ImageTag:
++    Type: String
++    Default: step8-6
++
+   SourceBucketName:
+     Type: String
+     Description: Existing private S3 bucket containing the source archive
+@@ -15,7 +23,7 @@ Resources:
+   WorkerRepository:
+     Type: AWS::ECR::Repository
+     Properties:
+-      RepositoryName: mango-leaf-lab-worker
++      RepositoryName: !Ref RepositoryName
+       ImageTagMutability: MUTABLE
+       EncryptionConfiguration:
+         EncryptionType: AES256
+@@ -123,6 +131,9 @@ Resources:
+           - Name: ECR_IMAGE_URI
+             Type: PLAINTEXT
+             Value: !GetAtt WorkerRepository.RepositoryUri
++          - Name: IMAGE_TAG
++            Type: PLAINTEXT
++            Value: !Ref ImageTag
+ 
+       LogsConfig:
+         CloudWatchLogs:
+diff --git a/infra/worker-runtime.yaml b/infra/worker-runtime.yaml
+index 8898a89..e580187 100644
+--- a/infra/worker-runtime.yaml
++++ b/infra/worker-runtime.yaml
+@@ -3,6 +3,25 @@ AWSTemplateFormatVersion: '2010-09-09'
+ Description: Mango Leaf Lab TensorFlow inference Lambda
+ 
+ Parameters:
++  WorkerFunctionName:
++    Type: String
++    Default: mango-leaf-lab-worker
++
++  FaultTestEnabled:
++    Type: String
++    Default: '0'
++    AllowedValues: ['0', '1']
++
++  FaultTestPredictionIds:
++    Type: String
++    Default: ''
++
++  FaultTestFailAttempts:
++    Type: Number
++    Default: 0
++    MinValue: 0
++    MaxValue: 5
++
+   WorkerImageUri:
+     Type: String
+ 
+@@ -22,7 +41,7 @@ Resources:
+   WorkerLogGroup:
+     Type: AWS::Logs::LogGroup
+     Properties:
+-      LogGroupName: /aws/lambda/mango-leaf-lab-worker
++      LogGroupName: !Sub '/aws/lambda/${WorkerFunctionName}'
+       RetentionInDays: 7
+ 
+   WorkerRole:
+@@ -70,7 +89,7 @@ Resources:
+     Type: AWS::Lambda::Function
+     DependsOn: WorkerLogGroup
+     Properties:
+-      FunctionName: mango-leaf-lab-worker
++      FunctionName: !Ref WorkerFunctionName
+       PackageType: Image
+       Code:
+         ImageUri: !Ref WorkerImageUri
+@@ -88,6 +107,9 @@ Resources:
+           MODEL_BUCKET: !Ref ModelBucketName
+           PREDICTIONS_TABLE: !Ref PredictionsTableName
+           TF_CPP_MIN_LOG_LEVEL: '2'
++          MANGO_FAULT_TEST_ENABLED: !Ref FaultTestEnabled
++          MANGO_FAULT_TEST_PREDICTION_IDS: !Ref FaultTestPredictionIds
++          MANGO_FAULT_TEST_FAIL_ATTEMPTS: !Ref FaultTestFailAttempts
+ 
+       Tags:
+         - Key: Project
+diff --git a/template.yaml b/template.yaml
+index fd83cc4..d44a22d 100644
+--- a/template.yaml
++++ b/template.yaml
+@@ -3,6 +3,16 @@ AWSTemplateFormatVersion: '2010-09-09'
+ Transform: AWS::Serverless-2016-10-31
+ Description: Mango Leaf Lab AWS infrastructure
+ 
++Parameters:
++  WebsiteOrigin:
++    Type: String
++    Default: http://localhost:8000
++    Description: Frontend origin without a trailing slash
++  CognitoCallbackUrl:
++    Type: String
++    Default: http://localhost:8000/callback
++    Description: Exact OAuth callback URL used by the frontend
++
+ Resources:
+   UploadDeadLetterQueue:
+     Type: AWS::SQS::Queue
+@@ -64,7 +74,7 @@ Resources:
+             AllowedMethods:
+               - POST
+             AllowedOrigins:
+-              - 'http://localhost:8000'
++              - !Ref WebsiteOrigin
+             MaxAge: 300
+       LifecycleConfiguration:
+         Rules:
+@@ -174,9 +184,9 @@ Resources:
+         - email
+         - profile
+       CallbackURLs:
+-        - http://localhost:8000/callback
++        - !Ref CognitoCallbackUrl
+       LogoutURLs:
+-        - http://localhost:8000/
++        - !Sub '${WebsiteOrigin}/'
+ 
+   CognitoUserPoolDomain:
+     Type: AWS::Cognito::UserPoolDomain
+@@ -191,7 +201,7 @@ Resources:
+       StageName: '$default'
+       CorsConfiguration:
+         AllowOrigins:
+-          - http://localhost:8000
++          - !Ref WebsiteOrigin
+         AllowHeaders:
+           - Authorization
+           - Content-Type

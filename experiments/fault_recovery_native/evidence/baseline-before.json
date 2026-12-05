@@ -1,0 +1,47 @@
+{
+  "account": "236843345549",
+  "region": "ap-southeast-2",
+  "image": "236843345549.dkr.ecr.ap-southeast-2.amazonaws.com/mango-fr-phat-worker@sha256:9fb9611c95464694733a08913d3cd6e62826bfd5d370c0cb2bd3df474c2cf255",
+  "dataBucket": "mango-fr-phat-data-236843345549-ap-southeast-2",
+  "modelBucket": "mango-fr-phat-model-236843345549-ap-southeast-2",
+  "modelETag": "\"deb4f812cf958283adf99999280c0030\"",
+  "modelVersion": "PsB0n5eYILpccULoKHpMOiDfiMaRQUbK",
+  "modelSize": 17817728,
+  "baselineMapping": {
+    "UUID": "7af3d387-0cd0-46df-8c94-3aefc85b4f96",
+    "State": "Disabled",
+    "EventSourceArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads",
+    "BatchSize": 1,
+    "FunctionResponseTypes": [
+      "ReportBatchItemFailures"
+    ],
+    "ScalingConfig": {
+      "MaximumConcurrency": 2
+    }
+  },
+  "baselineQueue": {
+    "VisibilityTimeout": "720",
+    "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads-dlq\",\"maxReceiveCount\":5}"
+  },
+  "baselineNotification": {
+    "QueueConfigurations": [
+      {
+        "Id": "YTNiNjA4OTktNWM4ZS00NjJhLTk4YTEtNjliN2NjYTBhNTE4",
+        "QueueArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads",
+        "Events": [
+          "s3:ObjectCreated:*"
+        ],
+        "Filter": {
+          "Key": {
+            "FilterRules": [
+              {
+                "Name": "Prefix",
+                "Value": "uploads/"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

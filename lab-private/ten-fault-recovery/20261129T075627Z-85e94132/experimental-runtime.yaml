@@ -1,0 +1,162 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Mango Leaf Lab TensorFlow inference Lambda
+
+Parameters:
+  WorkerFunctionName:
+    Type: String
+    Default: mango-leaf-lab-worker
+
+  FaultTestEnabled:
+    Type: String
+    Default: '0'
+    AllowedValues: ['0', '1']
+
+  FaultTestPredictionIds:
+    Type: String
+    Default: ''
+
+  FaultTestFailAttempts:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    MaxValue: 10
+
+  WorkerImageUri:
+    Type: String
+
+  DataBucketName:
+    Type: String
+
+  ModelBucketName:
+    Type: String
+
+  PredictionsTableName:
+    Type: String
+
+  UploadQueueArn:
+    Type: String
+
+Resources:
+  WorkerLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${WorkerFunctionName}'
+      RetentionInDays: 7
+
+  WorkerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+
+      ManagedPolicyArns:
+        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+
+      Policies:
+        - PolicyName: MangoLeafWorkerAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: ReadUploadedImages
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:s3:::${DataBucketName}/uploads/*'
+
+              - Sid: ReadModelWeights
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:s3:::${ModelBucketName}/models/efficientnetb0-mango-diseases-weights.h5'
+
+              - Sid: UpdatePredictionRecords
+                Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:UpdateItem
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${PredictionsTableName}'
+
+  WorkerFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: WorkerLogGroup
+    Properties:
+      FunctionName: !Ref WorkerFunctionName
+      PackageType: Image
+      Code:
+        ImageUri: !Ref WorkerImageUri
+      Role: !GetAtt WorkerRole.Arn
+
+      Architectures:
+        - x86_64
+
+      MemorySize: 3008
+      Timeout: 120
+
+      Environment:
+        Variables:
+          DATA_BUCKET: !Ref DataBucketName
+          MODEL_BUCKET: !Ref ModelBucketName
+          PREDICTIONS_TABLE: !Ref PredictionsTableName
+          TF_CPP_MIN_LOG_LEVEL: '2'
+          MANGO_FAULT_TEST_ENABLED: !Ref FaultTestEnabled
+          MANGO_FAULT_TEST_PREDICTION_IDS: !Ref FaultTestPredictionIds
+          MANGO_FAULT_TEST_FAIL_ATTEMPTS: !Ref FaultTestFailAttempts
+
+      Tags:
+        - Key: Project
+          Value: MangoLeafLab
+        - Key: Component
+          Value: InferenceWorker
+
+  WorkerSqsAccessPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: MangoLeafWorkerSqsAccess
+      Roles:
+        - !Ref WorkerRole
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: ConsumeUploadQueue
+            Effect: Allow
+            Action:
+              - sqs:ReceiveMessage
+              - sqs:DeleteMessage
+              - sqs:GetQueueAttributes
+            Resource: !Ref UploadQueueArn
+
+  WorkerQueueMapping:
+    Type: AWS::Lambda::EventSourceMapping
+    DependsOn: WorkerSqsAccessPolicy
+    Properties:
+      EventSourceArn: !Ref UploadQueueArn
+      FunctionName: !Ref WorkerFunction
+      Enabled: false
+      BatchSize: 1
+      MaximumBatchingWindowInSeconds: 0
+      FunctionResponseTypes:
+        - ReportBatchItemFailures
+      ScalingConfig:
+        MaximumConcurrency: 2
+
+Outputs:
+  WorkerFunctionName:
+    Value: !Ref WorkerFunction
+
+  WorkerFunctionArn:
+    Value: !GetAtt WorkerFunction.Arn
+
+  WorkerLogGroupName:
+    Value: !Ref WorkerLogGroup
+
+  WorkerQueueMappingId:
+    Value: !Ref WorkerQueueMapping

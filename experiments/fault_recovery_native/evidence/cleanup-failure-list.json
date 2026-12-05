@@ -1,0 +1,17 @@
+{
+    "Contents": [
+        {
+            "Key": "aws/lambda/async/mango-fr-phat-native/2026/12/03/2026-12-03T07.47.57-2d767a44-d31d-4f75-842a-6a0ea885d710",
+            "LastModified": "2026-12-03T07:47:58+00:00",
+            "ETag": "\"dfde7af25c3f97f5aabdf88b90a0c6f9\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 2000,
+            "StorageClass": "STANDARD"
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": ""
+}

@@ -1,0 +1,75 @@
+{
+  "completedAt": {
+    "S": "2026-11-30T13:52:24.197526+00:00"
+  },
+  "confidence": {
+    "N": "0.34316813945770264"
+  },
+  "contentType": {
+    "S": "image/jpeg"
+  },
+  "createdAt": {
+    "S": "2026-11-30T13:27:56.920856+00:00"
+  },
+  "experimentId": {
+    "S": "20261130T132700Z-F2-b5b8bec9"
+  },
+  "filename": {
+    "S": "f2-recovery.jpg"
+  },
+  "imageKey": {
+    "S": "uploads/794e4498-a0e1-7087-a504-0eb9d0f816d0/b5b8bec9-9224-445d-9944-f65cdb7e700b.jpg"
+  },
+  "label": {
+    "S": "Healthy"
+  },
+  "predictionId": {
+    "S": "b5b8bec9-9224-445d-9944-f65cdb7e700b"
+  },
+  "sourcePredictionId": {
+    "S": "a0e65fc0-7ad3-4eb5-80fb-883ea8081cc1"
+  },
+  "status": {
+    "S": "COMPLETED"
+  },
+  "top3": {
+    "L": [
+      {
+        "M": {
+          "confidence": {
+            "N": "0.34316813945770264"
+          },
+          "label": {
+            "S": "Healthy"
+          }
+        }
+      },
+      {
+        "M": {
+          "confidence": {
+            "N": "0.22524449229240417"
+          },
+          "label": {
+            "S": "Powdery Mildew"
+          }
+        }
+      },
+      {
+        "M": {
+          "confidence": {
+            "N": "0.11779209971427917"
+          },
+          "label": {
+            "S": "Anthracnose"
+          }
+        }
+      }
+    ]
+  },
+  "updatedAt": {
+    "S": "2026-11-30T13:52:24.197526+00:00"
+  },
+  "userId": {
+    "S": "794e4498-a0e1-7087-a504-0eb9d0f816d0"
+  }
+}

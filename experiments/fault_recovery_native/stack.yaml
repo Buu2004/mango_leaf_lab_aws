@@ -1,0 +1,161 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Isolated native S3 to Lambda retry experiment
+Parameters:
+  WorkerImage:
+    Type: String
+    AllowedPattern: '.*@sha256:[a-f0-9]{64}'
+  ModelBucket:
+    Type: String
+    AllowedPattern: 'mango-fr-phat-model-[0-9]{12}-ap-southeast-2'
+  CaseIds:
+    Type: String
+    AllowedPattern: '[a-f0-9-]{36}(,[a-f0-9-]{36}){3}'
+  EnableTest:
+    Type: String
+    Default: '0'
+    AllowedValues: ['0', '1']
+Conditions:
+  TestEnabled: !Equals [!Ref EnableTest, '1']
+Resources:
+  FailureBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+  Predictions:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: predictionId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: predictionId
+          KeyType: HASH
+
+  WorkerLog:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}'
+      RetentionInDays: 7
+
+  WorkerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: NativeRetryWorker
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt WorkerLog.Arn
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:s3:::${AWS::StackName}-${AWS::AccountId}-input/uploads/native/*'
+                  - !Sub 'arn:${AWS::Partition}:s3:::${ModelBucket}/models/efficientnetb0-mango-diseases-weights.h5'
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:UpdateItem]
+                Resource: !GetAtt Predictions.Arn
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt FailureBucket.Arn
+                Condition:
+                  StringEquals:
+                    s3:ResourceAccount: !Ref AWS::AccountId
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub '${FailureBucket.Arn}/*'
+                Condition:
+                  StringEquals:
+                    s3:ResourceAccount: !Ref AWS::AccountId
+
+  Worker:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Ref AWS::StackName
+      Architectures: [x86_64]
+      PackageType: Image
+      Code:
+        ImageUri: !Ref WorkerImage
+      MemorySize: 3008
+      Timeout: 120
+      Role: !GetAtt WorkerRole.Arn
+      Environment:
+        Variables:
+          DATA_BUCKET: !Sub '${AWS::StackName}-${AWS::AccountId}-input'
+          MODEL_BUCKET: !Ref ModelBucket
+          PREDICTIONS_TABLE: !Ref Predictions
+          NATIVE_CASE_IDS: !Ref CaseIds
+          NATIVE_FAULT_ENABLED: !Ref EnableTest
+
+  AsyncConfiguration:
+    Type: AWS::Lambda::EventInvokeConfig
+    Properties:
+      FunctionName: !Ref Worker
+      Qualifier: '$LATEST'
+      MaximumRetryAttempts: 2
+      MaximumEventAgeInSeconds: 3600
+      DestinationConfig:
+        OnFailure:
+          Destination: !GetAtt FailureBucket.Arn
+
+  InvokeWorker:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !GetAtt Worker.Arn
+      Principal: s3.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub 'arn:${AWS::Partition}:s3:::${AWS::StackName}-${AWS::AccountId}-input'
+
+  IntakeBucket:
+    Type: AWS::S3::Bucket
+    DependsOn: [AsyncConfiguration, InvokeWorker]
+    Properties:
+      BucketName: !Sub '${AWS::StackName}-${AWS::AccountId}-input'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      NotificationConfiguration: !If
+        - TestEnabled
+        - LambdaConfigurations:
+            - Event: 's3:ObjectCreated:*'
+              Function: !GetAtt Worker.Arn
+              Filter:
+                S3Key:
+                  Rules:
+                    - Name: prefix
+                      Value: uploads/native/
+        - !Ref AWS::NoValue
+
+Outputs:
+  IntakeBucket:
+    Value: !Ref IntakeBucket
+  FailureBucket:
+    Value: !Ref FailureBucket
+  Table:
+    Value: !Ref Predictions
+  Function:
+    Value: !Ref Worker

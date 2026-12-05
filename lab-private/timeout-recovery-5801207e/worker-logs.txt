@@ -1,0 +1,72 @@
+2026-11-29T06:30:25 INIT_REPORT Init Duration: 9999.96 ms	Phase: init	Status: timeout
+2026-11-29T06:30:25 INIT_REPORT Init Duration: 10000.05 ms	Phase: init	Status: timeout
+2026-11-29T06:32:09 INIT_REPORT Init Duration: 9999.24 ms	Phase: init	Status: timeout
+2026-11-29T06:32:09 INIT_REPORT Init Duration: 9999.63 ms	Phase: init	Status: timeout
+2026-11-29T06:32:22 START RequestId: cb637b3c-6783-5fc3-895f-18b9ae9cb5a8 Version: $LATEST
+2026-11-29T06:32:22 START RequestId: 61a605f2-b066-5f2b-b3de-667778d05a18 Version: $LATEST
+2026-11-29T06:32:22 START RequestId: fb401d33-57e6-5f37-b13c-7eb69f50ca56 Version: $LATEST
+2026-11-29T06:32:22 END RequestId: fb401d33-57e6-5f37-b13c-7eb69f50ca56
+2026-11-29T06:32:22 REPORT RequestId: fb401d33-57e6-5f37-b13c-7eb69f50ca56	Duration: 116769.91 ms	Billed Duration: 116770 ms	Memory Size: 3008 MB	Max Memory Used: 692 MB
+2026-11-29T06:32:22 [INFO]	2026-11-29T06:32:22.433Z	61a605f2-b066-5f2b-b3de-667778d05a18	ATTEMPT utc=2026-11-29T06:32:22.433179+00:00 prediction=5801207e-e962-498c-8d54-223c61332399 receive_count=1
+2026-11-29T06:32:22 [INFO]	2026-11-29T06:32:22.442Z	cb637b3c-6783-5fc3-895f-18b9ae9cb5a8	ATTEMPT utc=2026-11-29T06:32:22.442182+00:00 prediction=035fd849-144d-4480-87ab-b0da69317bf3 receive_count=1
+2026-11-29T06:32:25 END RequestId: 61a605f2-b066-5f2b-b3de-667778d05a18
+2026-11-29T06:32:25 REPORT RequestId: 61a605f2-b066-5f2b-b3de-667778d05a18	Duration: 120000.00 ms	Billed Duration: 120000 ms	Memory Size: 3008 MB	Max Memory Used: 834 MB	Status: timeout
+2026-11-29T06:32:30 [INFO]	2026-11-29T06:32:30.246Z	cb637b3c-6783-5fc3-895f-18b9ae9cb5a8	Prediction 035fd849-144d-4480-87ab-b0da69317bf3 completed
+2026-11-29T06:32:30 END RequestId: cb637b3c-6783-5fc3-895f-18b9ae9cb5a8
+2026-11-29T06:32:30 REPORT RequestId: cb637b3c-6783-5fc3-895f-18b9ae9cb5a8	Duration: 20424.71 ms	Billed Duration: 20425 ms	Memory Size: 3008 MB	Max Memory Used: 865 MB
+2026-11-29T06:32:38 START RequestId: b1b4073b-eb1a-5723-914e-64be2205f56a Version: $LATEST
+2026-11-29T06:32:38 [INFO]	2026-11-29T06:32:38.611Z	b1b4073b-eb1a-5723-914e-64be2205f56a	ATTEMPT utc=2026-11-29T06:32:38.611946+00:00 prediction=c9a605e1-d872-4ece-b053-28d8eeeac13b receive_count=1
+2026-11-29T06:32:42 [INFO]	2026-11-29T06:32:42.563Z	b1b4073b-eb1a-5723-914e-64be2205f56a	Prediction c9a605e1-d872-4ece-b053-28d8eeeac13b completed
+2026-11-29T06:32:42 END RequestId: b1b4073b-eb1a-5723-914e-64be2205f56a
+2026-11-29T06:32:42 REPORT RequestId: b1b4073b-eb1a-5723-914e-64be2205f56a	Duration: 32687.89 ms	Billed Duration: 32688 ms	Memory Size: 3008 MB	Max Memory Used: 858 MB
+2026-11-29T06:42:14 START RequestId: f49c0cf0-e176-58fb-9d94-6f752a02e7d5 Version: $LATEST
+2026-11-29T06:42:14 [ERROR]	2026-11-29T06:42:14.726Z	f49c0cf0-e176-58fb-9d94-6f752a02e7d5	Failed to process SQS message bf89b2a1-8d4f-4eea-96ed-ed78ae84521d
+2026-11-29T06:42:14 Traceback (most recent call last):
+2026-11-29T06:42:14 File "/var/task/backend/worker/handler.py", line 122, in claim_prediction
+2026-11-29T06:42:14 table.update_item(
+2026-11-29T06:42:14 ~~~~~~~~~~~~~~~~~^
+2026-11-29T06:42:14 Key={"predictionId": prediction_id},
+2026-11-29T06:42:14 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T06:42:14 ...<26 lines>...
+2026-11-29T06:42:14 },
+2026-11-29T06:42:14 ^^
+2026-11-29T06:42:14 )
+2026-11-29T06:42:14 ^
+2026-11-29T06:42:14 File "/var/lang/lib/python3.14/site-packages/boto3/resources/factory.py", line 581, in do_action
+2026-11-29T06:42:14 response = action(self, *args, **kwargs)
+2026-11-29T06:42:14 File "/var/lang/lib/python3.14/site-packages/boto3/resources/action.py", line 88, in __call__
+2026-11-29T06:42:14 response = getattr(parent.meta.client, operation_name)(*args, **params)
+2026-11-29T06:42:14 File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+2026-11-29T06:42:14 return self._make_api_call(operation_name, kwargs)
+2026-11-29T06:42:14 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T06:42:14 File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+2026-11-29T06:42:14 return func(*args, **kwargs)
+2026-11-29T06:42:14 File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+2026-11-29T06:42:14 raise error_class(parsed_response, operation_name)
+2026-11-29T06:42:14 botocore.errorfactory.ConditionalCheckFailedException: An error occurred (ConditionalCheckFailedException) when calling the UpdateItem operation: The conditional request failed
+2026-11-29T06:42:14 The above exception was the direct cause of the following exception:
+2026-11-29T06:42:14 Traceback (most recent call last):
+2026-11-29T06:42:14 File "/var/task/backend/worker/handler.py", line 402, in handler
+2026-11-29T06:42:14 process_message(message)
+2026-11-29T06:42:14 ~~~~~~~~~~~~~~~^^^^^^^^^
+2026-11-29T06:42:14 File "/var/task/backend/worker/handler.py", line 394, in process_message
+2026-11-29T06:42:14 process_upload(event, receive_count)
+2026-11-29T06:42:14 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T06:42:14 File "/var/task/backend/worker/handler.py", line 289, in process_upload
+2026-11-29T06:42:14 token = claim_prediction(
+2026-11-29T06:42:14 table,
+2026-11-29T06:42:14 ...<2 lines>...
+2026-11-29T06:42:14 key,
+2026-11-29T06:42:14 )
+2026-11-29T06:42:14 File "/var/task/backend/worker/handler.py", line 176, in claim_prediction
+2026-11-29T06:42:14 raise RuntimeError(
+2026-11-29T06:42:14 "Prediction is not available for processing"
+2026-11-29T06:42:14 ) from error
+2026-11-29T06:42:14 RuntimeError: Prediction is not available for processing
+2026-11-29T06:42:14 END RequestId: f49c0cf0-e176-58fb-9d94-6f752a02e7d5
+2026-11-29T06:42:14 REPORT RequestId: f49c0cf0-e176-58fb-9d94-6f752a02e7d5	Duration: 62.94 ms	Billed Duration: 63 ms	Memory Size: 3008 MB	Max Memory Used: 858 MB
+2026-11-29T06:54:19 START RequestId: fea4fe9d-ca5f-53b4-925e-9d1804195b73 Version: $LATEST
+2026-11-29T06:54:19 [INFO]	2026-11-29T06:54:19.650Z	fea4fe9d-ca5f-53b4-925e-9d1804195b73	ATTEMPT utc=2026-11-29T06:54:19.650384+00:00 prediction=5801207e-e962-498c-8d54-223c61332399 receive_count=3
+2026-11-29T06:54:24 [INFO]	2026-11-29T06:54:24.023Z	fea4fe9d-ca5f-53b4-925e-9d1804195b73	Prediction 5801207e-e962-498c-8d54-223c61332399 completed
+2026-11-29T06:54:24 END RequestId: fea4fe9d-ca5f-53b4-925e-9d1804195b73
+2026-11-29T06:54:24 REPORT RequestId: fea4fe9d-ca5f-53b4-925e-9d1804195b73	Duration: 4576.84 ms	Billed Duration: 9166 ms	Memory Size: 3008 MB	Max Memory Used: 864 MB	Init Duration: 4588.43 ms

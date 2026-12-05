@@ -1,0 +1,33 @@
+{
+  "asyncRequestId": "fdd64ee1-b300-49f9-a1ff-e25c3df8b9f4",
+  "attemptCount": "1",
+  "attempts": [
+    {
+      "requestId": "fdd64ee1-b300-49f9-a1ff-e25c3df8b9f4",
+      "startedAt": "2026-12-03T07:37:55.749105+00:00"
+    }
+  ],
+  "completedAt": "2026-12-03T07:38:00.927769+00:00",
+  "confidence": "0.34316813945770264",
+  "createdAt": "2026-12-03T07:35:56.441574+00:00",
+  "imageKey": "uploads/native/1725c365-b284-4691-ace2-768adbfb3daa.jpg",
+  "label": "Healthy",
+  "predictionId": "1725c365-b284-4691-ace2-768adbfb3daa",
+  "sequencer": "006B111BDDE9462487",
+  "status": "COMPLETED",
+  "top3": [
+    {
+      "confidence": "0.34316813945770264",
+      "label": "Healthy"
+    },
+    {
+      "confidence": "0.22524449229240417",
+      "label": "Powdery Mildew"
+    },
+    {
+      "confidence": "0.11779209971427917",
+      "label": "Anthracnose"
+    }
+  ],
+  "updatedAt": "2026-12-03T07:38:00.927769+00:00"
+}

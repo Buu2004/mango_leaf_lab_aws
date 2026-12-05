@@ -1,0 +1,25 @@
+{
+  "asyncRequestId": "bc21e983-b6e8-45e2-a260-66b296883b47",
+  "attemptCount": "2",
+  "attempts": [
+    {
+      "endedAt": "2026-12-03T07:40:39.152193+00:00",
+      "outcome": "RETRYING",
+      "requestId": "bc21e983-b6e8-45e2-a260-66b296883b47",
+      "startedAt": "2026-12-03T07:40:39.145032+00:00"
+    },
+    {
+      "endedAt": "2026-12-03T07:41:44.337054+00:00",
+      "outcome": "RETRYING",
+      "requestId": "bc21e983-b6e8-45e2-a260-66b296883b47",
+      "startedAt": "2026-12-03T07:41:44.329637+00:00"
+    }
+  ],
+  "createdAt": "2026-12-03T07:40:36.141127+00:00",
+  "errorCode": "RuntimeError",
+  "imageKey": "uploads/native/ce62fd84-4c43-40ef-a1a7-378fe6c7709e.jpg",
+  "predictionId": "ce62fd84-4c43-40ef-a1a7-378fe6c7709e",
+  "sequencer": "006B111CF5B58FE740",
+  "status": "RETRYING",
+  "updatedAt": "2026-12-03T07:41:44.337054+00:00"
+}

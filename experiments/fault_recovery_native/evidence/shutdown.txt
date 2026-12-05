@@ -1,0 +1,3 @@
+"0"
+Isolated intake bucket: mango-fr-phat-native-236843345549-input
+Isolated failure bucket: mango-fr-phat-native-failurebucket-zrizltqljhue

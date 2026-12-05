@@ -1,0 +1,202 @@
+test_completed_prediction_is_skipped (test_worker.WorkerTests.test_completed_prediction_is_skipped) ... ok
+test_failed_inference_is_retryable (test_worker.WorkerTests.test_failed_inference_is_retryable) ... Failed to process SQS message msg-1
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 394, in process_message
+    process_upload(event, receive_count)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 335, in process_upload
+    result = predict_image_bytes(
+        get_model(),
+        image_bytes,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1167, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1171, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1226, in _execute_mock_call
+    raise effect
+RuntimeError: Inference failed
+ok
+test_final_failure (test_worker.WorkerTests.test_final_failure) ... Failed to process SQS message msg-1
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 394, in process_message
+    process_upload(event, receive_count)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 335, in process_upload
+    result = predict_image_bytes(
+        get_model(),
+        image_bytes,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1167, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1171, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1226, in _execute_mock_call
+    raise effect
+RuntimeError: Inference failed
+ok
+test_partial_batch_failure (test_worker.WorkerTests.test_partial_batch_failure) ... Failed to process SQS message msg-2
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1167, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1171, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1230, in _execute_mock_call
+    raise result
+RuntimeError: Processing failed
+ok
+test_s3_test_event_is_ignored (test_worker.WorkerTests.test_s3_test_event_is_ignored) ... ok
+test_successful_inference (test_worker.WorkerTests.test_successful_inference) ... ok
+test_all_five_attempts_fail (test_worker_fault_injection.FaultInjectionTests.test_all_five_attempts_fail) ... FAULT_TEST utc=2026-11-29T02:56:47.705271+00:00 prediction=550e8400-e29b-41d4-a716-446655440000 receive_count=1
+Failed to process SQS message message-1
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 394, in process_message
+    process_upload(event, receive_count)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 313, in process_upload
+    raise RuntimeError("InjectedTransientFailure")
+RuntimeError: InjectedTransientFailure
+FAULT_TEST utc=2026-11-29T02:56:47.705490+00:00 prediction=550e8400-e29b-41d4-a716-446655440000 receive_count=2
+Failed to process SQS message message-1
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 394, in process_message
+    process_upload(event, receive_count)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 313, in process_upload
+    raise RuntimeError("InjectedTransientFailure")
+RuntimeError: InjectedTransientFailure
+FAULT_TEST utc=2026-11-29T02:56:47.705658+00:00 prediction=550e8400-e29b-41d4-a716-446655440000 receive_count=3
+Failed to process SQS message message-1
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 394, in process_message
+    process_upload(event, receive_count)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 313, in process_upload
+    raise RuntimeError("InjectedTransientFailure")
+RuntimeError: InjectedTransientFailure
+FAULT_TEST utc=2026-11-29T02:56:47.705817+00:00 prediction=550e8400-e29b-41d4-a716-446655440000 receive_count=4
+Failed to process SQS message message-1
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 394, in process_message
+    process_upload(event, receive_count)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 313, in process_upload
+    raise RuntimeError("InjectedTransientFailure")
+RuntimeError: InjectedTransientFailure
+FAULT_TEST utc=2026-11-29T02:56:47.705969+00:00 prediction=550e8400-e29b-41d4-a716-446655440000 receive_count=5
+Failed to process SQS message message-1
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 394, in process_message
+    process_upload(event, receive_count)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 313, in process_upload
+    raise RuntimeError("InjectedTransientFailure")
+RuntimeError: InjectedTransientFailure
+ok
+test_completed_duplicate_skips_injection (test_worker_fault_injection.FaultInjectionTests.test_completed_duplicate_skips_injection) ... ok
+test_empty_allowlist_disables_faults (test_worker_fault_injection.FaultInjectionTests.test_empty_allowlist_disables_faults) ... ok
+test_first_failure_then_success (test_worker_fault_injection.FaultInjectionTests.test_first_failure_then_success) ... FAULT_TEST utc=2026-11-29T02:56:47.706949+00:00 prediction=550e8400-e29b-41d4-a716-446655440000 receive_count=1
+Failed to process SQS message message-1
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 394, in process_message
+    process_upload(event, receive_count)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 313, in process_upload
+    raise RuntimeError("InjectedTransientFailure")
+RuntimeError: InjectedTransientFailure
+ok
+test_flag_defaults_to_disabled (test_worker_fault_injection.FaultInjectionTests.test_flag_defaults_to_disabled) ... ok
+test_invalid_attempts_disable_faults (test_worker_fault_injection.FaultInjectionTests.test_invalid_attempts_disable_faults) ... Invalid fault-test attempt count; injection disabled
+ok
+test_two_failures_then_success (test_worker_fault_injection.FaultInjectionTests.test_two_failures_then_success) ... FAULT_TEST utc=2026-11-29T02:56:47.708080+00:00 prediction=550e8400-e29b-41d4-a716-446655440000 receive_count=1
+Failed to process SQS message message-1
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 394, in process_message
+    process_upload(event, receive_count)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 313, in process_upload
+    raise RuntimeError("InjectedTransientFailure")
+RuntimeError: InjectedTransientFailure
+FAULT_TEST utc=2026-11-29T02:56:47.708358+00:00 prediction=550e8400-e29b-41d4-a716-446655440000 receive_count=2
+Failed to process SQS message message-1
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 394, in process_message
+    process_upload(event, receive_count)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 313, in process_upload
+    raise RuntimeError("InjectedTransientFailure")
+RuntimeError: InjectedTransientFailure
+ok
+test_unrelated_prediction_completes (test_worker_fault_injection.FaultInjectionTests.test_unrelated_prediction_completes) ... ok
+test_active_processing_claim_is_rejected (test_worker_recovery.WorkerRecoveryTests.test_active_processing_claim_is_rejected) ... ok
+test_claim_includes_expired_lease_recovery (test_worker_recovery.WorkerRecoveryTests.test_claim_includes_expired_lease_recovery) ... ok
+test_failure_status_matches_retry_limit (test_worker_recovery.WorkerRecoveryTests.test_failure_status_matches_retry_limit) ... ok
+test_max_receive_count_configuration (test_worker_recovery.WorkerRecoveryTests.test_max_receive_count_configuration) ... ok
+test_database_failure_is_retryable (test_worker_validation.WorkerValidationTests.test_database_failure_is_retryable) ... Failed to process SQS message test-message
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 402, in handler
+    process_message(message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 394, in process_message
+    process_upload(event, receive_count)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/backend/worker/handler.py", line 286, in process_upload
+    table = get_table()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1167, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1171, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1226, in _execute_mock_call
+    raise effect
+RuntimeError: Temporary DynamoDB failure
+ok
+test_invalid_keys_are_ignored (test_worker_validation.WorkerValidationTests.test_invalid_keys_are_ignored) ... Ignoring S3 event with unsupported key 'uploads/old-test.jpg': Invalid upload key
+Ignoring S3 event with unsupported key 'uploads/manual/sample.jpg': Invalid prediction ID
+Ignoring S3 event with unsupported key 'uploads/user-123/not-a-uuid.jpg': Invalid prediction ID
+ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.011s
+
+OK

@@ -1,0 +1,79 @@
+{
+  "case": "A1",
+  "prediction_id": "8cb1bb06-522f-4ab1-af2a-324b0f11b3e6",
+  "status": "COMPLETED",
+  "attempts_observed": 2,
+  "faults_observed": 1,
+  "first_failure_utc": "2026-12-03T07:38:43.268207+00:00",
+  "first_retry_utc": "2026-12-03T07:39:41.433358+00:00",
+  "completed_utc": "2026-12-03T07:39:41.676175+00:00",
+  "failed_utc": null,
+  "recovery_seconds": 58.407968,
+  "first_retry_wait_seconds": 58.165151,
+  "successful_processing_seconds": 0.242817,
+  "end_to_end_seconds": 59.735175,
+  "terminal_failure_seconds": null,
+  "billed_ms": 277,
+  "gb_seconds": 0.8136875000000001,
+  "duplicate_signals": 0,
+  "unexpected_reports": [],
+  "destination_verified": false,
+  "a1_target_met": true,
+  "smoke_ok": true,
+  "attempt_log": [
+    [
+      "2026-12-03T07:38:43.268043+00:00",
+      "7d13420b-176c-47fb-a22b-970d0282fbce",
+      "1"
+    ],
+    [
+      "2026-12-03T07:39:41.433358+00:00",
+      "7d13420b-176c-47fb-a22b-970d0282fbce",
+      "2"
+    ]
+  ],
+  "deliveries": [
+    [
+      "2026-12-03T07:38:43.260739+00:00",
+      "7d13420b-176c-47fb-a22b-970d0282fbce",
+      "006B111C819BD1AB5E",
+      "2026-12-03T07:38:41.941Z"
+    ],
+    [
+      "2026-12-03T07:39:41.425698+00:00",
+      "7d13420b-176c-47fb-a22b-970d0282fbce",
+      "006B111C819BD1AB5E",
+      "2026-12-03T07:38:41.941Z"
+    ]
+  ],
+  "fault_log": [
+    [
+      "2026-12-03T07:38:43.268207+00:00",
+      "7d13420b-176c-47fb-a22b-970d0282fbce",
+      "1"
+    ]
+  ],
+  "platform_timestamps": {
+    "START": {
+      "7d13420b-176c-47fb-a22b-970d0282fbce": [
+        "2026-12-03T07:38:43.260000+00:00",
+        "2026-12-03T07:39:41.425000+00:00"
+      ]
+    },
+    "END": {
+      "7d13420b-176c-47fb-a22b-970d0282fbce": [
+        "2026-12-03T07:38:43.277000+00:00",
+        "2026-12-03T07:39:41.684000+00:00"
+      ]
+    },
+    "REPORT": {
+      "7d13420b-176c-47fb-a22b-970d0282fbce": [
+        "2026-12-03T07:38:43.277000+00:00",
+        "2026-12-03T07:39:41.684000+00:00"
+      ]
+    }
+  },
+  "attempt_intervals_seconds": [
+    58.165315
+  ]
+}

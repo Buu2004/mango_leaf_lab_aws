@@ -1,0 +1,16 @@
+[
+    {
+        "StackId": "arn:aws:cloudformation:ap-southeast-2:236843345549:stack/mango-fr-phat-native/189eedb0-eeeb-11f1-a0d0-0affd2003fef",
+        "EventId": "AsyncConfiguration-CREATE_FAILED-2026-12-03T07:29:48.214Z",
+        "StackName": "mango-fr-phat-native",
+        "OperationId": "8a6e35c6-5f8b-4e4c-a30a-64060aef81f2",
+        "LogicalResourceId": "AsyncConfiguration",
+        "PhysicalResourceId": "mango-fr-phat-native|$LATEST",
+        "ResourceType": "AWS::Lambda::EventInvokeConfig",
+        "Timestamp": "2026-12-03T07:29:48.214000+00:00",
+        "ResourceStatus": "CREATE_FAILED",
+        "ResourceStatusReason": "Resource handler returned message: \"The function execution role does not have permissions to call PutObject on S3 (Service: Lambda, Status Code: 400, Request ID: 85316ab0-9e8e-4cb2-9cd1-801f228c5674) (SDK Attempt Count: 1)\" (RequestToken: 89fde079-bf4d-1129-15ed-d877933d9b38, HandlerErrorCode: InvalidRequest)",
+        "ResourceProperties": "{\"FunctionName\":\"mango-fr-phat-native\",\"MaximumRetryAttempts\":\"2\",\"DestinationConfig\":{\"OnFailure\":{\"Destination\":\"arn:aws:s3:::mango-fr-phat-native-failurebucket-4lvwgxevmbkq\"}},\"Qualifier\":\"$LATEST\",\"MaximumEventAgeInSeconds\":\"3600\"}",
+        "ClientRequestToken": "d0befd2d-10d6-4ad4-be0a-b4ae3cd69056"
+    }
+]

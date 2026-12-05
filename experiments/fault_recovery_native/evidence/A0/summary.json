@@ -1,0 +1,57 @@
+{
+  "case": "A0",
+  "prediction_id": "1725c365-b284-4691-ace2-768adbfb3daa",
+  "status": "COMPLETED",
+  "attempts_observed": 1,
+  "faults_observed": 0,
+  "first_failure_utc": null,
+  "first_retry_utc": null,
+  "completed_utc": "2026-12-03T07:38:00.927769+00:00",
+  "failed_utc": null,
+  "recovery_seconds": null,
+  "first_retry_wait_seconds": null,
+  "successful_processing_seconds": 5.141466,
+  "end_to_end_seconds": 122.651769,
+  "terminal_failure_seconds": null,
+  "billed_ms": 110972,
+  "gb_seconds": 325.98024999999996,
+  "duplicate_signals": 0,
+  "unexpected_reports": [],
+  "destination_verified": false,
+  "a1_target_met": null,
+  "smoke_ok": true,
+  "attempt_log": [
+    [
+      "2026-12-03T07:37:55.786303+00:00",
+      "fdd64ee1-b300-49f9-a1ff-e25c3df8b9f4",
+      "1"
+    ]
+  ],
+  "deliveries": [
+    [
+      "2026-12-03T07:37:55.585456+00:00",
+      "fdd64ee1-b300-49f9-a1ff-e25c3df8b9f4",
+      "006B111BDDE9462487",
+      "2026-12-03T07:35:58.276Z"
+    ]
+  ],
+  "fault_log": [],
+  "platform_timestamps": {
+    "START": {
+      "fdd64ee1-b300-49f9-a1ff-e25c3df8b9f4": [
+        "2026-12-03T07:37:55.584000+00:00"
+      ]
+    },
+    "END": {
+      "fdd64ee1-b300-49f9-a1ff-e25c3df8b9f4": [
+        "2026-12-03T07:38:00.936000+00:00"
+      ]
+    },
+    "REPORT": {
+      "fdd64ee1-b300-49f9-a1ff-e25c3df8b9f4": [
+        "2026-12-03T07:38:00.936000+00:00"
+      ]
+    }
+  },
+  "attempt_intervals_seconds": []
+}

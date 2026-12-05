@@ -1,0 +1,11 @@
+--- baseline/handler.py
++++ experiment/handler.py
+@@ -23,7 +23,7 @@
+ 
+ MAX_IMAGE_BYTES = 8 * 1024 * 1024
+ LEASE_SECONDS = 600
+-MAX_RECEIVE_COUNT = 5
++MAX_RECEIVE_COUNT = 11
+ MODEL_KEY = "models/efficientnetb0-mango-diseases-weights.h5"
+ 
+ 

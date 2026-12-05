@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 323" role="img">
+<title>Native Lambda fault recovery by prediction</title>
+<rect width="940" height="323" fill="#fff"/>
+<g fill="#17202d" font-family="sans-serif" font-size="13">
+<text x="22" y="24" font-size="19">Native Lambda fault recovery</text>
+<text x="22" y="48">Seconds since first worker attempt. Startup before A0 is outside this axis.</text>
+<path d="M75.00 65V278" stroke="#dbe2ea"/>
+<text x="75.00" y="298" text-anchor="middle">0</text>
+<path d="M167.86 65V278" stroke="#dbe2ea"/>
+<text x="167.86" y="298" text-anchor="middle">30</text>
+<path d="M260.71 65V278" stroke="#dbe2ea"/>
+<text x="260.71" y="298" text-anchor="middle">60</text>
+<path d="M353.57 65V278" stroke="#dbe2ea"/>
+<text x="353.57" y="298" text-anchor="middle">90</text>
+<path d="M446.43 65V278" stroke="#dbe2ea"/>
+<text x="446.43" y="298" text-anchor="middle">120</text>
+<path d="M539.29 65V278" stroke="#dbe2ea"/>
+<text x="539.29" y="298" text-anchor="middle">150</text>
+<path d="M632.14 65V278" stroke="#dbe2ea"/>
+<text x="632.14" y="298" text-anchor="middle">180</text>
+<path d="M725.00 65V278" stroke="#dbe2ea"/>
+<text x="725.00" y="298" text-anchor="middle">210</text>
+<text x="22" y="86">A0</text>
+<path d="M75 81H90.91" stroke="#9caec4" stroke-width="2"/>
+<rect x="86.91" y="85" width="8" height="8" fill="#21815e"/>
+<text x="755" y="86" fill="#21815e">Completed at 5.14 s</text>
+<circle cx="75.00" cy="81" r="5" fill="#3565a7"/>
+<text x="75.00" y="71" text-anchor="middle" font-size="11">1</text>
+<text x="22" y="138">A1</text>
+<path d="M75 133H255.79" stroke="#9caec4" stroke-width="2"/>
+<rect x="251.79" y="137" width="8" height="8" fill="#21815e"/>
+<text x="755" y="138" fill="#21815e">Completed at 58.41 s</text>
+<circle cx="75.00" cy="133" r="5" fill="#3565a7"/>
+<text x="75.00" y="123" text-anchor="middle" font-size="11">1</text>
+<circle cx="255.04" cy="133" r="5" fill="#3565a7"/>
+<text x="255.04" y="123" text-anchor="middle" font-size="11">2</text>
+<text x="22" y="190">A2</text>
+<path d="M75 185H680.57" stroke="#9caec4" stroke-width="2"/>
+<rect x="676.57" y="189" width="8" height="8" fill="#21815e"/>
+<text x="755" y="190" fill="#21815e">Completed at 195.64 s</text>
+<circle cx="75.00" cy="185" r="5" fill="#3565a7"/>
+<text x="75.00" y="175" text-anchor="middle" font-size="11">1</text>
+<circle cx="276.76" cy="185" r="5" fill="#3565a7"/>
+<text x="276.76" y="175" text-anchor="middle" font-size="11">2</text>
+<circle cx="679.78" cy="185" r="5" fill="#3565a7"/>
+<text x="679.78" y="175" text-anchor="middle" font-size="11">3</text>
+<text x="22" y="242">A3</text>
+<path d="M75 237H651.84" stroke="#9caec4" stroke-width="2"/>
+<rect x="647.84" y="241" width="8" height="8" fill="#bf3c43"/>
+<text x="755" y="242" fill="#bf3c43">Failed at 186.36 s</text>
+<circle cx="75.00" cy="237" r="5" fill="#3565a7"/>
+<text x="75.00" y="227" text-anchor="middle" font-size="11">1</text>
+<circle cx="279.82" cy="237" r="5" fill="#3565a7"/>
+<text x="279.82" y="227" text-anchor="middle" font-size="11">2</text>
+<circle cx="651.84" cy="237" r="5" fill="#3565a7"/>
+<text x="651.84" y="227" text-anchor="middle" font-size="11">3</text>
+</g></svg>

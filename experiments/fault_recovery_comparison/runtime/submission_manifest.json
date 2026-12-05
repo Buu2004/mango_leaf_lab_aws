@@ -1,0 +1,150 @@
+{
+  "run": "26120316487aeeb",
+  "stack": "mango-fr-phat-cmp-26120316487aeeb",
+  "baseline": {
+    "image": "236843345549.dkr.ecr.ap-southeast-2.amazonaws.com/mango-fr-phat-worker@sha256:9fb9611c95464694733a08913d3cd6e62826bfd5d370c0cb2bd3df474c2cf255",
+    "model_bucket": "mango-fr-phat-model-236843345549-ap-southeast-2",
+    "model_etag": "\"deb4f812cf958283adf99999280c0030\"",
+    "model_size": 17817728,
+    "model_version": "PsB0n5eYILpccULoKHpMOiDfiMaRQUbK",
+    "data_bucket": "mango-fr-phat-data-236843345549-ap-southeast-2",
+    "queue": {
+      "VisibilityTimeout": "720",
+      "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads-dlq\",\"maxReceiveCount\":5}",
+      "QueueArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads"
+    },
+    "mapping": {
+      "UUID": "7af3d387-0cd0-46df-8c94-3aefc85b4f96",
+      "State": "Disabled",
+      "BatchSize": 1,
+      "EventSourceArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads",
+      "ScalingConfig": {
+        "MaximumConcurrency": 2
+      },
+      "FunctionResponseTypes": [
+        "ReportBatchItemFailures"
+      ]
+    }
+  },
+  "image": {
+    "source": "F1 S3 object",
+    "sha256": "6b9392d5d84df25ec256b4a0daa8761d2280ce0e268b36f789e1fa6a16da8dae",
+    "bytes": 38349,
+    "suffix": ".jpg",
+    "content_type": "image/jpeg"
+  },
+  "cases": [
+    {
+      "name": "A-Baseline",
+      "architecture": "A",
+      "mode": "baseline",
+      "phase": 1,
+      "id": "50303015-0c08-422b-b71a-e90ae16fa401",
+      "key": "uploads/comparison/50303015-0c08-422b-b71a-e90ae16fa401.jpg"
+    },
+    {
+      "name": "B-Baseline",
+      "architecture": "B",
+      "mode": "baseline",
+      "phase": 1,
+      "id": "f33c00b0-9df2-4283-9858-99293b2f8a86",
+      "key": "uploads/comparison/f33c00b0-9df2-4283-9858-99293b2f8a86.jpg"
+    },
+    {
+      "name": "A1-R01",
+      "architecture": "A",
+      "mode": "single",
+      "phase": 2,
+      "id": "fd93d42f-8089-4d8c-b6e0-c215c9711651",
+      "key": "uploads/comparison/fd93d42f-8089-4d8c-b6e0-c215c9711651.jpg"
+    },
+    {
+      "name": "B1-R01",
+      "architecture": "B",
+      "mode": "single",
+      "phase": 2,
+      "id": "e2722444-889c-45e4-b02f-b75137747f9d",
+      "key": "uploads/comparison/e2722444-889c-45e4-b02f-b75137747f9d.jpg"
+    },
+    {
+      "name": "A1-R02",
+      "architecture": "A",
+      "mode": "single",
+      "phase": 2,
+      "id": "b3207ad1-9da6-4a97-bf29-d5de4bf09e48",
+      "key": "uploads/comparison/b3207ad1-9da6-4a97-bf29-d5de4bf09e48.jpg"
+    },
+    {
+      "name": "B1-R02",
+      "architecture": "B",
+      "mode": "single",
+      "phase": 2,
+      "id": "03729dfb-5c99-49cc-9be4-f3edc76d61bd",
+      "key": "uploads/comparison/03729dfb-5c99-49cc-9be4-f3edc76d61bd.jpg"
+    },
+    {
+      "name": "A1-R03",
+      "architecture": "A",
+      "mode": "single",
+      "phase": 2,
+      "id": "f158968c-0f4f-4d7d-9a70-5575268f8860",
+      "key": "uploads/comparison/f158968c-0f4f-4d7d-9a70-5575268f8860.jpg"
+    },
+    {
+      "name": "B1-R03",
+      "architecture": "B",
+      "mode": "single",
+      "phase": 2,
+      "id": "99f3eec7-e86d-4b97-8cda-7fbce103f979",
+      "key": "uploads/comparison/99f3eec7-e86d-4b97-8cda-7fbce103f979.jpg"
+    },
+    {
+      "name": "A1-R04",
+      "architecture": "A",
+      "mode": "single",
+      "phase": 2,
+      "id": "544a998f-83af-4a25-897b-5c5bcce096f8",
+      "key": "uploads/comparison/544a998f-83af-4a25-897b-5c5bcce096f8.jpg"
+    },
+    {
+      "name": "B1-R04",
+      "architecture": "B",
+      "mode": "single",
+      "phase": 2,
+      "id": "29dcc499-9b56-4d14-b6c8-db9c98db844b",
+      "key": "uploads/comparison/29dcc499-9b56-4d14-b6c8-db9c98db844b.jpg"
+    },
+    {
+      "name": "A1-R05",
+      "architecture": "A",
+      "mode": "single",
+      "phase": 2,
+      "id": "db3b8c8b-bb43-46dd-bfe5-4997bebd1702",
+      "key": "uploads/comparison/db3b8c8b-bb43-46dd-bfe5-4997bebd1702.jpg"
+    },
+    {
+      "name": "B1-R05",
+      "architecture": "B",
+      "mode": "single",
+      "phase": 2,
+      "id": "6ea64203-bc9a-4ff3-85e9-1800f11f63d0",
+      "key": "uploads/comparison/6ea64203-bc9a-4ff3-85e9-1800f11f63d0.jpg"
+    },
+    {
+      "name": "A-HardTimeout",
+      "architecture": "A",
+      "mode": "timeout",
+      "phase": 3,
+      "id": "5b5a3463-d56e-4dd8-a40b-05e2931714e1",
+      "key": "uploads/comparison/5b5a3463-d56e-4dd8-a40b-05e2931714e1.jpg"
+    },
+    {
+      "name": "A-Duplicate",
+      "architecture": "A",
+      "mode": "duplicate",
+      "phase": 4,
+      "id": "07a91713-a5f4-42ab-a57e-7c9753ce90a4",
+      "key": "uploads/comparison/07a91713-a5f4-42ab-a57e-7c9753ce90a4.jpg"
+    }
+  ]
+}

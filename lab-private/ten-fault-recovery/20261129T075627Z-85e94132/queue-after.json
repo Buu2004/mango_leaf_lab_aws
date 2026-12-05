@@ -1,0 +1,16 @@
+{
+  "QueueArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads",
+  "ApproximateNumberOfMessages": "0",
+  "ApproximateNumberOfMessagesNotVisible": "0",
+  "ApproximateNumberOfMessagesDelayed": "0",
+  "CreatedTimestamp": "1795921047",
+  "LastModifiedTimestamp": "1795939080",
+  "VisibilityTimeout": "720",
+  "MaximumMessageSize": "1048576",
+  "MessageRetentionPeriod": "345600",
+  "DelaySeconds": "0",
+  "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"AllowDataBucketNotifications\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"s3.amazonaws.com\"},\"Action\":\"sqs:SendMessage\",\"Resource\":\"arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads\",\"Condition\":{\"StringEquals\":{\"aws:SourceAccount\":\"236843345549\"},\"ArnEquals\":{\"aws:SourceArn\":\"arn:aws:s3:::mango-fr-phat-data-236843345549-ap-southeast-2\"}}}]}",
+  "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads-dlq\",\"maxReceiveCount\":11}",
+  "ReceiveMessageWaitTimeSeconds": "10",
+  "SqsManagedSseEnabled": "true"
+}

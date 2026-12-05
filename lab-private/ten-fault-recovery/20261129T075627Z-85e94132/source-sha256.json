@@ -1,0 +1,7 @@
+{
+  "backend/worker/Dockerfile": "0a197dee2310f8e0418ab3ff23e4472082d68dd04dec940b1c1f0398f89533a2",
+  "backend/worker/requirements.txt": "a32f52ad4c90d58de54c6eb99696d11fff8a03d10160002df63a91f1da8f9fde",
+  "backend/worker/handler.py": "707662a7446b3e9a06b063f0a5383c601e38fbe7b32d7b0c2ed1e639606e6948",
+  "backend/worker/inference.py": "937748c968c319dc1a3f8837e16132350fa7314f22b45ec06e835cfaed91fc59",
+  "ml/model.py": "d9130a3ee9b601cc2cc553fced3f00f96b53f1b9ac4870b839c3e26fe3b91e54"
+}

@@ -1,0 +1,50 @@
+{
+    "FunctionName": "mango-fr-phat-worker",
+    "FunctionArn": "arn:aws:lambda:ap-southeast-2:236843345549:function:mango-fr-phat-worker",
+    "Role": "arn:aws:iam::236843345549:role/mango-fr-phat-runtime-WorkerRole-4Ax6ZcelTjqK",
+    "CodeSize": 0,
+    "Description": "",
+    "Timeout": 120,
+    "MemorySize": 3008,
+    "LastModified": "2026-11-29T07:06:56.000+0000",
+    "CodeSha256": "9fb9611c95464694733a08913d3cd6e62826bfd5d370c0cb2bd3df474c2cf255",
+    "Version": "$LATEST",
+    "VpcConfig": {
+        "SubnetIds": [],
+        "SecurityGroupIds": [],
+        "VpcId": "",
+        "Ipv6AllowedForDualStack": false
+    },
+    "Environment": {
+        "Variables": {
+            "TF_CPP_MIN_LOG_LEVEL": "2",
+            "MANGO_FAULT_TEST_FAIL_ATTEMPTS": "1",
+            "MANGO_FAULT_TEST_PREDICTION_IDS": "a0e65fc0-7ad3-4eb5-80fb-883ea8081cc1",
+            "DATA_BUCKET": "mango-fr-phat-data-236843345549-ap-southeast-2",
+            "MODEL_BUCKET": "mango-fr-phat-model-236843345549-ap-southeast-2",
+            "MANGO_FAULT_TEST_ENABLED": "1",
+            "PREDICTIONS_TABLE": "mango-fr-phat-predictions"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "78e7a329-75f3-4b1f-9224-a48338d136b1",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Image",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/mango-fr-phat-worker"
+    }
+}

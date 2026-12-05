@@ -1,0 +1,1160 @@
+{
+  "events": [
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154615,
+      "message": "START RequestId: 5bc0897d-c55c-5313-9d92-eaf818cef678 Version: $LATEST\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781479133607667169970592776524750342060951293394944"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154781,
+      "message": "[INFO]\t2026-11-29T07:59:14.781Z\t5bc0897d-c55c-5313-9d92-eaf818cef678\tATTEMPT utc=2026-11-29T07:59:14.781612+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=1\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482835531370126054034271453983601688961286144001"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154781,
+      "message": "[WARNING]\t2026-11-29T07:59:14.781Z\t5bc0897d-c55c-5313-9d92-eaf818cef678\tFAULT_TEST utc=2026-11-29T07:59:14.781835+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=1\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482835531370126054034271453983601688961286144002"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154787,
+      "message": "[ERROR]\t2026-11-29T07:59:14.786Z\t5bc0897d-c55c-5313-9d92-eaf818cef678\tFailed to process SQS message ea4613b2-0e89-48a0-93df-3d63229b8f0b\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482969335841317237773120668293237579130322026499"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154787,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482969335841317237773120668293237579130322026500"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154787,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 402, in handler\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482969335841317237773120668293237579130322026501"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154787,
+      "message": "process_message(message)\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482969335841317237773120668293237579130322026502"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154787,
+      "message": "~~~~~~~~~~~~~~~^^^^^^^^^\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482969335841317237773120668293237579130322026503"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154787,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 394, in process_message\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482969335841317237773120668293237579130322026504"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154787,
+      "message": "process_upload(event, receive_count)\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482969335841317237773120668293237579130322026505"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154787,
+      "message": "~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482969335841317237773120668293237579130322026506"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154787,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 313, in process_upload\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482969335841317237773120668293237579130322026507"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154787,
+      "message": "raise RuntimeError(\"InjectedTransientFailure\")\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781482969335841317237773120668293237579130322026508"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154787,
+      "message": "RuntimeError: InjectedTransientFailure",
+      "ingestionTime": 1795939497135,
+      "eventId": "40050781482969335841317238176303390054586518705931616256"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154789,
+      "message": "END RequestId: 5bc0897d-c55c-5313-9d92-eaf818cef678\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781483013937331714299019403739729782875853333987341"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b803977500c43fe9e05b33b8ef22676",
+      "timestamp": 1795939154789,
+      "message": "REPORT RequestId: 5bc0897d-c55c-5313-9d92-eaf818cef678\tDuration: 173.09 ms\tBilled Duration: 174 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\t\n",
+      "ingestionTime": 1795939163630,
+      "eventId": "40050781483013937331714299019403739729782875853333987342"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879069,
+      "message": "START RequestId: 474fac41-6a68-5a87-acf9-cfc48a262a2e Version: $LATEST\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797634997669723474028846761829876172881022106009600"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879288,
+      "message": "[INFO]\t2026-11-29T08:11:19.288Z\t474fac41-6a68-5a87-acf9-cfc48a262a2e\tATTEMPT utc=2026-11-29T08:11:19.288190+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=2\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797639881532921952235314758152177882872191915720705"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879288,
+      "message": "[WARNING]\t2026-11-29T08:11:19.288Z\t474fac41-6a68-5a87-acf9-cfc48a262a2e\tFAULT_TEST utc=2026-11-29T08:11:19.288413+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=2\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797639881532921952235314758152177882872191915720706"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879295,
+      "message": "[ERROR]\t2026-11-29T08:11:19.294Z\t474fac41-6a68-5a87-acf9-cfc48a262a2e\tFailed to process SQS message ea4613b2-0e89-48a0-93df-3d63229b8f0b\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640037638138341949676748902205791410722457583619"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879295,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640037638138341949676748902205791410722457583620"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879295,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 402, in handler\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640037638138341949676748902205791410722457583621"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879295,
+      "message": "process_message(message)\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640037638138341949676748902205791410722457583622"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879295,
+      "message": "~~~~~~~~~~~~~~~^^^^^^^^^\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640037638138341949676748902205791410722457583623"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879295,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 394, in process_message\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640037638138341949676748902205791410722457583624"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879295,
+      "message": "process_upload(event, receive_count)\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640037638138341949676748902205791410722457583625"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879295,
+      "message": "~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640037638138341949676748902205791410722457583626"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879295,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 313, in process_upload\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640037638138341949676748902205791410722457583627"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879295,
+      "message": "raise RuntimeError(\"InjectedTransientFailure\")\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640037638138341949676748902205791410722457583628"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879295,
+      "message": "RuntimeError: InjectedTransientFailure",
+      "ingestionTime": 1795940217134,
+      "eventId": "40050797640037638138341950074489376945278070527738445824"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879297,
+      "message": "END RequestId: 474fac41-6a68-5a87-acf9-cfc48a262a2e\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640082239628739010923031973642336707445469544461"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]80cfd1ad49154a4e826f16a17d84ca41",
+      "timestamp": 1795939879297,
+      "message": "REPORT RequestId: 474fac41-6a68-5a87-acf9-cfc48a262a2e\tDuration: 227.62 ms\tBilled Duration: 4516 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 4288.05 ms\t\n",
+      "ingestionTime": 1795939888131,
+      "eventId": "40050797640082239628739010923031973642336707445469544462"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598577,
+      "message": "START RequestId: 60983a58-6f31-5c07-afde-59dd8c16976f Version: $LATEST\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813680562246027845625029644356642895240825425297408"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598768,
+      "message": "[INFO]\t2026-11-29T08:23:18.768Z\t60983a58-6f31-5c07-afde-59dd8c16976f\tATTEMPT utc=2026-11-29T08:23:18.767962+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=3\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684821688360764974049677678832971077873067556865"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598768,
+      "message": "[WARNING]\t2026-11-29T08:23:18.768Z\t60983a58-6f31-5c07-afde-59dd8c16976f\tFAULT_TEST utc=2026-11-29T08:23:18.768162+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=3\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684821688360764974049677678832971077873067556866"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598774,
+      "message": "[ERROR]\t2026-11-29T08:23:18.773Z\t60983a58-6f31-5c07-afde-59dd8c16976f\tFailed to process SQS message ea4613b2-0e89-48a0-93df-3d63229b8f0b\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684955492831956157788526893142606968042103439363"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598774,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684955492831956157788526893142606968042103439364"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598774,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 402, in handler\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684955492831956157788526893142606968042103439365"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598774,
+      "message": "process_message(message)\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684955492831956157788526893142606968042103439366"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598774,
+      "message": "~~~~~~~~~~~~~~~^^^^^^^^^\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684955492831956157788526893142606968042103439367"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598774,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 394, in process_message\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684955492831956157788526893142606968042103439368"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598774,
+      "message": "process_upload(event, receive_count)\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684955492831956157788526893142606968042103439369"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598774,
+      "message": "~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684955492831956157788526893142606968042103439370"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598774,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 313, in process_upload\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684955492831956157788526893142606968042103439371"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598774,
+      "message": "raise RuntimeError(\"InjectedTransientFailure\")\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813684955492831956157788526893142606968042103439372"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598774,
+      "message": "RuntimeError: InjectedTransientFailure",
+      "ingestionTime": 1795940937135,
+      "eventId": "40050813684955492831956158193893743502723356060832038912"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598776,
+      "message": "END RequestId: 60983a58-6f31-5c07-afde-59dd8c16976f\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813685000094322353219034809964579152264765115400205"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]52bcd64d3b7c43e1aa819719fa06913b",
+      "timestamp": 1795940598776,
+      "message": "REPORT RequestId: 60983a58-6f31-5c07-afde-59dd8c16976f\tDuration: 198.35 ms\tBilled Duration: 3985 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 3786.06 ms\t\n",
+      "ingestionTime": 1795940601823,
+      "eventId": "40050813685000094322353219034809964579152264765115400206"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319519,
+      "message": "START RequestId: 51fde138-817f-5345-885e-82bd64886a95 Version: $LATEST\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829758106090946910134813273507470816984852354498560"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319726,
+      "message": "[INFO]\t2026-11-29T08:35:19.726Z\t51fde138-817f-5345-885e-82bd64886a95\tATTEMPT utc=2026-11-29T08:35:19.725983+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=4\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762722345203005973803571401153255195684092444673"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319726,
+      "message": "[WARNING]\t2026-11-29T08:35:19.726Z\t51fde138-817f-5345-885e-82bd64886a95\tFAULT_TEST utc=2026-11-29T08:35:19.726212+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=4\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762722345203005973803571401153255195684092444674"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319733,
+      "message": "[ERROR]\t2026-11-29T08:35:19.732Z\t51fde138-817f-5345-885e-82bd64886a95\tFailed to process SQS message ea4613b2-0e89-48a0-93df-3d63229b8f0b\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762878450419395688165562151181163734214634307587"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319733,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762878450419395688165562151181163734214634307588"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319733,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 402, in handler\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762878450419395688165562151181163734214634307589"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319733,
+      "message": "process_message(message)\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762878450419395688165562151181163734214634307590"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319733,
+      "message": "~~~~~~~~~~~~~~~^^^^^^^^^\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762878450419395688165562151181163734214634307591"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319733,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 394, in process_message\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762878450419395688165562151181163734214634307592"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319733,
+      "message": "process_upload(event, receive_count)\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762878450419395688165562151181163734214634307593"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319733,
+      "message": "~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762878450419395688165562151181163734214634307594"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319733,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 313, in process_upload\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762878450419395688165562151181163734214634307595"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319733,
+      "message": "raise RuntimeError(\"InjectedTransientFailure\")\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762878450419395688165562151181163734214634307596"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319733,
+      "message": "RuntimeError: InjectedTransientFailure",
+      "ingestionTime": 1795941657138,
+      "eventId": "40050829762878450419395688562774209568395390093266518016"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319735,
+      "message": "END RequestId: 51fde138-817f-5345-885e-82bd64886a95\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762923051909792749411845222617709030937646268429"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]2fadc50eacba43479d6ba67d4f481691",
+      "timestamp": 1795941319735,
+      "message": "REPORT RequestId: 51fde138-817f-5345-885e-82bd64886a95\tDuration: 214.78 ms\tBilled Duration: 4787 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 4571.66 ms\t\n",
+      "ingestionTime": 1795941328572,
+      "eventId": "40050829762923051909792749411845222617709030937646268430"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942038883,
+      "message": "START RequestId: 9d6131bc-2639-560c-a3ad-5239cefe1eba Version: $LATEST\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845800459359942693321260208151244658917727783813120"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039075,
+      "message": "[INFO]\t2026-11-29T08:47:19.075Z\t9d6131bc-2639-560c-a3ad-5239cefe1eba\tATTEMPT utc=2026-11-29T08:47:19.075009+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=5\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804741103020811200903383009153007403136932052993"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039075,
+      "message": "[WARNING]\t2026-11-29T08:47:19.075Z\t9d6131bc-2639-560c-a3ad-5239cefe1eba\tFAULT_TEST utc=2026-11-29T08:47:19.075226+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=5\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804741103020811200903383009153007403136932052994"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039082,
+      "message": "[ERROR]\t2026-11-29T08:47:19.081Z\t9d6131bc-2639-560c-a3ad-5239cefe1eba\tFailed to process SQS message ea4613b2-0e89-48a0-93df-3d63229b8f0b\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804897208237200915265373759180915941667473915907"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039082,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804897208237200915265373759180915941667473915908"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039082,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 402, in handler\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804897208237200915265373759180915941667473915909"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039082,
+      "message": "process_message(message)\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804897208237200915265373759180915941667473915910"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039082,
+      "message": "~~~~~~~~~~~~~~~^^^^^^^^^\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804897208237200915265373759180915941667473915911"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039082,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 394, in process_message\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804897208237200915265373759180915941667473915912"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039082,
+      "message": "process_upload(event, receive_count)\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804897208237200915265373759180915941667473915913"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039082,
+      "message": "~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804897208237200915265373759180915941667473915914"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039082,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 313, in process_upload\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804897208237200915265373759180915941667473915915"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039082,
+      "message": "raise RuntimeError(\"InjectedTransientFailure\")\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804897208237200915265373759180915941667473915916"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039082,
+      "message": "RuntimeError: InjectedTransientFailure",
+      "ingestionTime": 1795942377139,
+      "eventId": "40050845804897208237200915673779288671494715358399692800"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039084,
+      "message": "END RequestId: 9d6131bc-2639-560c-a3ad-5239cefe1eba\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804941809727597976511656830617461238390485876749"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]7e377bbbf0a542b3aeecfdb4947ac7c7",
+      "timestamp": 1795942039084,
+      "message": "REPORT RequestId: 9d6131bc-2639-560c-a3ad-5239cefe1eba\tDuration: 200.23 ms\tBilled Duration: 4278 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 4076.87 ms\t\n",
+      "ingestionTime": 1795942039314,
+      "eventId": "40050845804941809727597976511656830617461238390485876750"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758608,
+      "message": "START RequestId: 42373724-b119-5f99-b20a-54a15a8e6aab Version: $LATEST\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861850863197955146062673311230911873671988194508800"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758801,
+      "message": "[INFO]\t2026-11-29T08:59:18.801Z\t42373724-b119-5f99-b20a-54a15a8e6aab\tATTEMPT utc=2026-11-29T08:59:18.801569+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=6\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855167241778462472939627624538494805758848729089"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758801,
+      "message": "[WARNING]\t2026-11-29T08:59:18.801Z\t42373724-b119-5f99-b20a-54a15a8e6aab\tFAULT_TEST utc=2026-11-29T08:59:18.801795+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=6\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855167241778462472939627624538494805758848729090"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758808,
+      "message": "[ERROR]\t2026-11-29T08:59:18.807Z\t42373724-b119-5f99-b20a-54a15a8e6aab\tFailed to process SQS message ea4613b2-0e89-48a0-93df-3d63229b8f0b\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855323346994852187301618374566403344289390592003"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758808,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855323346994852187301618374566403344289390592004"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758808,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 402, in handler\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855323346994852187301618374566403344289390592005"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758808,
+      "message": "process_message(message)\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855323346994852187301618374566403344289390592006"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758808,
+      "message": "~~~~~~~~~~~~~~~^^^^^^^^^\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855323346994852187301618374566403344289390592007"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758808,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 394, in process_message\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855323346994852187301618374566403344289390592008"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758808,
+      "message": "process_upload(event, receive_count)\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855323346994852187301618374566403344289390592009"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758808,
+      "message": "~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855323346994852187301618374566403344289390592010"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758808,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 313, in process_upload\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855323346994852187301618374566403344289390592011"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758808,
+      "message": "raise RuntimeError(\"InjectedTransientFailure\")\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855323346994852187301618374566403344289390592012"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758808,
+      "message": "RuntimeError: InjectedTransientFailure",
+      "ingestionTime": 1795942797130,
+      "eventId": "40050861855323346994852187346453762316850056836702535680"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758810,
+      "message": "END RequestId: 42373724-b119-5f99-b20a-54a15a8e6aab\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855367948485249248547901446002948641012402552845"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]72f2ef7061b54e379e7719144fdae9a8",
+      "timestamp": 1795942758810,
+      "message": "REPORT RequestId: 42373724-b119-5f99-b20a-54a15a8e6aab\tDuration: 200.66 ms\tBilled Duration: 4014 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 3812.68 ms\t\n",
+      "ingestionTime": 1795942760043,
+      "eventId": "40050861855367948485249248547901446002948641012402552846"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479498,
+      "message": "START RequestId: 992bface-50fc-5a89-a49b-994bbe9bf7e0 Version: $LATEST\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877927247404123886980055710577528514088297402007552"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479708,
+      "message": "[INFO]\t2026-11-29T09:11:19.707Z\t992bface-50fc-5a89-a49b-994bbe9bf7e0\tATTEMPT utc=2026-11-29T09:11:19.707913+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=7\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877931930560615578410915433078365770244213657894913"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479708,
+      "message": "[WARNING]\t2026-11-29T09:11:19.708Z\t992bface-50fc-5a89-a49b-994bbe9bf7e0\tFAULT_TEST utc=2026-11-29T09:11:19.708137+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=7\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877931930560615578410915433078365770244213657894914"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479714,
+      "message": "[ERROR]\t2026-11-29T09:11:19.713Z\t992bface-50fc-5a89-a49b-994bbe9bf7e0\tFailed to process SQS message ea4613b2-0e89-48a0-93df-3d63229b8f0b\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932064365086769594654282292675406134382693777411"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479714,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932064365086769594654282292675406134382693777412"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479714,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 402, in handler\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932064365086769594654282292675406134382693777413"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479714,
+      "message": "process_message(message)\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932064365086769594654282292675406134382693777414"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479714,
+      "message": "~~~~~~~~~~~~~~~^^^^^^^^^\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932064365086769594654282292675406134382693777415"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479714,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 394, in process_message\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932064365086769594654282292675406134382693777416"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479714,
+      "message": "process_upload(event, receive_count)\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932064365086769594654282292675406134382693777417"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479714,
+      "message": "~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932064365086769594654282292675406134382693777418"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479714,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 313, in process_upload\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932064365086769594654282292675406134382693777419"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479714,
+      "message": "raise RuntimeError(\"InjectedTransientFailure\")\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932064365086769594654282292675406134382693777420"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479714,
+      "message": "RuntimeError: InjectedTransientFailure",
+      "ingestionTime": 1795943517133,
+      "eventId": "40050877932064365086769594688832604264009194577612767232"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479717,
+      "message": "END RequestId: 992bface-50fc-5a89-a49b-994bbe9bf7e0\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932131267322365186523706899830224079467211718669"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]ff29a2590a42408ba6440b11e60c88b8",
+      "timestamp": 1795943479717,
+      "message": "REPORT RequestId: 992bface-50fc-5a89-a49b-994bbe9bf7e0\tDuration: 218.60 ms\tBilled Duration: 4792 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 4572.75 ms\t\n",
+      "ingestionTime": 1795943488554,
+      "eventId": "40050877932131267322365186523706899830224079467211718670"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198403,
+      "message": "START RequestId: e78a8d22-2a88-5b9b-8ac2-eea7dbb803d7 Version: $LATEST\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893959364631073544610490553754070412688798824923136"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198588,
+      "message": "[INFO]\t2026-11-29T09:23:18.588Z\te78a8d22-2a88-5b9b-8ac2-eea7dbb803d7\tATTEMPT utc=2026-11-29T09:23:18.588421+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=8\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963490268935272775771737861950852635677431300097"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198588,
+      "message": "[WARNING]\t2026-11-29T09:23:18.588Z\te78a8d22-2a88-5b9b-8ac2-eea7dbb803d7\tFAULT_TEST utc=2026-11-29T09:23:18.588592+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=8\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963490268935272775771737861950852635677431300098"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198595,
+      "message": "[ERROR]\t2026-11-29T09:23:18.594Z\te78a8d22-2a88-5b9b-8ac2-eea7dbb803d7\tFailed to process SQS message ea4613b2-0e89-48a0-93df-3d63229b8f0b\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963646374151662490133728611978761174207973163011"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198595,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963646374151662490133728611978761174207973163012"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198595,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 402, in handler\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963646374151662490133728611978761174207973163013"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198595,
+      "message": "process_message(message)\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963646374151662490133728611978761174207973163014"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198595,
+      "message": "~~~~~~~~~~~~~~~^^^^^^^^^\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963646374151662490133728611978761174207973163015"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198595,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 394, in process_message\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963646374151662490133728611978761174207973163016"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198595,
+      "message": "process_upload(event, receive_count)\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963646374151662490133728611978761174207973163017"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198595,
+      "message": "~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963646374151662490133728611978761174207973163018"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198595,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 313, in process_upload\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963646374151662490133728611978761174207973163019"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198595,
+      "message": "raise RuntimeError(\"InjectedTransientFailure\")\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963646374151662490133728611978761174207973163020"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198595,
+      "message": "RuntimeError: InjectedTransientFailure",
+      "ingestionTime": 1795944237130,
+      "eventId": "40050893963646374151662490169594108920605126593623687168"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198597,
+      "message": "END RequestId: e78a8d22-2a88-5b9b-8ac2-eea7dbb803d7\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963690975642059551380011683415306470930985123853"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]8b278574fad647d5a7e9d2e1f3af6de2",
+      "timestamp": 1795944198597,
+      "message": "REPORT RequestId: e78a8d22-2a88-5b9b-8ac2-eea7dbb803d7\tDuration: 192.81 ms\tBilled Duration: 3761 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 3567.34 ms\t\n",
+      "ingestionTime": 1795944207463,
+      "eventId": "40050893963690975642059551380011683415306470930985123854"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919306,
+      "message": "START RequestId: 15b9b37a-e245-5bb6-9a3a-d0ff164d559d Version: $LATEST\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910036038746929866425964591482779425903108267966464"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919500,
+      "message": "[INFO]\t2026-11-29T09:35:19.500Z\t15b9b37a-e245-5bb6-9a3a-d0ff164d559d\tATTEMPT utc=2026-11-29T09:35:19.500629+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=9\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040365091498381366854049412124319685240428167169"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919500,
+      "message": "[WARNING]\t2026-11-29T09:35:19.500Z\t15b9b37a-e245-5bb6-9a3a-d0ff164d559d\tFAULT_TEST utc=2026-11-29T09:35:19.500844+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=9\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040365091498381366854049412124319685240428167170"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919507,
+      "message": "[ERROR]\t2026-11-29T09:35:19.506Z\t15b9b37a-e245-5bb6-9a3a-d0ff164d559d\tFailed to process SQS message ea4613b2-0e89-48a0-93df-3d63229b8f0b\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040521196714771081216040162152228223770970030083"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919507,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040521196714771081216040162152228223770970030084"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919507,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 402, in handler\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040521196714771081216040162152228223770970030085"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919507,
+      "message": "process_message(message)\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040521196714771081216040162152228223770970030086"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919507,
+      "message": "~~~~~~~~~~~~~~~^^^^^^^^^\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040521196714771081216040162152228223770970030087"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919507,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 394, in process_message\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040521196714771081216040162152228223770970030088"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919507,
+      "message": "process_upload(event, receive_count)\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040521196714771081216040162152228223770970030089"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919507,
+      "message": "~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040521196714771081216040162152228223770970030090"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919507,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 313, in process_upload\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040521196714771081216040162152228223770970030091"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919507,
+      "message": "raise RuntimeError(\"InjectedTransientFailure\")\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040521196714771081216040162152228223770970030092"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919507,
+      "message": "RuntimeError: InjectedTransientFailure",
+      "ingestionTime": 1795944957132,
+      "eventId": "40050910040521196714771081250820471758829855633833459712"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919509,
+      "message": "END RequestId: 15b9b37a-e245-5bb6-9a3a-d0ff164d559d\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040565798205168142462323233588773520493981990925"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]814c9f3a9f84405ba021984fe64c161a",
+      "timestamp": 1795944919509,
+      "message": "REPORT RequestId: 15b9b37a-e245-5bb6-9a3a-d0ff164d559d\tDuration: 202.51 ms\tBilled Duration: 4566 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 4363.26 ms\t\n",
+      "ingestionTime": 1795944928362,
+      "eventId": "40050910040565798205168142462323233588773520493981990926"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638185,
+      "message": "START RequestId: 5248f1a3-c88d-52ee-b55f-92263e5598c7 Version: $LATEST\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926067576154504362260188635575654732334198169403392"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638349,
+      "message": "[INFO]\t2026-11-29T09:47:18.349Z\t5248f1a3-c88d-52ee-b55f-92263e5598c7\tATTEMPT utc=2026-11-29T09:47:18.349193+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=10\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071233476716921282383847433451446665485150191617"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638349,
+      "message": "[WARNING]\t2026-11-29T09:47:18.349Z\t5248f1a3-c88d-52ee-b55f-92263e5598c7\tFAULT_TEST utc=2026-11-29T09:47:18.349418+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=10\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071233476716921282383847433451446665485150191618"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638356,
+      "message": "[ERROR]\t2026-11-29T09:47:18.355Z\t5248f1a3-c88d-52ee-b55f-92263e5598c7\tFailed to process SQS message ea4613b2-0e89-48a0-93df-3d63229b8f0b\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071389581933310996745838183479355204015692054531"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638356,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071389581933310996745838183479355204015692054532"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638356,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 402, in handler\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071389581933310996745838183479355204015692054533"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638356,
+      "message": "process_message(message)\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071389581933310996745838183479355204015692054534"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638356,
+      "message": "~~~~~~~~~~~~~~~^^^^^^^^^\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071389581933310996745838183479355204015692054535"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638356,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 394, in process_message\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071389581933310996745838183479355204015692054536"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638356,
+      "message": "process_upload(event, receive_count)\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071389581933310996745838183479355204015692054537"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638356,
+      "message": "~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071389581933310996745838183479355204015692054538"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638356,
+      "message": "File \"/var/task/backend/worker/handler.py\", line 313, in process_upload\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071389581933310996745838183479355204015692054539"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638356,
+      "message": "raise RuntimeError(\"InjectedTransientFailure\")\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071389581933310996745838183479355204015692054540"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638356,
+      "message": "RuntimeError: InjectedTransientFailure",
+      "ingestionTime": 1795945677129,
+      "eventId": "40050926071389581933310996791053291844341964963088433152"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638358,
+      "message": "END RequestId: 5248f1a3-c88d-52ee-b55f-92263e5598c7\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071434183423708057992121254915900500738704015373"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]34d681a4f93844b29fdc2f3dd3e4534d",
+      "timestamp": 1795945638358,
+      "message": "REPORT RequestId: 5248f1a3-c88d-52ee-b55f-92263e5598c7\tDuration: 172.75 ms\tBilled Duration: 3553 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 3379.56 ms\t\n",
+      "ingestionTime": 1795945639728,
+      "eventId": "40050926071434183423708057992121254915900500738704015374"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]40319527e8884adba2dca10b19807558",
+      "timestamp": 1795946359120,
+      "message": "START RequestId: be53cd77-8210-537e-80de-aef27bb75434 Version: $LATEST\n",
+      "ingestionTime": 1795946368171,
+      "eventId": "40050942144963894207037055612322118704028156803261071360"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]40319527e8884adba2dca10b19807558",
+      "timestamp": 1795946359334,
+      "message": "[INFO]\t2026-11-29T09:59:19.333Z\tbe53cd77-8210-537e-80de-aef27bb75434\tATTEMPT utc=2026-11-29T09:59:19.333821+00:00 prediction=85e94132-2d05-4c7b-8cbd-09417276bbd2 receive_count=11\n",
+      "ingestionTime": 1795946368171,
+      "eventId": "40050942149736253679522608964610762414374906165540880385"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]40319527e8884adba2dca10b19807558",
+      "timestamp": 1795946363825,
+      "message": "[INFO]\t2026-11-29T09:59:23.824Z\tbe53cd77-8210-537e-80de-aef27bb75434\tPrediction 85e94132-2d05-4c7b-8cbd-09417276bbd2 completed\n",
+      "ingestionTime": 1795946368171,
+      "eventId": "40050942249888900366123637493247673176838697688898928642"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]40319527e8884adba2dca10b19807558",
+      "timestamp": 1795946363827,
+      "message": "END RequestId: be53cd77-8210-537e-80de-aef27bb75434\n",
+      "ingestionTime": 1795946368171,
+      "eventId": "40050942249933501856520698739530744613383994411910889475"
+    },
+    {
+      "logStreamName": "2026/11/29/[$LATEST]40319527e8884adba2dca10b19807558",
+      "timestamp": 1795946363827,
+      "message": "REPORT RequestId: be53cd77-8210-537e-80de-aef27bb75434\tDuration: 4706.03 ms\tBilled Duration: 8988 ms\tMemory Size: 3008 MB\tMax Memory Used: 863 MB\tInit Duration: 4281.22 ms\t\n",
+      "ingestionTime": 1795946368171,
+      "eventId": "40050942249933501856520698739530744613383994411910889476"
+    }
+  ],
+  "searchedLogStreams": []
+}

@@ -31,6 +31,25 @@ def utc_now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def should_fail_for_test(prediction_id, receive_count):
+    """Opt-in deterministic faults for an explicitly allowlisted lab request."""
+    if os.getenv("MANGO_FAULT_TEST_ENABLED") != "1":
+        return False
+    allowed = {
+        value.strip()
+        for value in os.getenv("MANGO_FAULT_TEST_PREDICTION_IDS", "").split(",")
+        if value.strip()
+    }
+    if prediction_id not in allowed:
+        return False
+    try:
+        attempts = int(os.getenv("MANGO_FAULT_TEST_FAIL_ATTEMPTS", "0"))
+    except ValueError:
+        logger.warning("Invalid fault-test attempt count; injection disabled")
+        return False
+    return 1 <= receive_count <= min(attempts, MAX_RECEIVE_COUNT)
+
+
 @lru_cache(maxsize=1)
 def get_s3():
     return boto3.client(
@@ -282,6 +301,17 @@ def process_upload(event, receive_count):
         return
 
     try:
+        logger.info(
+            "ATTEMPT utc=%s prediction=%s receive_count=%s",
+            utc_now(), prediction_id, receive_count,
+        )
+        if should_fail_for_test(prediction_id, receive_count):
+            logger.warning(
+                "FAULT_TEST utc=%s prediction=%s receive_count=%s",
+                utc_now(), prediction_id, receive_count,
+            )
+            raise RuntimeError("InjectedTransientFailure")
+
         s3_object = get_s3().get_object(
             Bucket=bucket,
             Key=key,

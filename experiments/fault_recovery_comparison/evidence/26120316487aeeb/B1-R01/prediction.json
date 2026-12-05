@@ -1,0 +1,26 @@
+{
+  "comparisonRun": "26120316487aeeb",
+  "completedAt": "2026-12-03T09:08:44.815072+00:00",
+  "confidence": "0.34316813945770264",
+  "createdAt": "2026-12-03T08:56:31.845853+00:00",
+  "imageKey": "uploads/comparison/e2722444-889c-45e4-b02f-b75137747f9d.jpg",
+  "label": "Healthy",
+  "predictionId": "e2722444-889c-45e4-b02f-b75137747f9d",
+  "status": "COMPLETED",
+  "top3": [
+    {
+      "confidence": "0.34316813945770264",
+      "label": "Healthy"
+    },
+    {
+      "confidence": "0.22524449229240417",
+      "label": "Powdery Mildew"
+    },
+    {
+      "confidence": "0.11779209971427917",
+      "label": "Anthracnose"
+    }
+  ],
+  "updatedAt": "2026-12-03T09:08:44.815072+00:00",
+  "userId": "comparison"
+}

@@ -1,0 +1,25 @@
+{
+    "Item": {
+        "filename": {
+            "S": "mango_leaf_disease.jpeg"
+        },
+        "predictionId": {
+            "S": "a0e65fc0-7ad3-4eb5-80fb-883ea8081cc1"
+        },
+        "imageKey": {
+            "S": "uploads/794e4498-a0e1-7087-a504-0eb9d0f816d0/a0e65fc0-7ad3-4eb5-80fb-883ea8081cc1.jpg"
+        },
+        "userId": {
+            "S": "794e4498-a0e1-7087-a504-0eb9d0f816d0"
+        },
+        "status": {
+            "S": "PENDING_UPLOAD"
+        },
+        "createdAt": {
+            "S": "2026-11-29T07:01:47.598123+00:00"
+        },
+        "contentType": {
+            "S": "image/jpeg"
+        }
+    }
+}

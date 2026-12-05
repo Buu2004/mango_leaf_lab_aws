@@ -1,0 +1,10 @@
+{
+  "Expiration": "expiry-date=\"Mon, 07 Dec 2026 00:00:00 GMT\", rule-id=\"ExpireUploadsAfterSevenDays\"",
+  "ServerSideEncryption": "AES256",
+  "CopyObjectResult": {
+    "ETag": "\"17682e41d970dd1e6e2a64c8bd39eb37\"",
+    "LastModified": "2026-11-29T07:59:13+00:00",
+    "ChecksumType": "FULL_OBJECT",
+    "ChecksumCRC64NVME": "OKNvVQWHOYo="
+  }
+}

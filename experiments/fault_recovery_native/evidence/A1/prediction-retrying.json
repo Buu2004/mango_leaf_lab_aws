@@ -1,0 +1,19 @@
+{
+  "asyncRequestId": "7d13420b-176c-47fb-a22b-970d0282fbce",
+  "attemptCount": "1",
+  "attempts": [
+    {
+      "endedAt": "2026-12-03T07:38:43.268327+00:00",
+      "outcome": "RETRYING",
+      "requestId": "7d13420b-176c-47fb-a22b-970d0282fbce",
+      "startedAt": "2026-12-03T07:38:43.260902+00:00"
+    }
+  ],
+  "createdAt": "2026-12-03T07:38:40.011925+00:00",
+  "errorCode": "RuntimeError",
+  "imageKey": "uploads/native/8cb1bb06-522f-4ab1-af2a-324b0f11b3e6.jpg",
+  "predictionId": "8cb1bb06-522f-4ab1-af2a-324b0f11b3e6",
+  "sequencer": "006B111C819BD1AB5E",
+  "status": "RETRYING",
+  "updatedAt": "2026-12-03T07:38:43.268327+00:00"
+}

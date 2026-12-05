@@ -1,0 +1,22 @@
+{
+  "verification_date_local": "2026-11-30",
+  "timezone": "Asia/Taipei",
+  "method": "Read-only AWS CLI get-function, list-event-source-mappings, get-queue-attributes during report preparation",
+  "region": "ap-southeast-2",
+  "worker": "mango-fr-phat-worker",
+  "image_digest": "sha256:9fb9611c95464694733a08913d3cd6e62826bfd5d370c0cb2bd3df474c2cf255",
+  "function_state": "Active",
+  "memory_mib": 3008,
+  "timeout_seconds": 120,
+  "fault_enabled": "0",
+  "fault_fail_attempts": "0",
+  "fault_prediction_ids": "",
+  "mapping_state": "Disabled",
+  "batch_size": 1,
+  "function_response_types": ["ReportBatchItemFailures"],
+  "maximum_mapping_concurrency": 2,
+  "queue_max_receive_count": 5,
+  "queue_visibility_seconds": 720,
+  "approximate_visible_messages": 0,
+  "approximate_not_visible_messages": 0
+}

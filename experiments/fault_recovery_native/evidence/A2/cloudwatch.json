@@ -1,0 +1,156 @@
+[
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283639143,
+    "message": "START RequestId: bc21e983-b6e8-45e2-a260-66b296883b47 Version: $LATEST\n",
+    "ingestionTime": 1796283648165,
+    "eventId": "40058463740817371755176844858129904518919737711906521088"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283639144,
+    "message": "[INFO]\t2026-12-03T07:40:39.144Z\tbc21e983-b6e8-45e2-a260-66b296883b47\tNATIVE_DELIVERY utc=2026-12-03T07:40:39.144813+00:00 prediction=ce62fd84-4c43-40ef-a1a7-378fe6c7709e request=bc21e983-b6e8-45e2-a260-66b296883b47 key=uploads/native/ce62fd84-4c43-40ef-a1a7-378fe6c7709e.jpg sequencer=006B111CF5B58FE740 event_time=2026-12-03T07:40:38.063Z\n",
+    "ingestionTime": 1796283648165,
+    "eventId": "40058463740839672500375375481271440237192386073412501505"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283639152,
+    "message": "[INFO]\t2026-12-03T07:40:39.151Z\tbc21e983-b6e8-45e2-a260-66b296883b47\tNATIVE_ATTEMPT utc=2026-12-03T07:40:39.151954+00:00 prediction=ce62fd84-4c43-40ef-a1a7-378fe6c7709e request=bc21e983-b6e8-45e2-a260-66b296883b47 attempt=1 sequencer=006B111CF5B58FE740\n",
+    "ingestionTime": 1796283648165,
+    "eventId": "40058463741018078461963620466403725983373572965460344834"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283639152,
+    "message": "[WARNING]\t2026-12-03T07:40:39.152Z\tbc21e983-b6e8-45e2-a260-66b296883b47\tNATIVE_FAULT utc=2026-12-03T07:40:39.152100+00:00 prediction=ce62fd84-4c43-40ef-a1a7-378fe6c7709e request=bc21e983-b6e8-45e2-a260-66b296883b47 attempt=1\n",
+    "ingestionTime": 1796283648165,
+    "eventId": "40058463741018078461963620466403725983373572965460344835"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283639158,
+    "message": "[INFO]\t2026-12-03T07:40:39.158Z\tbc21e983-b6e8-45e2-a260-66b296883b47\tNATIVE_STATUS utc=2026-12-03T07:40:39.152193+00:00 prediction=ce62fd84-4c43-40ef-a1a7-378fe6c7709e status=RETRYING\n",
+    "ingestionTime": 1796283648165,
+    "eventId": "40058463741151882933154804205252940293009463134496227332"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283639158,
+    "message": "[ERROR] RuntimeError: InjectedTransientFailure\rTraceback (most recent call last):\r\u00a0\u00a0File \"/var/task/backend/worker/native_handler.py\", line 151, in handler\r\u00a0\u00a0\u00a0\u00a0process(record, context.aws_request_id)\r\u00a0\u00a0File \"/var/task/backend/worker/native_handler.py\", line 123, in process\r\u00a0\u00a0\u00a0\u00a0raise RuntimeError(\"InjectedTransientFailure\")\n",
+    "ingestionTime": 1796283648165,
+    "eventId": "40058463741151882933154804205252940293009463134496227333"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283639160,
+    "message": "END RequestId: bc21e983-b6e8-45e2-a260-66b296883b47\n",
+    "ingestionTime": 1796283648165,
+    "eventId": "40058463741196484423551865451536011729554759857508188166"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283639160,
+    "message": "REPORT RequestId: bc21e983-b6e8-45e2-a260-66b296883b47\tDuration: 16.22 ms\tBilled Duration: 17 ms\tMemory Size: 3008 MB\tMax Memory Used: 870 MB\t\n",
+    "ingestionTime": 1796283648165,
+    "eventId": "40058463741196484423551865451536011729554759857508188167"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283704328,
+    "message": "START RequestId: bc21e983-b6e8-45e2-a260-66b296883b47 Version: $LATEST\n",
+    "ingestionTime": 1796283713347,
+    "eventId": "40058465194491447521395514417935701959281784177038196736"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283704329,
+    "message": "[INFO]\t2026-12-03T07:41:44.329Z\tbc21e983-b6e8-45e2-a260-66b296883b47\tNATIVE_DELIVERY utc=2026-12-03T07:41:44.329412+00:00 prediction=ce62fd84-4c43-40ef-a1a7-378fe6c7709e request=bc21e983-b6e8-45e2-a260-66b296883b47 key=uploads/native/ce62fd84-4c43-40ef-a1a7-378fe6c7709e.jpg sequencer=006B111CF5B58FE740 event_time=2026-12-03T07:40:38.063Z\n",
+    "ingestionTime": 1796283713347,
+    "eventId": "40058465194513748266594045041077237677554432538544177153"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283704337,
+    "message": "[INFO]\t2026-12-03T07:41:44.336Z\tbc21e983-b6e8-45e2-a260-66b296883b47\tNATIVE_ATTEMPT utc=2026-12-03T07:41:44.336886+00:00 prediction=ce62fd84-4c43-40ef-a1a7-378fe6c7709e request=bc21e983-b6e8-45e2-a260-66b296883b47 attempt=2 sequencer=006B111CF5B58FE740\n",
+    "ingestionTime": 1796283713347,
+    "eventId": "40058465194692154228182290026209523423735619430592020482"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283704337,
+    "message": "[WARNING]\t2026-12-03T07:41:44.337Z\tbc21e983-b6e8-45e2-a260-66b296883b47\tNATIVE_FAULT utc=2026-12-03T07:41:44.337009+00:00 prediction=ce62fd84-4c43-40ef-a1a7-378fe6c7709e request=bc21e983-b6e8-45e2-a260-66b296883b47 attempt=2\n",
+    "ingestionTime": 1796283713347,
+    "eventId": "40058465194692154228182290026209523423735619430592020483"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283704342,
+    "message": "[INFO]\t2026-12-03T07:41:44.342Z\tbc21e983-b6e8-45e2-a260-66b296883b47\tNATIVE_STATUS utc=2026-12-03T07:41:44.337054+00:00 prediction=ce62fd84-4c43-40ef-a1a7-378fe6c7709e status=RETRYING\n",
+    "ingestionTime": 1796283713347,
+    "eventId": "40058465194803657954174943141917202015098861238121922564"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283704342,
+    "message": "[ERROR] RuntimeError: InjectedTransientFailure\rTraceback (most recent call last):\r\u00a0\u00a0File \"/var/task/backend/worker/native_handler.py\", line 151, in handler\r\u00a0\u00a0\u00a0\u00a0process(record, context.aws_request_id)\r\u00a0\u00a0File \"/var/task/backend/worker/native_handler.py\", line 123, in process\r\u00a0\u00a0\u00a0\u00a0raise RuntimeError(\"InjectedTransientFailure\")\n",
+    "ingestionTime": 1796283713347,
+    "eventId": "40058465194803657954174943141917202015098861238121922565"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283704344,
+    "message": "END RequestId: bc21e983-b6e8-45e2-a260-66b296883b47\n",
+    "ingestionTime": 1796283713347,
+    "eventId": "40058465194848259444572004388200273451644157961133883398"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283704344,
+    "message": "REPORT RequestId: bc21e983-b6e8-45e2-a260-66b296883b47\tDuration: 15.44 ms\tBilled Duration: 16 ms\tMemory Size: 3008 MB\tMax Memory Used: 870 MB\t\n",
+    "ingestionTime": 1796283713347,
+    "eventId": "40058465194848259444572004388200273451644157961133883399"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283834506,
+    "message": "START RequestId: bc21e983-b6e8-45e2-a260-66b296883b47 Version: $LATEST\n",
+    "ingestionTime": 1796283843524,
+    "eventId": "40058468097557855975714973894146932508270363912530296832"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283834507,
+    "message": "[INFO]\t2026-12-03T07:43:54.507Z\tbc21e983-b6e8-45e2-a260-66b296883b47\tNATIVE_DELIVERY utc=2026-12-03T07:43:54.507067+00:00 prediction=ce62fd84-4c43-40ef-a1a7-378fe6c7709e request=bc21e983-b6e8-45e2-a260-66b296883b47 key=uploads/native/ce62fd84-4c43-40ef-a1a7-378fe6c7709e.jpg sequencer=006B111CF5B58FE740 event_time=2026-12-03T07:40:38.063Z\n",
+    "ingestionTime": 1796283843524,
+    "eventId": "40058468097580156720913504517288468226543012274036277249"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283834541,
+    "message": "[INFO]\t2026-12-03T07:43:54.541Z\tbc21e983-b6e8-45e2-a260-66b296883b47\tNATIVE_ATTEMPT utc=2026-12-03T07:43:54.541299+00:00 prediction=ce62fd84-4c43-40ef-a1a7-378fe6c7709e request=bc21e983-b6e8-45e2-a260-66b296883b47 attempt=3 sequencer=006B111CF5B58FE740\n",
+    "ingestionTime": 1796283843524,
+    "eventId": "40058468098338382057663545704100682647813056565239611394"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283834802,
+    "message": "[INFO]\t2026-12-03T07:43:54.802Z\tbc21e983-b6e8-45e2-a260-66b296883b47\tNATIVE_STATUS utc=2026-12-03T07:43:54.802364+00:00 prediction=ce62fd84-4c43-40ef-a1a7-378fe6c7709e status=COMPLETED\n",
+    "ingestionTime": 1796283843524,
+    "eventId": "40058468104158876554480038344041505116974278918300499971"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283834804,
+    "message": "END RequestId: bc21e983-b6e8-45e2-a260-66b296883b47\n",
+    "ingestionTime": 1796283843524,
+    "eventId": "40058468104203478044877099590324576553519575641312460804"
+  },
+  {
+    "logStreamName": "2026/12/03/[$LATEST]3f046a74273f40ea82decebac9c0b0a7",
+    "timestamp": 1796283834804,
+    "message": "REPORT RequestId: bc21e983-b6e8-45e2-a260-66b296883b47\tDuration: 297.56 ms\tBilled Duration: 298 ms\tMemory Size: 3008 MB\tMax Memory Used: 870 MB\t\n",
+    "ingestionTime": 1796283843524,
+    "eventId": "40058468104203478044877099590324576553519575641312460805"
+  }
+]

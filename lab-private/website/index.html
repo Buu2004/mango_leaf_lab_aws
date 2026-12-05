@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f2">
+  <meta name="description"
+        content="Mango Leaf Lab — AI-powered mango leaf health screening.">
+  <title>Mango Leaf Lab | Plant Health Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="auth.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-symbol">✳</span>
+        <span>
+          <strong>MANGO <span>LEAF LAB</span></strong>
+          <small>PLANT HEALTH INTELLIGENCE</small>
+        </span>
+      </a>
+
+      <nav id="private-nav" class="private-nav" hidden>
+        <button class="nav-link active"
+                data-view="analyze"
+                type="button">Analyze</button>
+        <button class="nav-link"
+                data-view="history"
+                type="button">History</button>
+      </nav>
+
+      <div class="header-actions">
+        <span id="user-pill" class="user-pill" hidden>
+          <span class="online-dot"></span>
+          <span id="header-user">Researcher</span>
+        </span>
+        <button id="auth-btn"
+                class="btn btn-outline"
+                type="button">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Public landing page -->
+    <section id="public-view">
+      <div class="container hero">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="online-dot"></span>
+            AI-POWERED PLANT HEALTH SCREENING
+          </div>
+
+          <h1>
+            Understand<br>
+            leaf health<br>
+            <em>with clarity.</em>
+          </h1>
+
+          <p>
+            Turn mango leaf photographs into structured
+            AI-assisted observations. Explore model predictions
+            and organize your analysis records in one place.
+          </p>
+
+          <div class="hero-actions">
+            <button id="hero-sign-in"
+                    class="btn btn-primary btn-large"
+                    type="button">
+              Get started <span>↗</span>
+            </button>
+            <span>Sign in to access your laboratory</span>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <strong>08</strong>
+              <small>Prediction categories</small>
+            </div>
+            <div>
+              <strong>AI</strong>
+              <small>Image-based screening</small>
+            </div>
+            <div>
+              <strong>AWS</strong>
+              <small>Cloud infrastructure</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <span class="art-top">BOTANICAL OBSERVATION / 001</span>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+
+          <svg class="leaf-illustration"
+               viewBox="0 0 440 510"
+               fill="none"
+               aria-hidden="true">
+            <defs>
+              <linearGradient id="leaf-gradient"
+                              x1="75" y1="40"
+                              x2="380" y2="410">
+                <stop stop-color="#E0F1B6"/>
+                <stop offset=".5" stop-color="#98CC75"/>
+                <stop offset="1" stop-color="#397E55"/>
+              </linearGradient>
+            </defs>
+            <path d="M195 459c17-48 37-80 70-118"
+                  stroke="#417E56"
+                  stroke-width="9"
+                  stroke-linecap="round"/>
+            <path d="M264 351C155 368 86 301 92 207
+                     98 120 208 64 382 52
+                     c-2 152-40 257-118 299Z"
+                  fill="url(#leaf-gradient)"/>
+            <path d="M132 306C218 216 307 130 380 54"
+                  stroke="#E8F5D2"
+                  stroke-width="4"
+                  stroke-linecap="round"/>
+            <g stroke="#DCF0B8"
+               stroke-width="2.5"
+               stroke-linecap="round">
+              <path d="M161 274c-27-9-47-27-65-53"/>
+              <path d="M209 225c-45-16-65-40-83-72"/>
+              <path d="M250 182c-31-20-48-43-56-78"/>
+              <path d="M246 188c39 16 77 15 112 5"/>
+              <path d="M205 234c42 25 82 28 124 21"/>
+            </g>
+          </svg>
+
+          <div class="art-label">
+            <small>SPECIMEN / MANGO</small>
+            <strong>Mangifera indica</strong>
+            <span>Visual disease screening</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="info-strip">
+          <span>✦ Multi-image analysis</span>
+          <span>✦ Personal prediction history</span>
+          <span>✦ TensorFlow × AWS</span>
+        </div>
+
+        <div class="public-note">
+          Mango Leaf Lab is an experimental AI screening tool.
+          Predictions are not laboratory-confirmed diagnoses.
+        </div>
+      </div>
+    </section>
+
+    <!-- Private authenticated workspace -->
+    <section id="workspace" class="workspace" hidden>
+      <div class="container">
+        <div class="workspace-heading">
+          <div>
+            <span class="eyebrow">YOUR PERSONAL LABORATORY</span>
+            <h1>
+              Welcome back,
+              <span id="welcome-name">Researcher</span>.
+            </h1>
+            <p>
+              Analyze a collection of mango leaf images
+              and explore each specimen's prediction.
+            </p>
+          </div>
+          <div class="stats-panel">
+            <div>
+              <strong id="stat-total">—</strong>
+              <small>Loaded records</small>
+            </div>
+            <div>
+              <strong id="stat-completed">—</strong>
+              <small>Completed</small>
+            </div>
+          </div>
+        </div>
+
+        <div id="app-message"
+             class="app-message"
+             role="status"
+             aria-live="polite"
+             hidden></div>
+
+        <!-- ANALYZE -->
+        <section id="analyze-view">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">IMAGE ANALYSIS</span>
+              <h2>Your specimen collection</h2>
+              <p>
+                Add multiple images, inspect them in the gallery,
+                and analyze the collection in one batch.
+              </p>
+            </div>
+            <span class="section-tag">MAX 20 IMAGES</span>
+          </div>
+
+          <div class="upload-panel">
+            <input id="file-input"
+                   type="file"
+                   accept="image/jpeg,image/png,image/webp"
+                   multiple
+                   hidden>
+
+            <div id="dropzone"
+                 class="dropzone"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Choose or drop multiple leaf images">
+              <div class="upload-symbol">↑</div>
+              <h3>Drop your leaf images here</h3>
+              <p>
+                Drag and drop multiple images or
+                <strong>click to browse</strong>.
+              </p>
+              <span>JPG, PNG, WEBP · Up to 5 MB per image</span>
+            </div>
+
+            <div class="upload-bottom">
+              <span>
+                <span class="online-dot"></span>
+                Secure cloud-based processing
+              </span>
+              <button id="browse-btn"
+                      class="btn btn-outline"
+                      type="button">
+                + Choose images
+              </button>
+            </div>
+          </div>
+
+          <!-- Large multi-image gallery -->
+          <section id="collection-section"
+                   class="collection"
+                   hidden>
+            <div class="collection-header">
+              <div>
+                <span class="eyebrow">SELECTED SPECIMENS</span>
+                <h3>Image gallery</h3>
+                <p id="collection-description">
+                  Click any image to see it larger.
+                </p>
+              </div>
+
+              <div class="collection-actions">
+                <span id="selected-count"
+                      class="count-chip">0 images</span>
+                <button id="clear-btn"
+                        class="btn btn-text"
+                        type="button">
+                  Clear gallery
+                </button>
+                <button id="analyze-all-btn"
+                        class="btn btn-primary"
+                        type="button">
+                  Analyze images
+                </button>
+              </div>
+            </div>
+
+            <div id="image-gallery"
+                 class="image-gallery"
+                 aria-live="polite"></div>
+
+            <div class="batch-footer">
+              <span id="batch-summary">
+                Ready for analysis.
+              </span>
+              <span>
+                Up to 2 concurrent requests
+              </span>
+            </div>
+          </section>
+        </section>
+
+        <!-- HISTORY -->
+        <section id="history-view" hidden>
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">YOUR RECORDS</span>
+              <h2>Analysis history</h2>
+              <p>
+                Review previous predictions and their status.
+              </p>
+            </div>
+            <button id="refresh-btn"
+                    class="btn btn-outline"
+                    type="button">Refresh ↻</button>
+          </div>
+
+          <div class="history-controls">
+            <input id="history-search"
+                   type="search"
+                   placeholder="Search predictions...">
+            <select id="history-filter"
+                    aria-label="Filter by prediction status">
+              <option value="all">All statuses</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="pending">Pending</option>
+              <option value="FAILED">Failed</option>
+            </select>
+            <span id="history-count">0 records</span>
+          </div>
+
+          <div class="history-panel">
+            <div class="table-scroller">
+              <table>
+                <thead>
+                  <tr>
+                    <th>RECORD</th>
+                    <th>PREDICTION</th>
+                    <th>MODEL SCORE</th>
+                    <th>STATUS</th>
+                    <th>DATE</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="history-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="history-detail"
+               class="history-detail"
+               hidden>
+            <div class="detail-top">
+              <div>
+                <span class="eyebrow">SAVED ANALYSIS</span>
+                <h3 id="detail-name">—</h3>
+              </div>
+              <button id="detail-close"
+                      class="btn btn-outline"
+                      type="button">Close</button>
+            </div>
+            <p id="detail-status">—</p>
+            <strong id="detail-confidence"
+                    class="detail-confidence">—</strong>
+            <div id="detail-scores"
+                 class="score-list"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image preview -->
+  <div id="lightbox"
+       class="lightbox"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Large specimen image preview"
+       hidden>
+    <button id="lightbox-close"
+            class="lightbox-close"
+            type="button"
+            aria-label="Close preview">×</button>
+    <div class="lightbox-content">
+      <img id="lightbox-image"
+           alt="Enlarged mango leaf specimen">
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>MANGO / LEAF LAB</strong>
+      <span>AI-assisted screening · Not a confirmed diagnosis</span>
+      <small>TensorFlow × AWS · 2026</small>
+    </div>
+  </footer>
+</body>
+</html>

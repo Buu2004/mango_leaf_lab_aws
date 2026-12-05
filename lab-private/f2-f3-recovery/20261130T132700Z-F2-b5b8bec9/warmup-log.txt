@@ -1,0 +1,4 @@
+INIT_REPORT Init Duration: 10000.18 ms	Phase: init	Status: timeout
+START RequestId: 2db8ff2d-f2d9-488c-beec-8e914cfad09e Version: $LATEST
+END RequestId: 2db8ff2d-f2d9-488c-beec-8e914cfad09e
+REPORT RequestId: 2db8ff2d-f2d9-488c-beec-8e914cfad09e	Duration: 2394.60 ms	Billed Duration: 2395 ms	Memory Size: 3008 MB	Max Memory Used: 691 MB	

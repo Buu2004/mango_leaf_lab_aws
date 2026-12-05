@@ -1,0 +1,71 @@
+{
+  "object": "aws/lambda/async/mango-fr-phat-native/2026/12/03/2026-12-03T07.47.57-2d767a44-d31d-4f75-842a-6a0ea885d710",
+  "observedAt": "2026-12-03T07:48:34.034036+00:00",
+  "record": {
+    "version": "1.0",
+    "timestamp": "2026-12-03T07:47:57.468Z",
+    "requestContext": {
+      "requestId": "2c560953-99fb-47ff-9e6b-fe07c49804af",
+      "functionArn": "arn:aws:lambda:ap-southeast-2:236843345549:function:mango-fr-phat-native:$LATEST",
+      "condition": "RetriesExhausted",
+      "approximateInvokeCount": 3
+    },
+    "requestPayload": {
+      "Records": [
+        {
+          "eventVersion": "2.7",
+          "eventSource": "aws:s3",
+          "awsRegion": "ap-southeast-2",
+          "eventTime": "2026-12-03T07:44:49.957Z",
+          "eventName": "ObjectCreated:Put",
+          "userIdentity": {
+            "principalId": "AWS:AROATOJHWU2GVOY5GYM7K:94a8d468-f011-7049-e96a-af160c37751b"
+          },
+          "requestParameters": {
+            "sourceIPAddress": "140.115.53.127"
+          },
+          "responseElements": {
+            "x-amz-request-id": "WA1Q6F41QVJ07KNB",
+            "x-amz-id-2": "DnvLdNc+gFjzJdFABBRoh6U+fFbhS0dMQOucBcQtQrN/s/tbG5PkjhKbGj5OR4FbJjV9Sy8SPBby6mYAGrLcpi5SiKJh/ub3"
+          },
+          "s3": {
+            "s3SchemaVersion": "1.0",
+            "configurationId": "OTE2ZjdkMTktZjA4Yi00MDllLWI4NmYtMTc5Yzk1YmI4YjNk",
+            "bucket": {
+              "name": "mango-fr-phat-native-236843345549-input",
+              "ownerIdentity": {
+                "principalId": "A1YXUBB5G1DU98"
+              },
+              "arn": "arn:aws:s3:::mango-fr-phat-native-236843345549-input",
+              "awsGeneratedTags": {
+                "aws:cloudformation:stack-id": "arn:aws:cloudformation:ap-southeast-2:236843345549:stack/mango-fr-phat-native/bdc18e60-eeeb-11f1-b165-06ffc26cb70b",
+                "aws:cloudformation:logical-id": "IntakeBucket",
+                "aws:cloudformation:stack-name": "mango-fr-phat-native"
+              }
+            },
+            "object": {
+              "key": "uploads/native/01c61d52-5617-4e8d-a82d-03a3229a6aaa.jpg",
+              "size": 38349,
+              "eTag": "17682e41d970dd1e6e2a64c8bd39eb37",
+              "sequencer": "006B111DF19C89A3F9"
+            }
+          }
+        }
+      ]
+    },
+    "responseContext": {
+      "statusCode": 200,
+      "executedVersion": "$LATEST",
+      "functionError": "Unhandled"
+    },
+    "responsePayload": {
+      "errorMessage": "InjectedTransientFailure",
+      "errorType": "RuntimeError",
+      "requestId": "2c560953-99fb-47ff-9e6b-fe07c49804af",
+      "stackTrace": [
+        "  File \"/var/task/backend/worker/native_handler.py\", line 151, in handler\n    process(record, context.aws_request_id)\n",
+        "  File \"/var/task/backend/worker/native_handler.py\", line 123, in process\n    raise RuntimeError(\"InjectedTransientFailure\")\n"
+      ]
+    }
+  }
+}

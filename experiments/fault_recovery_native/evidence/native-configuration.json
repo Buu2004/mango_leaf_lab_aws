@@ -1,0 +1,60 @@
+{
+  "function": "arn:aws:lambda:ap-southeast-2:236843345549:function:mango-fr-phat-native",
+  "image": "236843345549.dkr.ecr.ap-southeast-2.amazonaws.com/mango-fr-phat-native-image-repository-hstornhhtpdm@sha256:4ca36d1075dcbf84515bf032a88f88440ea69c5066d1778ac06dbcb11d9026ea",
+  "memory": 3008,
+  "timeout": 120,
+  "architecture": [
+    "x86_64"
+  ],
+  "resources": {
+    "Function": "mango-fr-phat-native",
+    "IntakeBucket": "mango-fr-phat-native-236843345549-input",
+    "Table": "mango-fr-phat-native-Predictions-WMFU7I9TW31E",
+    "FailureBucket": "mango-fr-phat-native-failurebucket-zrizltqljhue"
+  },
+  "async": {
+    "ResponseMetadata": {
+      "RequestId": "1e397a9e-ece1-4192-9bfd-18786ace3251",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "date": "Thu, 03 Dec 2026 07:48:29 GMT",
+        "content-type": "application/json",
+        "content-length": "358",
+        "connection": "keep-alive",
+        "x-amzn-requestid": "1e397a9e-ece1-4192-9bfd-18786ace3251"
+      },
+      "MaxAttemptsReached": true,
+      "RetryAttempts": 0
+    },
+    "LastModified": "2026-12-03 15:33:45.059000+08:00",
+    "FunctionArn": "arn:aws:lambda:ap-southeast-2:236843345549:function:mango-fr-phat-native:$LATEST",
+    "MaximumRetryAttempts": 2,
+    "MaximumEventAgeInSeconds": 3600,
+    "DestinationConfig": {
+      "OnSuccess": {},
+      "OnFailure": {
+        "Destination": "arn:aws:s3:::mango-fr-phat-native-failurebucket-zrizltqljhue"
+      }
+    }
+  },
+  "notifications": [
+    {
+      "Id": "OTE2ZjdkMTktZjA4Yi00MDllLWI4NmYtMTc5Yzk1YmI4YjNk",
+      "LambdaFunctionArn": "arn:aws:lambda:ap-southeast-2:236843345549:function:mango-fr-phat-native",
+      "Events": [
+        "s3:ObjectCreated:*"
+      ],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            {
+              "Name": "Prefix",
+              "Value": "uploads/native/"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "failureBucketNotifications": []
+}

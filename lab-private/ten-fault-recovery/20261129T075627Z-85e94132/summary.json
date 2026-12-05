@@ -1,0 +1,14 @@
+{
+  "prediction_id": "85e94132-2d05-4c7b-8cbd-09417276bbd2",
+  "source_prediction_id": "a0e65fc0-7ad3-4eb5-80fb-883ea8081cc1",
+  "final_status": "COMPLETED",
+  "injected_failures": 10,
+  "observed_attempts": 11,
+  "max_receive_count": 11,
+  "first_failure_utc": "2026-11-29T07:59:14.781835+00:00",
+  "completed_utc": "2026-11-29T09:59:23.818728+00:00",
+  "recovery_seconds": 7209.036893,
+  "exact_ten_failures_then_receive_11": true,
+  "image_digest": "236843345549.dkr.ecr.ap-southeast-2.amazonaws.com/mango-fr-phat-worker@sha256:0798a894dd7aebba409f4c12c92e72ffb9c66a9f6e9be183ad0a396ed87fac89",
+  "git_sha": "49c274121e805adacc68a189a06c871ab094553b"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "MessageId": "a391864d-0bee-41af-83a7-01a61c0761d4",
+    "MD5OfBody": "689ed54407ccdb88c8a7e0a06702cb28",
+    "Body": "{\"Records\":[{\"eventVersion\":\"2.7\",\"eventSource\":\"aws:s3\",\"awsRegion\":\"ap-southeast-2\",\"eventTime\":\"2026-11-30T16:22:18.535Z\",\"eventName\":\"ObjectCreated:Copy\",\"userIdentity\":{\"principalId\":\"AWS:AROATOJHWU2GVOY5GYM7K:94a8d468-f011-7049-e96a-af160c37751b\"},\"requestParameters\":{\"sourceIPAddress\":\"111.243.129.54\"},\"responseElements\":{\"x-amz-request-id\":\"6352J1YBKBPSA5R0\",\"x-amz-id-2\":\"yRAnmm9fU/MZN0nEKvppZG7uWA4ble7rdV7kvOAPwMMNrANADJPIYXl8QIYIKIDF4SWv8sCxep3QKYinTd7L6dEqixu/+gMv\"},\"s3\":{\"s3SchemaVersion\":\"1.0\",\"configurationId\":\"YTNiNjA4OTktNWM4ZS00NjJhLTk4YTEtNjliN2NjYTBhNTE4\",\"bucket\":{\"name\":\"mango-fr-phat-data-236843345549-ap-southeast-2\",\"ownerIdentity\":{\"principalId\":\"A1YXUBB5G1DU98\"},\"arn\":\"arn:aws:s3:::mango-fr-phat-data-236843345549-ap-southeast-2\",\"awsGeneratedTags\":{\"aws:cloudformation:stack-id\":\"arn:aws:cloudformation:ap-southeast-2:236843345549:stack/mango-fr-phat/959487b0-eba0-11f1-94b5-0afffadbd793\",\"aws:cloudformation:logical-id\":\"DataBucket\",\"aws:cloudformation:stack-name\":\"mango-fr-phat\"}},\"object\":{\"key\":\"uploads/794e4498-a0e1-7087-a504-0eb9d0f816d0/aa4b4830-2bd6-4c5b-9611-d36879448c17.jpg\",\"size\":38349,\"eTag\":\"17682e41d970dd1e6e2a64c8bd39eb37\",\"sequencer\":\"006B0DA2BA76B3151D\",\"hasObjectAnnotation\":false}}}]}",
+    "Attributes": {
+      "SenderId": "AROA37QLMPMACKS5OOJGT:S3-PROD-END",
+      "ApproximateFirstReceiveTimestamp": "1796055764582",
+      "ApproximateReceiveCount": "6",
+      "SentTimestamp": "1796055739177",
+      "DeadLetterQueueSourceArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads"
+    }
+  }
+]

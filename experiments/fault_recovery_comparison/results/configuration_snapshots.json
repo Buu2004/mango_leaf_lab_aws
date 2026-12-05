@@ -1,0 +1,128 @@
+{
+  "original": {
+    "image": "236843345549.dkr.ecr.ap-southeast-2.amazonaws.com/mango-fr-phat-worker@sha256:9fb9611c95464694733a08913d3cd6e62826bfd5d370c0cb2bd3df474c2cf255",
+    "model_bucket": "mango-fr-phat-model-236843345549-ap-southeast-2",
+    "model_etag": "\"deb4f812cf958283adf99999280c0030\"",
+    "model_size": 17817728,
+    "model_version": "PsB0n5eYILpccULoKHpMOiDfiMaRQUbK",
+    "data_bucket": "mango-fr-phat-data-236843345549-ap-southeast-2",
+    "queue": {
+      "VisibilityTimeout": "720",
+      "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads-dlq\",\"maxReceiveCount\":5}",
+      "QueueArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads"
+    },
+    "mapping": {
+      "UUID": "7af3d387-0cd0-46df-8c94-3aefc85b4f96",
+      "State": "Disabled",
+      "BatchSize": 1,
+      "EventSourceArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-uploads",
+      "ScalingConfig": {
+        "MaximumConcurrency": 2
+      },
+      "FunctionResponseTypes": [
+        "ReportBatchItemFailures"
+      ]
+    }
+  },
+  "stack_id": "arn:aws:cloudformation:ap-southeast-2:236843345549:stack/mango-fr-phat-cmp-26120316487aeeb/b6ccb2f0-eef6-11f1-b1f7-02ffc57533dd",
+  "outputs": {
+    "DeadLetterQueue": "https://sqs.ap-southeast-2.amazonaws.com/236843345549/mango-fr-phat-cmp-26120316487aeeb-DeadLetterQueue-ocmDhI4AtWT2",
+    "WorkerA": "mango-fr-phat-cmp-26120316487aeeb-a",
+    "WorkerB": "mango-fr-phat-cmp-26120316487aeeb-b",
+    "TableB": "mango-fr-phat-cmp-26120316487aeeb-TableB-N4KFZUMMUYBO",
+    "IntakeA": "mango-fr-phat-cmp-26120316487aeeb-236843345549-a",
+    "FailureBucket": "mango-fr-phat-cmp-26120316487aeeb-failurebucket-cjswalm35xz5",
+    "IntakeB": "mango-fr-phat-cmp-26120316487aeeb-236843345549-b",
+    "Mapping": "c4ac2e40-2710-4e95-b71b-e67a49fb4737",
+    "Queue": "https://sqs.ap-southeast-2.amazonaws.com/236843345549/mango-fr-phat-cmp-26120316487aeeb-Queue-UmJfig7NQhKN",
+    "TableA": "mango-fr-phat-cmp-26120316487aeeb-TableA-1P6CEOOHBFP83"
+  },
+  "native_async": {
+    "LastModified": "2026-12-03 16:52:18.813000+08:00",
+    "FunctionArn": "arn:aws:lambda:ap-southeast-2:236843345549:function:mango-fr-phat-cmp-26120316487aeeb-a:$LATEST",
+    "MaximumRetryAttempts": 2,
+    "MaximumEventAgeInSeconds": 3600,
+    "DestinationConfig": {
+      "OnSuccess": {},
+      "OnFailure": {
+        "Destination": "arn:aws:s3:::mango-fr-phat-cmp-26120316487aeeb-failurebucket-cjswalm35xz5"
+      }
+    }
+  },
+  "A": {
+    "image": "236843345549.dkr.ecr.ap-southeast-2.amazonaws.com/mango-fr-phat-cmp-26120316487aeeb-image-repository-osnxedsoptna@sha256:06e88e1b3a8d53e2900baff27972d0ada0d3d0a6c4a0a4e78788b6cbe1d6e760",
+    "memory_mib": 3008,
+    "timeout_s": 120,
+    "notifications": {
+      "LambdaFunctionConfigurations": [
+        {
+          "Id": "MDhmYWIxOWUtZjQ2NS00ZTExLTgxODMtZWQ2YzQyMDcwMGYz",
+          "LambdaFunctionArn": "arn:aws:lambda:ap-southeast-2:236843345549:function:mango-fr-phat-cmp-26120316487aeeb-a",
+          "Events": [
+            "s3:ObjectCreated:*"
+          ],
+          "Filter": {
+            "Key": {
+              "FilterRules": [
+                {
+                  "Name": "Prefix",
+                  "Value": "uploads/comparison/"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "lease_s": 600
+  },
+  "comparison_queue": {
+    "QueueArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-cmp-26120316487aeeb-Queue-UmJfig7NQhKN",
+    "VisibilityTimeout": "720",
+    "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-cmp-26120316487aeeb-DeadLetterQueue-ocmDhI4AtWT2\",\"maxReceiveCount\":5}"
+  },
+  "comparison_mapping": {
+    "UUID": "c4ac2e40-2710-4e95-b71b-e67a49fb4737",
+    "BatchSize": 1,
+    "MaximumBatchingWindowInSeconds": 0,
+    "EventSourceArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-cmp-26120316487aeeb-Queue-UmJfig7NQhKN",
+    "ScalingConfig": {
+      "MaximumConcurrency": 2
+    },
+    "FunctionArn": "arn:aws:lambda:ap-southeast-2:236843345549:function:mango-fr-phat-cmp-26120316487aeeb-b",
+    "LastModified": "2026-12-03 16:53:07.767000+08:00",
+    "State": "Enabled",
+    "StateTransitionReason": "USER_INITIATED",
+    "FunctionResponseTypes": [
+      "ReportBatchItemFailures"
+    ],
+    "EventSourceMappingArn": "arn:aws:lambda:ap-southeast-2:236843345549:event-source-mapping:c4ac2e40-2710-4e95-b71b-e67a49fb4737"
+  },
+  "B": {
+    "image": "236843345549.dkr.ecr.ap-southeast-2.amazonaws.com/mango-fr-phat-cmp-26120316487aeeb-image-repository-osnxedsoptna@sha256:06e88e1b3a8d53e2900baff27972d0ada0d3d0a6c4a0a4e78788b6cbe1d6e760",
+    "memory_mib": 3008,
+    "timeout_s": 120,
+    "notifications": {
+      "QueueConfigurations": [
+        {
+          "Id": "MDk2OTk3ZjktYzM4Mi00ZjhlLTgyZGYtYTI0YWY4YjczYWFj",
+          "QueueArn": "arn:aws:sqs:ap-southeast-2:236843345549:mango-fr-phat-cmp-26120316487aeeb-Queue-UmJfig7NQhKN",
+          "Events": [
+            "s3:ObjectCreated:*"
+          ],
+          "Filter": {
+            "Key": {
+              "FilterRules": [
+                {
+                  "Name": "Prefix",
+                  "Value": "uploads/comparison/"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "lease_s": 600
+  }
+}

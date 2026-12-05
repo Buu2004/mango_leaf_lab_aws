@@ -3,6 +3,25 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: Mango Leaf Lab TensorFlow inference Lambda
 
 Parameters:
+  WorkerFunctionName:
+    Type: String
+    Default: mango-leaf-lab-worker
+
+  FaultTestEnabled:
+    Type: String
+    Default: '0'
+    AllowedValues: ['0', '1']
+
+  FaultTestPredictionIds:
+    Type: String
+    Default: ''
+
+  FaultTestFailAttempts:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    MaxValue: 5
+
   WorkerImageUri:
     Type: String
 
@@ -22,7 +41,7 @@ Resources:
   WorkerLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
-      LogGroupName: /aws/lambda/mango-leaf-lab-worker
+      LogGroupName: !Sub '/aws/lambda/${WorkerFunctionName}'
       RetentionInDays: 7
 
   WorkerRole:
@@ -70,7 +89,7 @@ Resources:
     Type: AWS::Lambda::Function
     DependsOn: WorkerLogGroup
     Properties:
-      FunctionName: mango-leaf-lab-worker
+      FunctionName: !Ref WorkerFunctionName
       PackageType: Image
       Code:
         ImageUri: !Ref WorkerImageUri
@@ -88,6 +107,9 @@ Resources:
           MODEL_BUCKET: !Ref ModelBucketName
           PREDICTIONS_TABLE: !Ref PredictionsTableName
           TF_CPP_MIN_LOG_LEVEL: '2'
+          MANGO_FAULT_TEST_ENABLED: !Ref FaultTestEnabled
+          MANGO_FAULT_TEST_PREDICTION_IDS: !Ref FaultTestPredictionIds
+          MANGO_FAULT_TEST_FAIL_ATTEMPTS: !Ref FaultTestFailAttempts
 
       Tags:
         - Key: Project

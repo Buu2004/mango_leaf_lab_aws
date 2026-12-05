@@ -3,6 +3,16 @@ AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: Mango Leaf Lab AWS infrastructure
 
+Parameters:
+  WebsiteOrigin:
+    Type: String
+    Default: http://localhost:8000
+    Description: Frontend origin without a trailing slash
+  CognitoCallbackUrl:
+    Type: String
+    Default: http://localhost:8000/callback
+    Description: Exact OAuth callback URL used by the frontend
+
 Resources:
   UploadDeadLetterQueue:
     Type: AWS::SQS::Queue
@@ -64,7 +74,7 @@ Resources:
             AllowedMethods:
               - POST
             AllowedOrigins:
-              - 'http://localhost:8000'
+              - !Ref WebsiteOrigin
             MaxAge: 300
       LifecycleConfiguration:
         Rules:
@@ -174,9 +184,9 @@ Resources:
         - email
         - profile
       CallbackURLs:
-        - http://localhost:8000/callback
+        - !Ref CognitoCallbackUrl
       LogoutURLs:
-        - http://localhost:8000/
+        - !Sub '${WebsiteOrigin}/'
 
   CognitoUserPoolDomain:
     Type: AWS::Cognito::UserPoolDomain
@@ -191,7 +201,7 @@ Resources:
       StageName: '$default'
       CorsConfiguration:
         AllowOrigins:
-          - http://localhost:8000
+          - !Ref WebsiteOrigin
         AllowHeaders:
           - Authorization
           - Content-Type

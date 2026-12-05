@@ -1,0 +1,42 @@
+[
+    {
+        "OutputKey": "CognitoHostedUiBaseUrl",
+        "OutputValue": "https://mango-fr-phat-236843345549-ap-southeast-2.auth.ap-southeast-2.amazoncognito.com"
+    },
+    {
+        "OutputKey": "ModelBucketName",
+        "OutputValue": "mango-fr-phat-model-236843345549-ap-southeast-2"
+    },
+    {
+        "OutputKey": "ApiBaseUrl",
+        "OutputValue": "https://jntbc7x1p2.execute-api.ap-southeast-2.amazonaws.com"
+    },
+    {
+        "OutputKey": "CognitoUserPoolId",
+        "OutputValue": "ap-southeast-2_13EoNOuYH"
+    },
+    {
+        "OutputKey": "CognitoClientId",
+        "OutputValue": "4vovh3uets7lbal8cr0kbcmb7d"
+    },
+    {
+        "OutputKey": "DataBucketName",
+        "OutputValue": "mango-fr-phat-data-236843345549-ap-southeast-2"
+    },
+    {
+        "OutputKey": "WebsiteBucketName",
+        "OutputValue": "mango-fr-phat-website-236843345549-ap-southeast-2"
+    },
+    {
+        "OutputKey": "UploadDeadLetterQueueUrl",
+        "OutputValue": "https://sqs.ap-southeast-2.amazonaws.com/236843345549/mango-fr-phat-uploads-dlq"
+    },
+    {
+        "OutputKey": "UploadQueueUrl",
+        "OutputValue": "https://sqs.ap-southeast-2.amazonaws.com/236843345549/mango-fr-phat-uploads"
+    },
+    {
+        "OutputKey": "PredictionsTableName",
+        "OutputValue": "mango-fr-phat-predictions"
+    }
+]
