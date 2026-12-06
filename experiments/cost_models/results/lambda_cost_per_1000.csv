@@ -1,0 +1,6 @@
+memory_mb,warm_p50_ms,cold_total_mean_ms,gb_s_per_1000_mix,usd_per_1000_all_warm,usd_per_1000_mix_1_in_8_cold,usd_per_1000_all_cold,source
+3008,226.6,9293.4,3995.9,0.01131,0.0668,0.45522,measured GB-s (Member 2) x list price
+2048,233.2,9040.2,2675.1,0.0081,0.04479,0.30157,measured GB-s (Member 2) x list price
+1536,242.4,9493.8,2106.8,0.00642,0.03531,0.23755,measured GB-s (Member 2) x list price
+1024,270.5,11355.0,1662.2,0.00483,0.0279,0.18946,measured GB-s (Member 2) x list price
+512,521.3,22250.5,1626.1,0.00468,0.0273,0.18563,measured GB-s (Member 2) x list price

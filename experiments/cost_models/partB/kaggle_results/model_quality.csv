@@ -1,0 +1,33 @@
+model,eval_set,n_images,accuracy,accuracy_ci95,macro_f1,macro_f1_ci95,indicative_only,source
+MobileNetV2,own_test,500,0.948,0.928-0.968,0.9476,0.927-0.967,False,Kaggle-measured
+MobileNetV2,own_test_clean,369,0.9431,0.919-0.965,0.947,0.813-0.966,False,Kaggle-measured
+EfficientNetB0,own_test,320,0.9844,0.969-0.997,0.9828,0.965-0.996,False,Kaggle-measured
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test,320,0.8656,0.825-0.900,0.8365,0.799-0.870,False,Kaggle-measured
+EfficientNetB0,own_test_clean,234,0.9786,0.957-0.996,0.977,0.845-0.994,False,Kaggle-measured
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test_clean,234,0.8376,0.791-0.885,0.8218,0.683-0.861,False,Kaggle-measured
+ResNet50,own_test,500,0.998,0.994-1.000,0.998,0.994-1.000,False,Kaggle-measured
+ResNet50,own_test_clean,369,0.9973,0.989-1.000,0.9975,0.870-1.000,False,Kaggle-measured
+EfficientNetB5,own_test,500,0.934,0.912-0.954,0.9316,0.909-0.951,False,Kaggle-measured
+EfficientNetB5,own_test_clean,369,0.9133,0.881-0.940,0.9217,0.784-0.943,False,Kaggle-measured
+EfficientNetB7,own_test,600,0.9817,0.968-0.992,0.9811,0.968-0.992,False,Kaggle-measured
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test,600,0.9817,0.970-0.992,0.9813,0.969-0.992,False,Kaggle-measured
+EfficientNetB7 (input x0.5 brightness),own_test,600,0.9917,0.983-0.998,0.9916,0.983-0.998,False,Kaggle-measured
+EfficientNetB7,own_test_clean,454,0.9758,0.960-0.989,0.9772,0.963-0.989,False,Kaggle-measured
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test_clean,454,0.9846,0.974-0.996,0.9859,0.975-0.996,False,Kaggle-measured
+EfficientNetB7 (input x0.5 brightness),own_test_clean,454,0.989,0.978-0.998,0.9896,0.980-0.998,False,Kaggle-measured
+MobileNetV2,diaakotb_clean,369,0.9431,0.919-0.965,0.947,0.813-0.966,False,Kaggle-measured
+ResNet50,diaakotb_clean,369,0.9973,0.992-1.000,0.9975,0.870-1.000,False,Kaggle-measured
+EfficientNetB5,diaakotb_clean,369,0.9133,0.883-0.943,0.9217,0.784-0.945,False,Kaggle-measured
+MobileNetV2,common_clean_4,36,0.9444,0.861-1.000,0.7875,0.596-0.875,True,Kaggle-measured
+MobileNetV2,common_clean_5,22,0.9545,0.864-1.000,0.6944,0.489-0.750,True,Kaggle-measured
+EfficientNetB0,common_clean_4,36,0.9722,0.917-1.000,0.825,0.683-0.875,True,Kaggle-measured
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_4,36,0.8611,0.750-0.972,0.7109,0.526-0.833,True,Kaggle-measured
+EfficientNetB0,common_clean_5,22,0.9545,0.864-1.000,0.7083,0.500-0.750,True,Kaggle-measured
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_5,22,0.8182,0.636-0.955,0.533,0.375-0.625,True,Kaggle-measured
+ResNet50,common_clean_4,36,1.0,1.000-1.000,0.875,0.750-0.875,True,Kaggle-measured
+ResNet50,common_clean_5,22,1.0,1.000-1.000,0.75,0.625-0.750,True,Kaggle-measured
+EfficientNetB5,common_clean_4,36,0.8889,0.778-0.972,0.7721,0.594-0.849,True,Kaggle-measured
+EfficientNetB5,common_clean_5,22,0.8636,0.727-1.000,0.6529,0.444-0.743,True,Kaggle-measured
+EfficientNetB7,common_clean_5,22,0.9545,0.864-1.000,0.7404,0.596-0.750,True,Kaggle-measured
+EfficientNetB7 (diagnostic: no ImageNet rescaling),common_clean_5,22,1.0,1.000-1.000,0.75,0.625-0.750,True,Kaggle-measured
+EfficientNetB7 (input x0.5 brightness),common_clean_5,22,1.0,1.000-1.000,0.75,0.625-0.750,True,Kaggle-measured

@@ -1,0 +1,11 @@
+model,ordering,fingerprint_ok,n_test,reproduced_acc,published_acc,correct,published_correct,match,note
+MobileNetV2,listdir,True,500,0.948,0.926,474,463,False,
+MobileNetV2,sorted,True,500,0.948,0.926,474,463,False,
+EfficientNetB0,listdir,True,320,0.9844,1.0,315,320,False,
+EfficientNetB0,sorted,True,320,0.9844,1.0,315,320,False,
+ResNet50,listdir,True,500,0.998,0.986,499,493,False,
+ResNet50,sorted,True,500,0.998,0.986,499,493,False,
+EfficientNetB5,listdir,True,500,0.934,0.974,467,487,False,
+EfficientNetB5,sorted,True,500,0.934,0.974,467,487,False,
+EfficientNetB7,listdir,True,600,0.9817,0.9717,589,583,False,"published value was measured on AUGMENTED test images (rotation, shift, zoom, flips, brightness 0.4-0.6); not reproducible"
+EfficientNetB7,sorted,True,600,0.9817,0.9717,589,583,False,"published value was measured on AUGMENTED test images (rotation, shift, zoom, flips, brightness 0.4-0.6); not reproducible"

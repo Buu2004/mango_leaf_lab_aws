@@ -1,0 +1,12 @@
+pricing,compared_with,versus,break_even_predictions_per_month,per_day,per_minute_avg
+list price (no free tier),"B EC2 t3.medium, public subnet",A1 Lambda 1024 MB,1573466,51759,35.9
+list price (no free tier),"C EC2 t3.medium, private subnet + NAT",A1 Lambda 1024 MB,none below 50M,,
+list price (no free tier),"C2 EC2 t3.medium, private subnet + NAT + S3 gateway endpoint",A1 Lambda 1024 MB,3254603,107059,74.3
+list price (no free tier),D Fargate container 1 vCPU/2 GB,A1 Lambda 1024 MB,1672076,55002,38.2
+after always-free allowances,"B EC2 t3.medium, public subnet",A1 Lambda 1024 MB,1799582,59197,41.1
+after always-free allowances,"C EC2 t3.medium, private subnet + NAT",A1 Lambda 1024 MB,none below 50M,,
+after always-free allowances,"C2 EC2 t3.medium, private subnet + NAT + S3 gateway endpoint",A1 Lambda 1024 MB,3490732,114827,79.7
+after always-free allowances,D Fargate container 1 vCPU/2 GB,A1 Lambda 1024 MB,1898192,62441,43.3
+list price (no free tier),"B EC2 t3.medium, public subnet",Lambda 3008 MB,657300.0,21620,15.0
+list price (no free tier),"B EC2 t3.medium, public subnet",Lambda 512 MB,1608100.0,52898,36.7
+list price (no free tier),"B EC2 t3.small (2 GiB), public subnet",Lambda 1024 MB,890300.0,29286,20.3

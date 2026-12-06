@@ -1,0 +1,7 @@
+embedding_threshold,n_groups,md5_links,dhash_links,dhash_max_hamming,embedding_links,abdallahwagih_test_leaked_pct,diaakotb_test_leaked_pct,salihkorkmaz_test_leaked_pct,common_clean_4,common_clean_5
+off (MD5+dHash only),3696,21,312,0,0,13.1,15.2,12.5,41,27
+0.8,89,21,312,0,12520,99.4,99.4,99.3,0,0
+0.85,89,21,312,0,12520,99.4,99.4,99.3,0,0
+0.9,96,21,312,0,12485,99.1,99.4,99.3,0,0
+0.95,874,21,312,0,7912,86.9,84.6,87.5,7,6
+0.98,3412,21,312,0,641,26.9,26.2,24.3,36,22

@@ -1,0 +1,9 @@
+pricing,predictions_per_month,A1 Lambda 1024 MB (serverless),A2 Lambda 3008 MB (serverless baseline),"B EC2 t3.medium, public subnet","C EC2 t3.medium, private subnet + NAT","C2 EC2 t3.medium, private subnet + NAT + S3 gateway endpoint",D Fargate container 1 vCPU/2 GB
+list price (no free tier),0,0.32,0.32,44.23,87.3,87.3,46.98
+list price (no free tier),1000,0.38,0.42,44.26,87.39,87.33,47.01
+list price (no free tier),10000,0.91,1.29,44.53,88.19,87.61,47.28
+list price (no free tier),100000,6.15,10.04,47.26,96.21,90.45,50.02
+after always-free allowances,0,0.06,0.06,44.17,87.24,87.24,46.93
+after always-free allowances,1000,0.08,0.08,44.19,87.32,87.27,46.95
+after always-free allowances,10000,0.26,0.26,44.37,88.03,87.45,47.12
+after always-free allowances,100000,2.01,2.17,46.12,95.07,89.31,48.88

@@ -1,0 +1,6 @@
+memory_mb,warm_p50_ms,cold_init_ms,cold_handler_ms,model_load_est_ms,peak_mb,source
+3008,226.6,4649.7,4643.7,4417.1,872,"AWS-measured (Member 2, EfficientNetB0)"
+2048,233.2,4763.4,4276.8,4043.6,869,"AWS-measured (Member 2, EfficientNetB0)"
+1536,242.4,4113.2,5380.5,5138.1,869,"AWS-measured (Member 2, EfficientNetB0)"
+1024,270.5,4313.8,7041.2,6770.7,871,"AWS-measured (Member 2, EfficientNetB0)"
+512,521.3,4605.0,17645.5,17124.2,509,"AWS-measured (Member 2, EfficientNetB0)"
