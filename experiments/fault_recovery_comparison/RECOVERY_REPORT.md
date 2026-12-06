@@ -108,4 +108,4 @@ The primary scenarios had one prediction each, and the repeated comparison had f
 
 ## 10. Conclusion
 
-The original Member 1 objective was fulfilled within the tested SQS conditions. Temporary faults recovered automatically, and the persistent F3 fault produced a `FAILED` record and matching DLQ message. Native Lambda recovered substantially faster for the tested exceptions, while its hard-timeout failure exposed a gap between capturing an exhausted invocation and updating the prediction state. The two architectures offer different latency and queue-control trade-offs.
+The original objective was fulfilled within the tested SQS conditions. Temporary faults recovered automatically, and the persistent F3 fault produced a `FAILED` record and matching DLQ message. Native Lambda recovered substantially faster for the tested exceptions, while its hard-timeout failure exposed a gap between capturing an exhausted invocation and updating the prediction state. The two architectures offer different latency and queue-control trade-offs.

@@ -1,6 +1,6 @@
 # Mango Leaf Lab — SQS Fault Recovery Results
 
-This companion report documents the primary SQS experiment. The [final recovery report](../fault_recovery_comparison/RECOVERY_REPORT.md) answers the four Member 1 research questions and compares SQS with native Lambda. Tests ran in the personal AWS Sydney lab.
+This companion report documents the primary SQS experiment. The [final recovery report](../fault_recovery_comparison/RECOVERY_REPORT.md) answers the four research questions and compares SQS with native Lambda. Tests ran in the personal AWS Sydney lab.
 
 ## Results
 
