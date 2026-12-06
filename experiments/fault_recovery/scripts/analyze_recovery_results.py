@@ -81,7 +81,7 @@ def main():
                      first_failure_utc=f1rows[0]["injected_failure_utc"],completed_utc=item["completedAt"]["S"],
                      recovery_seconds=seconds(item["completedAt"]["S"],f1rows[0]["injected_failure_utc"]),
                      final_status=item["status"]["S"], evidence_scope="saved_logs_and_record"))
-    write_csv(results / "recovery_runs.csv",runs)
+    write_csv(results / "extended_recovery_runs.csv",runs)
     (results / "computed_metrics.json").write_text(json.dumps(summary,indent=2)+"\n")
     os.environ.setdefault("MPLCONFIGDIR", "/tmp/mango-report-matplotlib")
     import matplotlib
@@ -95,7 +95,7 @@ def main():
     ax.set(xlabel="Minutes since first claimed attempt",ylabel="SQS receive count",yticks=range(1,12),
            title="One request: 10 injected failures, completion on receive 11")
     ax.grid(alpha=.2);ax.legend(loc="upper left");fig.tight_layout()
-    fig.savefig(figures / "recovery_timeline.png",dpi=180);plt.close(fig)
+    fig.savefig(figures / "extended_recovery_timeline.png",dpi=180);plt.close(fig)
     fig,ax=plt.subplots(figsize=(8,3.8))
     ax.bar(range(2,12),intervals,color="#3e6e9e")
     ax.axhline(720,color="#c44e52",linestyle="--",label="Configured visibility: 720 s")
@@ -106,7 +106,7 @@ def main():
     ax.bar(["F1 (n=1)","10 faults (n=1)"],[100,100],color=["#3e6e9e","#287d57"])
     ax.set(ylim=(0,115),ylabel="Observed completed requests (%)",title="Observed completion; one request per scenario")
     ax.text(0,102,"1/1",ha="center");ax.text(1,102,"1/1",ha="center")
-    fig.tight_layout();fig.savefig(figures / "completion_rate.png",dpi=180);plt.close(fig)
+    fig.tight_layout();fig.savefig(figures / "extended_completion_rate.png",dpi=180);plt.close(fig)
     print(json.dumps(summary,indent=2))
 
 

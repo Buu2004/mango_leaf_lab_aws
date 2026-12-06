@@ -1,7 +1,6 @@
 # Member 1 — Fault Recovery and Reliability Evaluation
 
-**Báo cáo kết quả thực nghiệm 29/11/2026:** [report.md](report.md), gồm một request lỗi 10 lần rồi recovery ở lần 11,
-F1 bổ trợ, CSV và biểu đồ từ evidence đã thu.
+**Final results** are in the [English recovery report](../fault_recovery_comparison/RECOVERY_REPORT.md) and the [SQS F0–F3 companion report](report.md). The [extended run archive](report_extended_archive.md) preserves the earlier ten-fault experiment.
 
 **Owner:** Team Member 1  
 **Focus:** Automatic retries, fault tolerance, recovery time, and dead-letter handling.

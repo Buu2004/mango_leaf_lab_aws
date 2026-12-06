@@ -1,3 +1,6 @@
-run_id,scenario,prediction_id,injected_failures,observed_claimed_attempts,max_receive_count,first_failure_utc,completed_utc,recovery_seconds,final_status,evidence_scope
-20261129T075627Z-85e94132,TEN_FAULT_EXTENDED,85e94132-2d05-4c7b-8cbd-09417276bbd2,10,11,11,2026-11-29T07:59:14.781835+00:00,2026-11-29T09:59:23.818728+00:00,7209.036893,COMPLETED,saved_logs_and_record
-F1-a0e65fc0,F1,a0e65fc0-7ad3-4eb5-80fb-883ea8081cc1,1,2,2,2026-11-29T07:12:18.918688+00:00,2026-11-29T07:24:23.807421+00:00,724.888733,COMPLETED,saved_logs_and_record
+run_id,scenario,prediction_id_prefix,injected_failures,observed_claimed_attempts,max_receive_count,first_failure_utc,completed_utc,recovery_seconds,final_status,evidence_scope,failed_utc,terminal_failure_seconds,first_attempt_utc,retry_count,configured_max_receive_count,dlq_observed
+F0,F0,035fd849,0,1,1,,2026-11-29T06:32:30.246Z,,COMPLETED,completion_log_only,,,2026-11-29T06:32:22.442182+00:00,0,5,False
+F1-a0e65fc0,F1,a0e65fc0,1,2,2,2026-11-29T07:12:18.918688+00:00,2026-11-29T07:24:23.807421+00:00,724.888733,COMPLETED,saved_logs_and_record,,,2026-11-29T07:12:18.918467+00:00,1,5,False
+F2,F2,b5b8bec9,2,3,3,2026-11-30T13:28:14.834160+00:00,2026-11-30T13:52:24.197526+00:00,1449.363366,COMPLETED,saved_logs_and_record,,,2026-11-30T13:28:14.833934+00:00,2,5,False
+F3,F3,aa4b4830,5,5,5,2026-11-30T16:22:44.798201+00:00,,,FAILED,saved_logs_record_and_matching_dlq,2026-11-30T17:10:49.776793+00:00,2884.978592,2026-11-30T16:22:44.797970+00:00,4,5,True
+20261129T075627Z-85e94132,TEN_FAULT_EXTENDED,85e94132,10,11,11,2026-11-29T07:59:14.781835+00:00,2026-11-29T09:59:23.818728+00:00,7209.036893,COMPLETED,saved_logs_and_record,,,2026-11-29T07:59:14.781612+00:00,10,11,False

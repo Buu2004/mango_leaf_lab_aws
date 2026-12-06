@@ -1,0 +1,15 @@
+Fault recovery report finalization — offline validation
+
+Command: .venv/bin/python experiments/fault_recovery/scripts/run_unit_tests.py
+Result: 20 passed (worker control flow)
+
+Command: .venv/bin/python -m unittest discover -s experiments/fault_recovery/scripts -p 'test_*.py'
+Result: 23 passed (SQS experiment helpers)
+
+Command: .venv/bin/python -m unittest discover -s experiments/fault_recovery_native -p test_native.py
+Result: 6 passed (native Lambda smoke runner)
+
+Command: .venv/bin/python -m unittest discover -s experiments/fault_recovery_comparison/scripts -p tests_local.py
+Result: 24 passed (comparative runner and evidence processing)
+
+Total: 73 passed in four local suites. Tests used fixtures or mocked AWS clients.
