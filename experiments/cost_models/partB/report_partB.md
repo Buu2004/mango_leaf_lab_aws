@@ -132,7 +132,7 @@ Keep EfficientNetB0. It is on the Pareto frontier, already deployed and measured
 
 ## 10. Reproduction and files
 
-- Notebook: `mango_model_comparison.ipynb` (Kaggle, no internet, about 60 minutes on CPU). Steps in `Kaggle執行步驟.md`.
+- Notebook: `mango_model_comparison.ipynb` (Kaggle, no internet, about 60 minutes on CPU). Steps in `kaggle_run_guide.md`.
 - Raw outputs: `kaggle_results/` (all CSVs, `summary.md`, notebook figures, audit image, run log).
 - Presentation figures: `python -I scripts/make_figures_partB.py <partB dir>` writes `figures/b1`–`b4`.
   - B1 accuracy vs Estimated cost · B2 computational resources · B3 monthly cost vs EC2 · B4 data leakage.

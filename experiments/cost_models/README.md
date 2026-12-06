@@ -9,8 +9,8 @@
 
 | | Report | Talking points | Figures | Reproduce |
 |---|---|---|---|---|
-| Part A: AWS cost | [report.md](report.md) | [簡報重點_PartA.md](簡報重點_PartA.md) | [figures/](figures/) | `python -I scripts/cost_model.py experiments/cost_models` then `scripts/make_figures.py` |
-| Part B: model comparison | [partB/report_partB.md](partB/report_partB.md) | [partB/簡報重點_PartB.md](partB/簡報重點_PartB.md) | [partB/figures/](partB/figures/) | Kaggle notebook [partB/mango_model_comparison.ipynb](partB/mango_model_comparison.ipynb), steps in [partB/Kaggle執行步驟.md](partB/Kaggle執行步驟.md) |
+| Part A: AWS cost | [report.md](report.md) | [presentation_notes_partA.md](presentation_notes_partA.md) | [figures/](figures/) | `python -I scripts/cost_model.py experiments/cost_models` then `scripts/make_figures.py` |
+| Part B: model comparison | [partB/report_partB.md](partB/report_partB.md) | [partB/presentation_notes_partB.md](partB/presentation_notes_partB.md) | [partB/figures/](partB/figures/) | Kaggle notebook [partB/mango_model_comparison.ipynb](partB/mango_model_comparison.ipynb), steps in [partB/kaggle_run_guide.md](partB/kaggle_run_guide.md) |
 
 Model weights are not committed; see [models/MANIFEST.md](models/MANIFEST.md).
 
