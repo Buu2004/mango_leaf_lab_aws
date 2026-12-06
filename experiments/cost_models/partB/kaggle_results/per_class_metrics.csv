@@ -1,0 +1,257 @@
+model,eval_set,cls,precision,recall,f1,support
+MobileNetV2,own_test,Anthracnose,0.9836,0.9524,0.9677,63.0
+MobileNetV2,own_test,Bacterial Canker,0.9231,0.9677,0.9449,62.0
+MobileNetV2,own_test,Cutting Weevil,1.0,1.0,1.0,63.0
+MobileNetV2,own_test,Die Back,0.9538,1.0,0.9764,62.0
+MobileNetV2,own_test,Gall Midge,0.9,0.871,0.8852,62.0
+MobileNetV2,own_test,Healthy,1.0,1.0,1.0,63.0
+MobileNetV2,own_test,Powdery Mildew,0.95,0.9048,0.9268,63.0
+MobileNetV2,own_test,Sooty Mould,0.873,0.8871,0.88,62.0
+MobileNetV2,own_test_clean,Anthracnose,1.0,0.9412,0.9697,51.0
+MobileNetV2,own_test_clean,Bacterial Canker,0.9074,0.9608,0.9333,51.0
+MobileNetV2,own_test_clean,Cutting Weevil,1.0,1.0,1.0,2.0
+MobileNetV2,own_test_clean,Die Back,0.9492,1.0,0.9739,56.0
+MobileNetV2,own_test_clean,Gall Midge,0.8837,0.8837,0.8837,43.0
+MobileNetV2,own_test_clean,Healthy,1.0,1.0,1.0,60.0
+MobileNetV2,own_test_clean,Powdery Mildew,0.9623,0.9273,0.9444,55.0
+MobileNetV2,own_test_clean,Sooty Mould,0.88,0.8627,0.8713,51.0
+EfficientNetB0,own_test,Anthracnose,1.0,1.0,1.0,43.0
+EfficientNetB0,own_test,Bacterial Canker,1.0,0.8919,0.9429,37.0
+EfficientNetB0,own_test,Cutting Weevil,1.0,1.0,1.0,42.0
+EfficientNetB0,own_test,Die Back,1.0,1.0,1.0,46.0
+EfficientNetB0,own_test,Gall Midge,0.9,1.0,0.9474,36.0
+EfficientNetB0,own_test,Healthy,1.0,1.0,1.0,43.0
+EfficientNetB0,own_test,Powdery Mildew,0.9677,1.0,0.9836,30.0
+EfficientNetB0,own_test,Sooty Mould,1.0,0.9767,0.9882,43.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test,Anthracnose,0.9762,0.9535,0.9647,43.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test,Bacterial Canker,1.0,0.1892,0.3182,37.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test,Cutting Weevil,1.0,1.0,1.0,42.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test,Die Back,1.0,0.9565,0.9778,46.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test,Gall Midge,0.5333,0.8889,0.6667,36.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test,Healthy,0.8431,1.0,0.9149,43.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test,Powdery Mildew,0.8571,1.0,0.9231,30.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test,Sooty Mould,0.9744,0.8837,0.9268,43.0
+EfficientNetB0,own_test_clean,Anthracnose,1.0,1.0,1.0,39.0
+EfficientNetB0,own_test_clean,Bacterial Canker,1.0,0.875,0.9333,32.0
+EfficientNetB0,own_test_clean,Cutting Weevil,1.0,1.0,1.0,2.0
+EfficientNetB0,own_test_clean,Die Back,1.0,1.0,1.0,39.0
+EfficientNetB0,own_test_clean,Gall Midge,0.8462,1.0,0.9167,22.0
+EfficientNetB0,own_test_clean,Healthy,1.0,1.0,1.0,41.0
+EfficientNetB0,own_test_clean,Powdery Mildew,0.963,1.0,0.9811,26.0
+EfficientNetB0,own_test_clean,Sooty Mould,1.0,0.9697,0.9846,33.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test_clean,Anthracnose,1.0,0.9487,0.9737,39.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test_clean,Bacterial Canker,1.0,0.1875,0.3158,32.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test_clean,Cutting Weevil,1.0,1.0,1.0,2.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test_clean,Die Back,1.0,0.9487,0.9737,39.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test_clean,Gall Midge,0.4419,0.8636,0.5846,22.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test_clean,Healthy,0.8367,1.0,0.9111,41.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test_clean,Powdery Mildew,0.8387,1.0,0.9123,26.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),own_test_clean,Sooty Mould,0.9655,0.8485,0.9032,33.0
+ResNet50,own_test,Anthracnose,1.0,1.0,1.0,63.0
+ResNet50,own_test,Bacterial Canker,1.0,1.0,1.0,62.0
+ResNet50,own_test,Cutting Weevil,1.0,1.0,1.0,63.0
+ResNet50,own_test,Die Back,1.0,1.0,1.0,62.0
+ResNet50,own_test,Gall Midge,0.9841,1.0,0.992,62.0
+ResNet50,own_test,Healthy,1.0,0.9841,0.992,63.0
+ResNet50,own_test,Powdery Mildew,1.0,1.0,1.0,63.0
+ResNet50,own_test,Sooty Mould,1.0,1.0,1.0,62.0
+ResNet50,own_test_clean,Anthracnose,1.0,1.0,1.0,51.0
+ResNet50,own_test_clean,Bacterial Canker,1.0,1.0,1.0,51.0
+ResNet50,own_test_clean,Cutting Weevil,1.0,1.0,1.0,2.0
+ResNet50,own_test_clean,Die Back,1.0,1.0,1.0,56.0
+ResNet50,own_test_clean,Gall Midge,0.9773,1.0,0.9885,43.0
+ResNet50,own_test_clean,Healthy,1.0,0.9833,0.9916,60.0
+ResNet50,own_test_clean,Powdery Mildew,1.0,1.0,1.0,55.0
+ResNet50,own_test_clean,Sooty Mould,1.0,1.0,1.0,51.0
+EfficientNetB5,own_test,Anthracnose,1.0,0.9841,0.992,63.0
+EfficientNetB5,own_test,Bacterial Canker,0.9839,0.9839,0.9839,62.0
+EfficientNetB5,own_test,Cutting Weevil,1.0,1.0,1.0,63.0
+EfficientNetB5,own_test,Die Back,1.0,1.0,1.0,62.0
+EfficientNetB5,own_test,Gall Midge,0.9841,1.0,0.992,62.0
+EfficientNetB5,own_test,Healthy,1.0,0.9683,0.9839,63.0
+EfficientNetB5,own_test,Powdery Mildew,1.0,0.5397,0.701,63.0
+EfficientNetB5,own_test,Sooty Mould,0.6667,1.0,0.8,62.0
+EfficientNetB5,own_test_clean,Anthracnose,1.0,0.9804,0.9901,51.0
+EfficientNetB5,own_test_clean,Bacterial Canker,0.9804,0.9804,0.9804,51.0
+EfficientNetB5,own_test_clean,Cutting Weevil,1.0,1.0,1.0,2.0
+EfficientNetB5,own_test_clean,Die Back,1.0,1.0,1.0,56.0
+EfficientNetB5,own_test_clean,Gall Midge,0.9773,1.0,0.9885,43.0
+EfficientNetB5,own_test_clean,Healthy,1.0,0.9667,0.9831,60.0
+EfficientNetB5,own_test_clean,Powdery Mildew,1.0,0.4909,0.6585,55.0
+EfficientNetB5,own_test_clean,Sooty Mould,0.6296,1.0,0.7727,51.0
+EfficientNetB7,own_test,Anthracnose,0.9863,0.973,0.9796,74.0
+EfficientNetB7,own_test,Bacterial Canker,1.0,0.9747,0.9872,79.0
+EfficientNetB7,own_test,Cutting Weevil,1.0,1.0,1.0,83.0
+EfficientNetB7,own_test,Die Back,0.9865,1.0,0.9932,73.0
+EfficientNetB7,own_test,Gall Midge,0.9494,1.0,0.974,75.0
+EfficientNetB7,own_test,Healthy,0.9872,1.0,0.9935,77.0
+EfficientNetB7,own_test,Powdery Mildew,0.9841,0.9538,0.9688,65.0
+EfficientNetB7,own_test,Sooty Mould,0.9589,0.9459,0.9524,74.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test,Anthracnose,0.973,0.973,0.973,74.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test,Bacterial Canker,0.9753,1.0,0.9875,79.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test,Cutting Weevil,1.0,1.0,1.0,83.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test,Die Back,1.0,1.0,1.0,73.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test,Gall Midge,0.9865,0.9733,0.9799,75.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test,Healthy,0.939,1.0,0.9686,77.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test,Powdery Mildew,0.9844,0.9692,0.9767,65.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test,Sooty Mould,1.0,0.9324,0.965,74.0
+EfficientNetB7 (input x0.5 brightness),own_test,Anthracnose,1.0,0.973,0.9863,74.0
+EfficientNetB7 (input x0.5 brightness),own_test,Bacterial Canker,1.0,0.9873,0.9936,79.0
+EfficientNetB7 (input x0.5 brightness),own_test,Cutting Weevil,1.0,1.0,1.0,83.0
+EfficientNetB7 (input x0.5 brightness),own_test,Die Back,1.0,1.0,1.0,73.0
+EfficientNetB7 (input x0.5 brightness),own_test,Gall Midge,0.961,0.9867,0.9737,75.0
+EfficientNetB7 (input x0.5 brightness),own_test,Healthy,0.9872,1.0,0.9935,77.0
+EfficientNetB7 (input x0.5 brightness),own_test,Powdery Mildew,0.9848,1.0,0.9924,65.0
+EfficientNetB7 (input x0.5 brightness),own_test,Sooty Mould,1.0,0.9865,0.9932,74.0
+EfficientNetB7,own_test_clean,Anthracnose,0.9844,0.9692,0.9767,65.0
+EfficientNetB7,own_test_clean,Bacterial Canker,1.0,0.9718,0.9857,71.0
+EfficientNetB7,own_test_clean,Cutting Weevil,1.0,1.0,1.0,12.0
+EfficientNetB7,own_test_clean,Die Back,0.9836,1.0,0.9917,60.0
+EfficientNetB7,own_test_clean,Gall Midge,0.9298,1.0,0.9636,53.0
+EfficientNetB7,own_test_clean,Healthy,0.9868,1.0,0.9934,75.0
+EfficientNetB7,own_test_clean,Powdery Mildew,0.9815,0.9464,0.9636,56.0
+EfficientNetB7,own_test_clean,Sooty Mould,0.9508,0.9355,0.9431,62.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test_clean,Anthracnose,0.9697,0.9846,0.9771,65.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test_clean,Bacterial Canker,0.9861,1.0,0.993,71.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test_clean,Cutting Weevil,1.0,1.0,1.0,12.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test_clean,Die Back,1.0,1.0,1.0,60.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test_clean,Gall Midge,0.9811,0.9811,0.9811,53.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test_clean,Healthy,0.974,1.0,0.9868,75.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test_clean,Powdery Mildew,0.9821,0.9821,0.9821,56.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),own_test_clean,Sooty Mould,1.0,0.9355,0.9667,62.0
+EfficientNetB7 (input x0.5 brightness),own_test_clean,Anthracnose,1.0,0.9692,0.9844,65.0
+EfficientNetB7 (input x0.5 brightness),own_test_clean,Bacterial Canker,1.0,0.9859,0.9929,71.0
+EfficientNetB7 (input x0.5 brightness),own_test_clean,Cutting Weevil,1.0,1.0,1.0,12.0
+EfficientNetB7 (input x0.5 brightness),own_test_clean,Die Back,1.0,1.0,1.0,60.0
+EfficientNetB7 (input x0.5 brightness),own_test_clean,Gall Midge,0.9455,0.9811,0.963,53.0
+EfficientNetB7 (input x0.5 brightness),own_test_clean,Healthy,0.9868,1.0,0.9934,75.0
+EfficientNetB7 (input x0.5 brightness),own_test_clean,Powdery Mildew,0.9825,1.0,0.9912,56.0
+EfficientNetB7 (input x0.5 brightness),own_test_clean,Sooty Mould,1.0,0.9839,0.9919,62.0
+MobileNetV2,diaakotb_clean,Anthracnose,1.0,0.9412,0.9697,51.0
+MobileNetV2,diaakotb_clean,Bacterial Canker,0.9074,0.9608,0.9333,51.0
+MobileNetV2,diaakotb_clean,Cutting Weevil,1.0,1.0,1.0,2.0
+MobileNetV2,diaakotb_clean,Die Back,0.9492,1.0,0.9739,56.0
+MobileNetV2,diaakotb_clean,Gall Midge,0.8837,0.8837,0.8837,43.0
+MobileNetV2,diaakotb_clean,Healthy,1.0,1.0,1.0,60.0
+MobileNetV2,diaakotb_clean,Powdery Mildew,0.9623,0.9273,0.9444,55.0
+MobileNetV2,diaakotb_clean,Sooty Mould,0.88,0.8627,0.8713,51.0
+ResNet50,diaakotb_clean,Anthracnose,1.0,1.0,1.0,51.0
+ResNet50,diaakotb_clean,Bacterial Canker,1.0,1.0,1.0,51.0
+ResNet50,diaakotb_clean,Cutting Weevil,1.0,1.0,1.0,2.0
+ResNet50,diaakotb_clean,Die Back,1.0,1.0,1.0,56.0
+ResNet50,diaakotb_clean,Gall Midge,0.9773,1.0,0.9885,43.0
+ResNet50,diaakotb_clean,Healthy,1.0,0.9833,0.9916,60.0
+ResNet50,diaakotb_clean,Powdery Mildew,1.0,1.0,1.0,55.0
+ResNet50,diaakotb_clean,Sooty Mould,1.0,1.0,1.0,51.0
+EfficientNetB5,diaakotb_clean,Anthracnose,1.0,0.9804,0.9901,51.0
+EfficientNetB5,diaakotb_clean,Bacterial Canker,0.9804,0.9804,0.9804,51.0
+EfficientNetB5,diaakotb_clean,Cutting Weevil,1.0,1.0,1.0,2.0
+EfficientNetB5,diaakotb_clean,Die Back,1.0,1.0,1.0,56.0
+EfficientNetB5,diaakotb_clean,Gall Midge,0.9773,1.0,0.9885,43.0
+EfficientNetB5,diaakotb_clean,Healthy,1.0,0.9667,0.9831,60.0
+EfficientNetB5,diaakotb_clean,Powdery Mildew,1.0,0.4909,0.6585,55.0
+EfficientNetB5,diaakotb_clean,Sooty Mould,0.6296,1.0,0.7727,51.0
+MobileNetV2,common_clean_4,Anthracnose,1.0,1.0,1.0,9.0
+MobileNetV2,common_clean_4,Bacterial Canker,1.0,0.6667,0.8,3.0
+MobileNetV2,common_clean_4,Cutting Weevil,0.0,0.0,0.0,0.0
+MobileNetV2,common_clean_4,Die Back,1.0,1.0,1.0,7.0
+MobileNetV2,common_clean_4,Gall Midge,1.0,0.5,0.6667,2.0
+MobileNetV2,common_clean_4,Healthy,1.0,1.0,1.0,4.0
+MobileNetV2,common_clean_4,Powdery Mildew,1.0,1.0,1.0,6.0
+MobileNetV2,common_clean_4,Sooty Mould,0.7143,1.0,0.8333,5.0
+MobileNetV2,common_clean_5,Anthracnose,1.0,1.0,1.0,7.0
+MobileNetV2,common_clean_5,Bacterial Canker,1.0,0.5,0.6667,2.0
+MobileNetV2,common_clean_5,Cutting Weevil,0.0,0.0,0.0,0.0
+MobileNetV2,common_clean_5,Die Back,1.0,1.0,1.0,3.0
+MobileNetV2,common_clean_5,Gall Midge,0.0,0.0,0.0,0.0
+MobileNetV2,common_clean_5,Healthy,1.0,1.0,1.0,3.0
+MobileNetV2,common_clean_5,Powdery Mildew,1.0,1.0,1.0,3.0
+MobileNetV2,common_clean_5,Sooty Mould,0.8,1.0,0.8889,4.0
+EfficientNetB0,common_clean_4,Anthracnose,1.0,1.0,1.0,9.0
+EfficientNetB0,common_clean_4,Bacterial Canker,1.0,0.6667,0.8,3.0
+EfficientNetB0,common_clean_4,Cutting Weevil,0.0,0.0,0.0,0.0
+EfficientNetB0,common_clean_4,Die Back,1.0,1.0,1.0,7.0
+EfficientNetB0,common_clean_4,Gall Midge,0.6667,1.0,0.8,2.0
+EfficientNetB0,common_clean_4,Healthy,1.0,1.0,1.0,4.0
+EfficientNetB0,common_clean_4,Powdery Mildew,1.0,1.0,1.0,6.0
+EfficientNetB0,common_clean_4,Sooty Mould,1.0,1.0,1.0,5.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_4,Anthracnose,1.0,0.8889,0.9412,9.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_4,Bacterial Canker,1.0,0.3333,0.5,3.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_4,Cutting Weevil,0.0,0.0,0.0,0.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_4,Die Back,1.0,0.8571,0.9231,7.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_4,Gall Midge,0.6667,1.0,0.8,2.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_4,Healthy,0.6667,1.0,0.8,4.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_4,Powdery Mildew,0.8571,1.0,0.9231,6.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_4,Sooty Mould,0.8,0.8,0.8,5.0
+EfficientNetB0,common_clean_5,Anthracnose,1.0,1.0,1.0,7.0
+EfficientNetB0,common_clean_5,Bacterial Canker,1.0,0.5,0.6667,2.0
+EfficientNetB0,common_clean_5,Cutting Weevil,0.0,0.0,0.0,0.0
+EfficientNetB0,common_clean_5,Die Back,1.0,1.0,1.0,3.0
+EfficientNetB0,common_clean_5,Gall Midge,0.0,0.0,0.0,0.0
+EfficientNetB0,common_clean_5,Healthy,1.0,1.0,1.0,3.0
+EfficientNetB0,common_clean_5,Powdery Mildew,1.0,1.0,1.0,3.0
+EfficientNetB0,common_clean_5,Sooty Mould,1.0,1.0,1.0,4.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_5,Anthracnose,1.0,1.0,1.0,7.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_5,Bacterial Canker,0.0,0.0,0.0,2.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_5,Cutting Weevil,0.0,0.0,0.0,0.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_5,Die Back,1.0,0.6667,0.8,3.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_5,Gall Midge,0.0,0.0,0.0,0.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_5,Healthy,0.75,1.0,0.8571,3.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_5,Powdery Mildew,0.75,1.0,0.8571,3.0
+EfficientNetB0 (diagnostic: Lambda loader as deployed),common_clean_5,Sooty Mould,0.75,0.75,0.75,4.0
+ResNet50,common_clean_4,Anthracnose,1.0,1.0,1.0,9.0
+ResNet50,common_clean_4,Bacterial Canker,1.0,1.0,1.0,3.0
+ResNet50,common_clean_4,Cutting Weevil,0.0,0.0,0.0,0.0
+ResNet50,common_clean_4,Die Back,1.0,1.0,1.0,7.0
+ResNet50,common_clean_4,Gall Midge,1.0,1.0,1.0,2.0
+ResNet50,common_clean_4,Healthy,1.0,1.0,1.0,4.0
+ResNet50,common_clean_4,Powdery Mildew,1.0,1.0,1.0,6.0
+ResNet50,common_clean_4,Sooty Mould,1.0,1.0,1.0,5.0
+ResNet50,common_clean_5,Anthracnose,1.0,1.0,1.0,7.0
+ResNet50,common_clean_5,Bacterial Canker,1.0,1.0,1.0,2.0
+ResNet50,common_clean_5,Cutting Weevil,0.0,0.0,0.0,0.0
+ResNet50,common_clean_5,Die Back,1.0,1.0,1.0,3.0
+ResNet50,common_clean_5,Gall Midge,0.0,0.0,0.0,0.0
+ResNet50,common_clean_5,Healthy,1.0,1.0,1.0,3.0
+ResNet50,common_clean_5,Powdery Mildew,1.0,1.0,1.0,3.0
+ResNet50,common_clean_5,Sooty Mould,1.0,1.0,1.0,4.0
+EfficientNetB5,common_clean_4,Anthracnose,1.0,0.8889,0.9412,9.0
+EfficientNetB5,common_clean_4,Bacterial Canker,1.0,1.0,1.0,3.0
+EfficientNetB5,common_clean_4,Cutting Weevil,0.0,0.0,0.0,0.0
+EfficientNetB5,common_clean_4,Die Back,1.0,1.0,1.0,7.0
+EfficientNetB5,common_clean_4,Gall Midge,0.6667,1.0,0.8,2.0
+EfficientNetB5,common_clean_4,Healthy,1.0,1.0,1.0,4.0
+EfficientNetB5,common_clean_4,Powdery Mildew,1.0,0.5,0.6667,6.0
+EfficientNetB5,common_clean_4,Sooty Mould,0.625,1.0,0.7692,5.0
+EfficientNetB5,common_clean_5,Anthracnose,1.0,0.8571,0.9231,7.0
+EfficientNetB5,common_clean_5,Bacterial Canker,1.0,1.0,1.0,2.0
+EfficientNetB5,common_clean_5,Cutting Weevil,0.0,0.0,0.0,0.0
+EfficientNetB5,common_clean_5,Die Back,1.0,1.0,1.0,3.0
+EfficientNetB5,common_clean_5,Gall Midge,0.0,0.0,0.0,0.0
+EfficientNetB5,common_clean_5,Healthy,1.0,1.0,1.0,3.0
+EfficientNetB5,common_clean_5,Powdery Mildew,1.0,0.3333,0.5,3.0
+EfficientNetB5,common_clean_5,Sooty Mould,0.6667,1.0,0.8,4.0
+EfficientNetB7,common_clean_5,Anthracnose,1.0,0.8571,0.9231,7.0
+EfficientNetB7,common_clean_5,Bacterial Canker,1.0,1.0,1.0,2.0
+EfficientNetB7,common_clean_5,Cutting Weevil,0.0,0.0,0.0,0.0
+EfficientNetB7,common_clean_5,Die Back,1.0,1.0,1.0,3.0
+EfficientNetB7,common_clean_5,Gall Midge,0.0,0.0,0.0,0.0
+EfficientNetB7,common_clean_5,Healthy,1.0,1.0,1.0,3.0
+EfficientNetB7,common_clean_5,Powdery Mildew,1.0,1.0,1.0,3.0
+EfficientNetB7,common_clean_5,Sooty Mould,1.0,1.0,1.0,4.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),common_clean_5,Anthracnose,1.0,1.0,1.0,7.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),common_clean_5,Bacterial Canker,1.0,1.0,1.0,2.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),common_clean_5,Cutting Weevil,0.0,0.0,0.0,0.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),common_clean_5,Die Back,1.0,1.0,1.0,3.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),common_clean_5,Gall Midge,0.0,0.0,0.0,0.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),common_clean_5,Healthy,1.0,1.0,1.0,3.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),common_clean_5,Powdery Mildew,1.0,1.0,1.0,3.0
+EfficientNetB7 (diagnostic: no ImageNet rescaling),common_clean_5,Sooty Mould,1.0,1.0,1.0,4.0
+EfficientNetB7 (input x0.5 brightness),common_clean_5,Anthracnose,1.0,1.0,1.0,7.0
+EfficientNetB7 (input x0.5 brightness),common_clean_5,Bacterial Canker,1.0,1.0,1.0,2.0
+EfficientNetB7 (input x0.5 brightness),common_clean_5,Cutting Weevil,0.0,0.0,0.0,0.0
+EfficientNetB7 (input x0.5 brightness),common_clean_5,Die Back,1.0,1.0,1.0,3.0
+EfficientNetB7 (input x0.5 brightness),common_clean_5,Gall Midge,0.0,0.0,0.0,0.0
+EfficientNetB7 (input x0.5 brightness),common_clean_5,Healthy,1.0,1.0,1.0,3.0
+EfficientNetB7 (input x0.5 brightness),common_clean_5,Powdery Mildew,1.0,1.0,1.0,3.0
+EfficientNetB7 (input x0.5 brightness),common_clean_5,Sooty Mould,1.0,1.0,1.0,4.0

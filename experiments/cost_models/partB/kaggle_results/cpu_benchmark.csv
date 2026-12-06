@@ -1,0 +1,6 @@
+model,threads,batch_size,timed_runs,forward_p50_ms,forward_p95_ms,forward_mean_ms,forward_p50_rep_spread_ms,predict_p50_ms,predict_p95_ms,throughput_img_per_s,model_load_s,first_inference_s,tf_import_s,rss_after_import_mb,rss_after_load_mb,peak_rss_mb,model_memory_mb,source
+MobileNetV2,1,1,150,27.44,28.96,27.56,0.16,108.25,114.26,36.45,1.536,1.151,5.739,818.6,862.2,923.8,105.2,Kaggle-measured
+EfficientNetB0,1,1,150,46.35,48.02,46.73,0.19,127.18,135.05,21.57,2.107,2.138,5.663,818.3,879.5,966.0,147.7,Kaggle-measured
+ResNet50,1,1,150,144.36,147.92,144.6,1.78,225.13,234.92,6.93,2.055,1.921,5.662,818.7,995.8,1096.5,277.8,Kaggle-measured
+EfficientNetB5,1,1,150,195.71,203.2,195.72,4.81,285.55,304.39,5.11,5.607,5.403,5.624,818.1,1043.0,1179.4,361.3,Kaggle-measured
+EfficientNetB7,1,1,150,361.52,372.79,362.11,4.14,445.58,461.69,2.77,9.024,7.93,5.712,819.5,1240.4,1493.7,674.2,Kaggle-measured

@@ -1,0 +1,17 @@
+{
+  "run_utc": "2026-12-05T19:21:26Z",
+  "python": "3.13.18",
+  "tensorflow": "2.21.0",
+  "keras": "3.13.2",
+  "numpy": "2.1.3",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "logical_cpus": 4,
+  "ram_gb": 31.3,
+  "gpus": [],
+  "bench_threads": 1,
+  "bench_warmup": 10,
+  "bench_runs": 50,
+  "bench_reps": 3,
+  "bench_batch_size": 1,
+  "bench_device": "CPU (CUDA_VISIBLE_DEVICES=-1, separate process per measurement)"
+}

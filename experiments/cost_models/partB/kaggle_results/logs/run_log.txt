@@ -1,0 +1,36 @@
+19:21:26 {
+  "run_utc": "2026-12-05T19:21:26Z",
+  "python": "3.13.18",
+  "tensorflow": "2.21.0",
+  "keras": "3.13.2",
+  "numpy": "2.1.3",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "logical_cpus": 4,
+  "ram_gb": 31.3,
+  "gpus": [],
+  "bench_threads": 1,
+  "bench_warmup": 10,
+  "bench_runs": 50,
+  "bench_reps": 3,
+  "bench_batch_size": 1,
+  "bench_device": "CPU (CUDA_VISIBLE_DEVICES=-1, separate process per measurement)"
+}
+19:21:29 DATA_DIR = /kaggle/input/datasets/aryashah2k/mango-leaf-disease-dataset
+19:21:29 MobileNetV2     -> /kaggle/input/notebooks/diaakotb/mango-leaf-diseases-classification/mobilenet_model.keras
+19:21:29 EfficientNetB0  -> /kaggle/input/datasets/<member3>/efficientnetb0-mango-diseases-weights-baseline/efficientnetb0-Mango Diseases-weights.h5
+19:21:29 ResNet50        -> /kaggle/input/notebooks/diaakotb/mango-leaf-diseases-classification/resnet_model.keras
+19:21:29 EfficientNetB5  -> /kaggle/input/notebooks/diaakotb/mango-leaf-diseases-classification/efficientNet_model.keras
+19:21:29 EfficientNetB7  -> /kaggle/input/notebooks/salihkorkmaz/salih-korkmaz-99-acc-s-n-fland-rma/my_model_weights.h5
+19:22:12 4000 images, folder order: ['Powdery Mildew', 'Cutting Weevil', 'Anthracnose', 'Bacterial Canker', 'Sooty Mould', 'Gall Midge', 'Healthy', 'Die Back']
+19:26:48 ordering=listdir: index/label rows match diaakotb's published output
+19:26:48 ordering=sorted: index/label rows match diaakotb's published output
+19:27:12 dHash links: 9131
+19:44:38 embedding similarity threshold (Otsu, clipped) = 0.9700000286102295
+19:44:39 3412 leaf groups (expected ~1,800 distinct leaves); group size: max 7, mean 1.17; links {'md5_links': 21, 'dhash_links': 312, 'dhash_max_hamming': 0, 'embedding_links': 641}
+19:44:40 images to predict per model: 1079
+20:05:28 using ordering=listdir; split verified=False
+20:07:38 benchmark MobileNetV2: {'model': 'MobileNetV2', 'threads': 1, 'batch_size': 1, 'timed_runs': 150, 'forward_p50_ms': 27.44, 'forward_p95_ms': 28.96, 'forward_mean_ms': 27.56, 'forward_p50_rep_spread_ms': 0.16, 'predict_p50_ms': 108.25, 'predict_p95_ms': 114.26, 'throughput_img_per_s': 36.45, 'model_load_s': 1.536, 'first_inference_s': 1.151, 'tf_import_s': 5.739, 'rss_after_import_mb': 818.6, 'rss_after_load_mb': 862.2, 'peak_rss_mb': 923.8, 'model_memory_mb': 105.2, 'source': 'Kaggle-measured'}
+20:08:53 benchmark EfficientNetB0: {'model': 'EfficientNetB0', 'threads': 1, 'batch_size': 1, 'timed_runs': 150, 'forward_p50_ms': 46.35, 'forward_p95_ms': 48.02, 'forward_mean_ms': 46.73, 'forward_p50_rep_spread_ms': 0.19, 'predict_p50_ms': 127.18, 'predict_p95_ms': 135.05, 'throughput_img_per_s': 21.57, 'model_load_s': 2.107, 'first_inference_s': 2.138, 'tf_import_s': 5.663, 'rss_after_import_mb': 818.3, 'rss_after_load_mb': 879.5, 'peak_rss_mb': 966.0, 'model_memory_mb': 147.7, 'source': 'Kaggle-measured'}
+20:10:40 benchmark ResNet50: {'model': 'ResNet50', 'threads': 1, 'batch_size': 1, 'timed_runs': 150, 'forward_p50_ms': 144.36, 'forward_p95_ms': 147.92, 'forward_mean_ms': 144.6, 'forward_p50_rep_spread_ms': 1.78, 'predict_p50_ms': 225.13, 'predict_p95_ms': 234.92, 'throughput_img_per_s': 6.93, 'model_load_s': 2.055, 'first_inference_s': 1.921, 'tf_import_s': 5.662, 'rss_after_import_mb': 818.7, 'rss_after_load_mb': 995.8, 'peak_rss_mb': 1096.5, 'model_memory_mb': 277.8, 'source': 'Kaggle-measured'}
+20:13:20 benchmark EfficientNetB5: {'model': 'EfficientNetB5', 'threads': 1, 'batch_size': 1, 'timed_runs': 150, 'forward_p50_ms': 195.71, 'forward_p95_ms': 203.2, 'forward_mean_ms': 195.72, 'forward_p50_rep_spread_ms': 4.81, 'predict_p50_ms': 285.55, 'predict_p95_ms': 304.39, 'throughput_img_per_s': 5.11, 'model_load_s': 5.607, 'first_inference_s': 5.403, 'tf_import_s': 5.624, 'rss_after_import_mb': 818.1, 'rss_after_load_mb': 1043.0, 'peak_rss_mb': 1179.4, 'model_memory_mb': 361.3, 'source': 'Kaggle-measured'}
+20:17:26 benchmark EfficientNetB7: {'model': 'EfficientNetB7', 'threads': 1, 'batch_size': 1, 'timed_runs': 150, 'forward_p50_ms': 361.52, 'forward_p95_ms': 372.79, 'forward_mean_ms': 362.11, 'forward_p50_rep_spread_ms': 4.14, 'predict_p50_ms': 445.58, 'predict_p95_ms': 461.69, 'throughput_img_per_s': 2.77, 'model_load_s': 9.024, 'first_inference_s': 7.93, 'tf_import_s': 5.712, 'rss_after_import_mb': 819.5, 'rss_after_load_mb': 1240.4, 'peak_rss_mb': 1493.7, 'model_memory_mb': 674.2, 'source': 'Kaggle-measured'}

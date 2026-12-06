@@ -1,0 +1,14 @@
+item,usd_month,applies_to
+"EC2 t3.medium (2 vCPU, 4 GiB) x 730 h",38.54,"B, C"
+EBS gp3 20 GB,1.92,"B, C"
+"Public IPv4 address (instance in B, NAT Elastic IP in C, task in D)",3.65,"B, C, D"
+NAT gateway x 730 h,43.07,C
+"NAT data processing per 1,000 predictions (image via NAT)",0.0588,C (variable)
+Fargate 1.0 vCPU + 2.0 GB x 730 h,43.22,D
+ECR image storage,0.06,all
+"(sensitivity) EC2 t3.micro (2 vCPU, 1 GiB) x 730 h",9.64,B/C alternative
+"(sensitivity) EC2 t3.small (2 vCPU, 2 GiB) x 730 h",19.27,B/C alternative
+"(sensitivity) EC2 t3.medium (2 vCPU, 4 GiB) x 730 h",38.54,B/C alternative
+"(sensitivity) EC2 t3.large (2 vCPU, 8 GiB) x 730 h",77.09,B/C alternative
+"(sensitivity) EC2 t4g.medium (2 vCPU, 4 GiB, Arm) x 730 h",30.95,B/C alternative
+"(sensitivity) EC2 c6i.large (2 vCPU, 4 GiB) x 730 h",81.03,B/C alternative

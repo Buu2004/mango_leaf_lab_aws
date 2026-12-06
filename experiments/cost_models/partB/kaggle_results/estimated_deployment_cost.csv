@@ -1,0 +1,6 @@
+model,est_lambda_peak_mb,est_lambda_memory_mb,est_warm_ms,est_cold_ms,est_gb_s_per_1000,est_cost_per_1000_usd,est_free_tier_predictions_per_month,est_ec2_instance,est_ec2_monthly_usd,est_break_even_vs_ec2_per_month,io_overhead_ms,cost_source
+MobileNetV2,828,1024,237.8,8837.0,1312.7,0.0221,304706,t3.medium (4 GiB),38.54,1745731,50.8,Estimated
+EfficientNetB0,871,1024,270.5,11355.0,1656.1,0.0278,241536,t3.medium (4 GiB),38.54,1386420,50.8,Estimated (reproduces the AWS-measured 0.0279 USD by construction)
+ResNet50,1001,1152,396.5,10347.0,1845.4,0.031,216755,t3.medium (4 GiB),38.54,1245095,50.8,Estimated
+EfficientNetB5,1085,1280,445.4,18808.0,3425.9,0.0573,116757,t3.medium (4 GiB),38.54,672685,50.8,Estimated
+EfficientNetB7,1398,1664,524.5,21479.0,5108.7,0.0853,78297,t3.medium (4 GiB),38.54,451624,50.8,Estimated

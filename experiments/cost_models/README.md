@@ -5,6 +5,15 @@
 
 [Main Repository](https://github.com/Buu2004/mango_leaf_lab_aws) | [Live Website](https://d15q1s5d81kerr.cloudfront.net/)
 
+## Results (Member 3)
+
+| | Report | Talking points | Figures | Reproduce |
+|---|---|---|---|---|
+| Part A: AWS cost | [report.md](report.md) | [簡報重點_PartA.md](簡報重點_PartA.md) | [figures/](figures/) | `python -I scripts/cost_model.py experiments/cost_models` then `scripts/make_figures.py` |
+| Part B: model comparison | [partB/report_partB.md](partB/report_partB.md) | [partB/簡報重點_PartB.md](partB/簡報重點_PartB.md) | [partB/figures/](partB/figures/) | Kaggle notebook [partB/mango_model_comparison.ipynb](partB/mango_model_comparison.ipynb), steps in [partB/Kaggle執行步驟.md](partB/Kaggle執行步驟.md) |
+
+Model weights are not committed; see [models/MANIFEST.md](models/MANIFEST.md).
+
 ## 1. Research Objective
 
 Determine whether the Mango Leaf Lab serverless architecture is cost-effective for variable inference workloads and identify an AI model that offers a favorable balance of predictive quality, inference speed, and compute requirements.

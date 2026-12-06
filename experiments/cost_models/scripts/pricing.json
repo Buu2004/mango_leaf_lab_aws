@@ -1,0 +1,57 @@
+{
+  "_about": "On-demand list prices, USD, Region ap-southeast-2 (Sydney), x86_64. Retrieved 2026-12-05 from the AWS Price List API (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/<service>/current/ap-southeast-2/index.json). Publication dates: AWSLambda 2026-11-25, AmazonEC2 2026-12-03.",
+  "hours_per_month": 730,
+
+  "lambda_gb_second": 0.0000166667,
+  "lambda_request": 0.0000002,
+  "lambda_free_gb_seconds": 400000,
+  "lambda_free_requests": 1000000,
+
+  "apigw_http_request": 0.00000129,
+
+  "sqs_standard_request": 0.0000004,
+  "sqs_free_requests": 1000000,
+
+  "s3_storage_gb_month": 0.025,
+  "s3_put_post_request": 0.0000055,
+  "s3_get_request": 0.00000044,
+
+  "ddb_write_request_unit": 0.00000071,
+  "ddb_read_request_unit": 0.0000001425,
+  "ddb_storage_gb_month_after_25gb": 0.285,
+
+  "cw_logs_ingest_gb": 0.67,
+  "cw_logs_storage_gb_month": 0.033,
+  "cw_logs_free_ingest_gb": 5,
+
+  "ecr_storage_gb_month": 0.10,
+
+  "cloudfront_au_out_gb": 0.114,
+  "cloudfront_https_request": 0.0000012,
+  "cloudfront_free_out_gb": 1024,
+  "cloudfront_free_requests": 10000000,
+
+  "cognito_mau_tier1": 0.0055,
+  "cognito_free_mau": 10000,
+
+  "ec2_hourly": {
+    "t3.micro (2 vCPU, 1 GiB)": 0.0132,
+    "t3.small (2 vCPU, 2 GiB)": 0.0264,
+    "t3.medium (2 vCPU, 4 GiB)": 0.0528,
+    "t3.large (2 vCPU, 8 GiB)": 0.1056,
+    "t4g.medium (2 vCPU, 4 GiB, Arm)": 0.0424,
+    "c6i.large (2 vCPU, 4 GiB)": 0.111
+  },
+  "ebs_gp3_gb_month": 0.096,
+  "public_ipv4_hour": 0.005,
+  "nat_gateway_hour": 0.059,
+  "nat_gateway_gb_processed": 0.059,
+  "alb_hour": 0.0252,
+  "alb_lcu_hour": 0.008,
+
+  "fargate_vcpu_hour": 0.04856,
+  "fargate_gb_hour": 0.00532,
+
+  "codebuild_general1_small_minute": 0.005,
+  "codebuild_general1_medium_minute": 0.01
+}
