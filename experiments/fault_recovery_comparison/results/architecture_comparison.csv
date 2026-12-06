@@ -1,12 +1,12 @@
 metric,option_a,option_b,basis
 Architecture,S3 → Lambda async → DynamoDB,S3 → SQS → Lambda → DynamoDB,isolated resources
-Single-fault median (s),59.38664,739.3200465,Only verified recoveries
+Single-fault median (s),59.38664,729.13179,Only verified recoveries
 Single-fault target <=120 s (%),100.0,0.0,Denominator: observed injected predictions
 Observed E2E <=180 s,5,0,S3 event → DynamoDB; not UI poll timing
-Observed worker compute (GB-s),3.9303749999999997,82.7170625,Single-fault cases with matched reports
+Observed worker compute (GB-s),3.9303749999999997,247.3933125,Single-fault cases with matched reports
 Retry controls,"2 function-error retries, age 3600 s","720 s visibility, 5 receives",Queue visibility and native delays have different semantics
 Failure handling,S3 async on-failure destination,SQS DLQ,Conditional skip may acknowledge an async retry; see timeout finding
 Operational trade-off,Fewer queue settings,"Queue depth, replay and redrive controls",Application-level recovery only
-absolute_median_difference_s,679.9334065,,Phase 2 single-fault median comparison
-median_speedup_b_over_a,12.449265466104833,,Phase 2 single-fault median comparison
-median_reduction_pct,91.96739757279123,,Phase 2 single-fault median comparison
+absolute_median_difference_s,669.74515,,Phase 2 single-fault median comparison
+median_speedup_b_over_a,12.27770741028622,,Phase 2 single-fault median comparison
+median_reduction_pct,91.85515693946084,,Phase 2 single-fault median comparison

@@ -107,3 +107,348 @@ Traceback (most recent call last):
     import matplotlib
 ModuleNotFoundError: No module named 'matplotlib'
 Text and CSV saved. Plot generation blocked: Command '['python3', '/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/experiments/fault_recovery_comparison/scripts/plots.py', '/var/folders/zd/8_qs8m9n27770xwhgjjy82tr0000gn/T/mango-plot-zidtvwlt/plot.json', '/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/experiments/fault_recovery_comparison/figures']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/httpsession.py", line 509, in send
+    urllib_response = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        **extra_kwargs,
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 485, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/experiments/fault_recovery_comparison/scripts/run.py", line 478, in worker
+    events=get_logs(aws,outputs,state["started_utc"])
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/experiments/fault_recovery_comparison/scripts/run.py", line 320, in get_logs
+    return {letter:[item for page in aws("logs").get_paginator("filter_log_events").paginate(
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        logGroupName="/aws/lambda/"+outputs["Worker"+letter],startTime=start)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/paginate.py", line 272, in __iter__
+    response = self._make_request(current_kwargs)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/paginate.py", line 360, in _make_request
+    return self._method(**current_kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/client.py", line 1076, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ~~~~~~~~~~~~~~~~~~^
+        operation_model, request_dict, request_context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/client.py", line 1100, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 231, in _send_request
+    raise exception
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 281, in _do_get_response
+    http_response = self._send(request)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 385, in _send
+    return self.http_session.send(request)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/httpsession.py", line 550, in send
+    raise ConnectionClosedError(
+        error=e, request=request, endpoint_url=request.url
+    )
+botocore.exceptions.ConnectionClosedError: Connection was closed before we received a valid response from endpoint URL: "https://logs.ap-southeast-2.amazonaws.com/".
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/experiments/fault_recovery_comparison/scripts/plots.py", line 7, in <module>
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+Text and CSV saved. Plot generation blocked: Command '['python3', '/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/experiments/fault_recovery_comparison/scripts/plots.py', '/var/folders/zd/8_qs8m9n27770xwhgjjy82tr0000gn/T/mango-plot-ehny0lkr/plot.json', '/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/experiments/fault_recovery_comparison/figures']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/httpsession.py", line 509, in send
+    urllib_response = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        **extra_kwargs,
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 485, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 248, in _new_conn
+    raise ConnectTimeoutError(
+    ...<2 lines>...
+    ) from e
+urllib3.exceptions.ConnectTimeoutError: (<AWSHTTPSConnection(host='dynamodb.ap-southeast-2.amazonaws.com', port=443) at 0x11134b750>, 'Connection to dynamodb.ap-southeast-2.amazonaws.com timed out. (connect timeout=5)')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/experiments/fault_recovery_comparison/scripts/run.py", line 485, in worker
+    item=aws.table(outputs["Table"+letter]).get_item(
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        Key={"predictionId":case["id"]},ConsistentRead=True).get("Item")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/boto3/resources/factory.py", line 581, in do_action
+    response = action(self, *args, **kwargs)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/boto3/resources/action.py", line 88, in __call__
+    response = getattr(parent.meta.client, operation_name)(*args, **params)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/client.py", line 1076, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ~~~~~~~~~~~~~~~~~~^
+        operation_model, request_dict, request_context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/client.py", line 1100, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 231, in _send_request
+    raise exception
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 281, in _do_get_response
+    http_response = self._send(request)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 385, in _send
+    return self.http_session.send(request)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/httpsession.py", line 546, in send
+    raise ConnectTimeoutError(endpoint_url=request.url, error=e)
+botocore.exceptions.ConnectTimeoutError: Connect timeout on endpoint URL: "https://dynamodb.ap-southeast-2.amazonaws.com/"
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/httpsession.py", line 509, in send
+    urllib_response = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        **extra_kwargs,
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 485, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/experiments/fault_recovery_comparison/scripts/run.py", line 508, in worker
+    aws.identity()
+    ~~~~~~~~~~~~^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/experiments/fault_recovery_comparison/scripts/cloud.py", line 71, in identity
+    require(self("sts").get_caller_identity()["Account"] == ACCOUNT, "Wrong AWS account; Sydney personal lab required")
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/client.py", line 1076, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ~~~~~~~~~~~~~~~~~~^
+        operation_model, request_dict, request_context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/client.py", line 1100, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 231, in _send_request
+    raise exception
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 281, in _do_get_response
+    http_response = self._send(request)
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/endpoint.py", line 385, in _send
+    return self.http_session.send(request)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/phattran/Documents/NCU/cloud_computing_final/mango_leaf_lab_aws/.venv/lib/python3.13/site-packages/botocore/httpsession.py", line 550, in send
+    raise ConnectionClosedError(
+        error=e, request=request, endpoint_url=request.url
+    )
+botocore.exceptions.ConnectionClosedError: Connection was closed before we received a valid response from endpoint URL: "https://sts.ap-southeast-2.amazonaws.com/".
+Matplotlib is building the font cache; this may take a moment.

@@ -71,6 +71,14 @@ aws login --profile mango-fault-browser --region ap-southeast-2
 
 Pause stops new submissions at the next check and lets any in-progress AWS call finish. In-flight AWS retries continue. Wait for the status lock to show idle before resuming. A restart rechecks isolated configuration and polls evidence. If an S3 upload intent exists, resume verifies the object metadata and DynamoDB record. An uncertain upload or synthetic invoke is never issued again. If no evidence can resolve the intent, the runner pauses or completes as incomplete and retains the original UUID. Observation deadlines are wall-clock windows so long pauses can exhaust the budget. The global time limit allows a final read on resume and prevents fresh submissions after expiry.
 
+If a window ended with `INCOMPLETE` solely because the global observation deadline was reached, open a new observation window explicitly.
+
+```zsh
+./run.sh resume --new-window --caffeinate
+```
+
+The new window retains the run ID, original log collection start, and verified results. Before scheduling untouched cases it verifies the existing lab configuration and checks those case IDs and object keys against AWS. It stops if any case has an unresolved submission or if an allegedly unsubmitted case already exists. No new stacks or predictions outside the manifest are created by this command.
+
 The manifest records all IDs before work starts. runtime/checkpoint.json stores action intents, facts observed so far and run state. runtime/progress.json lists the current phase, latest status, latest attempt, pending cases, elapsed time and authentication status. runtime/runner.pid is present while the detached worker holds its lock. Standard output and standard error go to runtime/runner.log and runtime/error.log.
 
 ### Report and cleanup

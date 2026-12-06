@@ -1,6 +1,6 @@
 # Phase 2 — Comparative Fault Recovery Validation
 
-Run status **INCOMPLETE**. Global observation deadline reached
+Run status **COMPLETE**.
 
 ## 1. Objective
 
@@ -30,7 +30,7 @@ The previous smoke measurements were A 58.407968 s vs B 724.888733 s for one fau
 | Option | Submitted | Completed / rate | Verified recovered / rate | Mean s | Median s | Min / max s | Sample SD s | ≤120 s % | Observed GB-s |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | A | 5/5 | 5 (100.000%) | 5 (100.000%) | 60.808 | 59.387 | 54.410 / 67.389 | 5.123 | 100.000 | 3.930 |
-| B | 2/5 | 2 (100.000%) | 2 (100.000%) | 739.320 | 739.320 | 729.204 / 749.436 | 14.306 | 0.000 | 82.717 |
+| B | 5/5 | 5 (100.000%) | 5 (100.000%) | 728.287 | 729.132 | 712.066 / 749.436 | 13.754 | 0.000 | 247.393 |
 
 Recovery time is DynamoDB completion minus the first fault timestamp. Retry waiting and reprocessing time are recorded separately. Rates use submitted predictions for completion and observed intentionally failed predictions for recovery and the target. Raw rows retain unsubmitted, failed and incomplete cases. Sample standard deviation requires at least two verified measurements.
 
@@ -43,27 +43,27 @@ Recovery time is DynamoDB completion minus the first fault timestamp. Retry wait
 | A1-R02 | VERIFIED | COMPLETED | 54.410 | VERIFIED |
 | B1-R02 | VERIFIED | COMPLETED | 749.436 | VERIFIED |
 | A1-R03 | VERIFIED | COMPLETED | 67.389 | VERIFIED |
-| B1-R03 | NEW | – | Unavailable | – |
+| B1-R03 | VERIFIED | COMPLETED | 729.132 | VERIFIED |
 | A1-R04 | VERIFIED | COMPLETED | 64.425 | VERIFIED |
-| B1-R04 | NEW | – | Unavailable | – |
+| B1-R04 | VERIFIED | COMPLETED | 712.066 | VERIFIED |
 | A1-R05 | VERIFIED | COMPLETED | 58.431 | VERIFIED |
-| B1-R05 | NEW | – | Unavailable | – |
-| A-HardTimeout | NEW | – | Unavailable | – |
-| A-Duplicate | NEW | – | Unavailable | – |
+| B1-R05 | VERIFIED | COMPLETED | 721.599 | VERIFIED |
+| A-HardTimeout | FINDING | PROCESSING | Unavailable | TIMEOUT_FAILURE_CAPTURED |
+| A-Duplicate | FINDING | COMPLETED | Unavailable | DUPLICATE_POST_COMPLETION_ONLY |
 
 ## 5. Hard-timeout finding
 
-**No verified Phase 2 finding**. Platform timeout observed: unavailable. Same-request retries acknowledged while the lease was active: unavailable. Final DynamoDB status: unavailable. Failure destination evidence: unavailable.
+**TIMEOUT_FAILURE_CAPTURED**. Platform timeout observed: True. Same-request retries acknowledged while the lease was active: 0. Final DynamoDB status: PROCESSING. Failure destination evidence: aws/lambda/async/mango-fr-phat-cmp-26120316487aeeb-a/2026/12/06/2026-12-06T07.30.42-7a303e22-7402-4d2b-957e-38992f4d9d33.
 
 An abruptly terminated worker cannot execute its lease-release code. The same async request can be acknowledged when a retry sees a still-active lease. In that case the platform may have no further function-error retry to schedule and no exhausted-retry destination record. The runner observes through lease expiry before classifying this outcome. A future separate experiment can test a shorter, bounded lease or deliberately returning an error for a lease collision, with persistence and redrive policy reviewed together.
 
 ## 6. Controlled duplicate finding
 
-**No verified Phase 2 finding**. Recognized duplicate skips: unavailable. Replay observed during a live claim: unavailable. Replays use the same recorded S3 event in a labelled synthetic envelope. A delayed replay that arrives after completion cannot establish concurrent protection on AWS, even when it shows post-completion idempotency. The collector checks one successful claim and the terminal record rather than treating identical output labels as proof.
+**DUPLICATE_POST_COMPLETION_ONLY**. Recognized duplicate skips: 1. Replay observed during a live claim: False. Replays use the same recorded S3 event in a labelled synthetic envelope. A delayed replay that arrives after completion cannot establish concurrent protection on AWS, even when it shows post-completion idempotency. The collector checks one successful claim and the terminal record rather than treating identical output labels as proof.
 
 ## 7. Latency and worker usage
 
-Median absolute difference in seconds **679.933**, speedup B/A **12.449**, reduction **91.967%** when both medians exist. The 180-second comparison uses event-to-DynamoDB E2E and excludes initial browser work and the next polling tick. No frontend configuration changes are part of this test.
+Median absolute difference in seconds **669.745**, speedup B/A **12.278**, reduction **91.855%** when both medians exist. The 180-second comparison uses event-to-DynamoDB E2E and excludes initial browser work and the next polling tick. No frontend configuration changes are part of this test.
 
 Each completed CloudWatch REPORT contributes billed duration × 3,008 / 1,024 to observed GB-seconds after converting to seconds. Matched usage is distinct from this planning budget and from AWS account charges or credits. No account bill has been attributed.
 
@@ -77,7 +77,7 @@ Native async retry removes the external queue from the path and exposes an async
 
 ## 10. Recommendation
 
-No deployment recommendation from Phase 2 yet. Historical smoke results are separate.
+CONDITIONAL GO for short recoverable exceptions. Validate hard-timeout handling, concurrent delivery and production load before replacing SQS.
 
 ## Evidence
 

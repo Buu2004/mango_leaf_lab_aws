@@ -18,3 +18,20 @@ B1-R01 VERIFIED
 B1-R02 VERIFIED
 A1-R05 VERIFIED
 INCOMPLETE Global observation deadline reached
+Opened a new observation window for 5 unsubmitted cases.
+BLOCKED Connection was closed before we received a valid response from endpoint URL: "https://logs.ap-southeast-2.amazonaws.com/".
+INCOMPLETE Connect timeout on endpoint URL: "https://dynamodb.ap-southeast-2.amazonaws.com/"
+Opened a new observation window for 5 unsubmitted cases.
+B1-R03 uploaded once
+B1-R04 uploaded once
+BLOCKED Connection was closed before we received a valid response from endpoint URL: "https://sts.ap-southeast-2.amazonaws.com/".
+Opened a new observation window for 3 unsubmitted cases.
+B1-R05 uploaded once
+B1-R05 VERIFIED
+A-HardTimeout uploaded once
+A-HardTimeout TIMEOUT_FAILURE_CAPTURED
+A-Duplicate uploaded once
+BLOCKED A-HardTimeout received more deliveries than expected or finalized
+Reconciled final evidence. Post-completion duplicate replay only.
+A-Duplicate DUPLICATE_POST_COMPLETION_ONLY
+COMPLETE None

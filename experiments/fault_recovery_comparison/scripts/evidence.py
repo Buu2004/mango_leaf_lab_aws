@@ -55,7 +55,7 @@ def traces(events, ident):
                   key=lambda item: item["utc"])
 
 
-def case_metrics(case, item, events, invocations, destination=None):
+def case_metrics(case, item, events, invocations, destination=None, post_completion_only=False):
     ident = case["id"]
     seen = traces(events,ident)
     matching = [row for row in invocations if any(t.get("id")==ident for t in row["traces"])]
@@ -66,7 +66,9 @@ def case_metrics(case, item, events, invocations, destination=None):
     first_failure = (failures or kinds["timeout_injected"] or [{}])[0].get("utc")
     completion = item.get("completedAt")
     first_event = deliveries[0]["event_utc"] if deliveries else None
-    destination_id = destination.get("record",{}).get("requestContext",{}).get("requestId") if destination else None
+    destination_context = destination["record"].get("requestContext",{}) if destination else {}
+    destination_id = destination_context.get("requestId")
+    destination_count = destination_context.get("approximateInvokeCount")
     report_rows = [row for row in matching if any(t["kind"]=="delivery" for t in row["traces"])]
     status = item.get("status")
     active_requests = {t["request"] for t in attempted}
@@ -92,16 +94,25 @@ def case_metrics(case, item, events, invocations, destination=None):
     stable_duplicate = (status=="COMPLETED" and len(attempted)==1 and len(deliveries)==3 and len(report_rows)==3
                         and len({t["sequencer"] for t in deliveries})==1
                         and {"during","after"} <= replayed.keys() and replayed["after"]["status"]=="COMPLETED")
+    stable_post_replay = (post_completion_only and status=="COMPLETED" and len(attempted)==1
+                          and len(deliveries)==len(report_rows)==2
+                          and len({t["sequencer"] for t in deliveries})==1
+                          and set(replayed)=={"after"} and replayed["after"]["status"]=="COMPLETED")
     finding = None
     if case["mode"]=="timeout" and did_timeout:
         if verified_ack and lease_expired and status=="PROCESSING":
             finding = "LEASE_BLOCKED_RETRY_ACKNOWLEDGED"
-        elif destination_id in active_requests and destination:
+        elif (destination_id in active_requests and destination_context.get("condition")=="RetriesExhausted"
+              and destination_count==len(deliveries)==len(report_rows)
+              and all(t["request"]==destination_id for t in deliveries)
+              and len({t["sequencer"] for t in deliveries})==1):
             finding = "TIMEOUT_FAILURE_CAPTURED"
         elif status=="COMPLETED" and len(report_rows)>=2 and retry:
             finding = "TIMEOUT_RECOVERED"
     if case["mode"]=="duplicate" and stable_duplicate:
         finding = "DUPLICATE_CONCURRENT_AND_AFTER" if replayed["during"]["status"]=="PROCESSING" else "DUPLICATE_NO_OVERLAP"
+    if case["mode"]=="duplicate" and stable_post_replay:
+        finding = "DUPLICATE_POST_COMPLETION_ONLY"
     if case["mode"] in ("baseline","single") and normal_ok:
         finding = "VERIFIED"
     if case["mode"]=="timeout" and not retry:

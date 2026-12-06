@@ -1,3 +1,3 @@
 architecture,planned,submitted,injected,verified_recovered,completed,completion_rate_pct,recovery_rate_pct,mean_s,median_s,minimum_s,maximum_s,sample_stdev_s,automatic_retries_observed,observed_billed_ms,observed_gb_s,usage_samples,within_120_count,within_120_pct,observed_within_polling_count
 A,5,5,5,5,5,100.0,100.0,60.808249,59.38664,54.409543,67.388929,5.123478832617299,5,1338,3.9303749999999997,5,5,100.0,5
-B,5,2,2,2,2,100.0,100.0,739.3200465,739.3200465,729.203978,749.436115,14.306281270595228,2,28159,82.7170625,2,0,0.0,0
+B,5,5,5,5,5,100.0,100.0,728.2874128,729.13179,712.066393,749.436115,13.753907212435882,5,84219,247.3933125,5,0,0.0,0

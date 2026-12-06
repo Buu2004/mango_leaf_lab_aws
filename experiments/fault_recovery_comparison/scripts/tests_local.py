@@ -93,6 +93,107 @@ class StateTests(unittest.TestCase):
         self.assertEqual(spawn.call_args.args[0][:2],["/usr/bin/caffeinate","-i"])
         self.assertTrue(spawn.call_args.kwargs["start_new_session"])
 
+    def expired_comparison(self):
+        self.state.update(state="INCOMPLETE",started_utc="2020-01-01T00:00:00+00:00",
+                          halt_reason=run.DEADLINE_REACHED)
+        for case in self.plan["cases"]:
+            name=case["name"]
+            if case["mode"]=="baseline" or name.startswith("A1-") or name in {"B1-R01","B1-R02"}:
+                self.state["cases"][name].update(stage="VERIFIED",metrics={"finding":"VERIFIED"})
+
+    def test_new_window_requires_only_verified_and_untouched_cases(self):
+        self.expired_comparison()
+        names=[case["name"] for case in run.pending_for_new_window(self.plan,self.state)]
+        self.assertEqual(names,["B1-R03","B1-R04","B1-R05","A-HardTimeout","A-Duplicate"])
+        self.state["cases"]["B1-R03"]["upload_intent_utc"]=run.now()
+        with self.assertRaisesRegex(RuntimeError,"unresolved submission"):
+            run.pending_for_new_window(self.plan,self.state)
+        self.state["cases"]["B1-R03"]["stage"]="SUBMITTED"
+        with self.assertRaisesRegex(RuntimeError,"is unresolved"):
+            run.pending_for_new_window(self.plan,self.state)
+
+    def test_expired_cloudwatch_block_can_reopen_only_untouched_cases(self):
+        self.expired_comparison()
+        self.state.update(state="BLOCKED",window_started_utc=self.state["started_utc"],
+                          error='Connection closed at "https://logs.ap-southeast-2.amazonaws.com/".')
+        self.state.pop("halt_reason")
+        self.assertEqual(len(run.pending_for_new_window(self.plan,self.state)),5)
+        self.state["window_started_utc"]=run.now()
+        with self.assertRaisesRegex(RuntimeError,"expired observation window"):
+            run.pending_for_new_window(self.plan,self.state)
+
+    def test_expired_dynamodb_timeout_can_reopen_untouched_cases(self):
+        self.expired_comparison()
+        self.state.update(window_started_utc=self.state["started_utc"],
+                          error='Connect timeout on endpoint URL: "https://dynamodb.ap-southeast-2.amazonaws.com/".')
+        self.state.pop("halt_reason")
+        self.assertEqual(len(run.pending_for_new_window(self.plan,self.state)),5)
+
+    def test_cloudwatch_retries_same_page_after_connection_closed(self):
+        from botocore.exceptions import ConnectionClosedError
+        aws=Mock()
+        reader=aws.return_value.filter_log_events
+        reader.side_effect=[
+            {"events":[{"eventId":"a1"}],"nextToken":"page-2"},
+            ConnectionClosedError(endpoint_url="https://logs.ap-southeast-2.amazonaws.com/"),
+            {"events":[{"eventId":"a2"}]},
+            {"events":[]},
+        ]
+        with patch.object(run.time,"sleep") as sleep, patch("builtins.print"):
+            result=run.get_logs(aws,{"WorkerA":"worker-a","WorkerB":"worker-b"},run.now())
+        self.assertEqual(result,{"A":[{"eventId":"a1"},{"eventId":"a2"}],"B":[]})
+        sleep.assert_called_once_with(2)
+        self.assertEqual(reader.call_args_list[1],reader.call_args_list[2])
+
+    def test_cloudwatch_connection_retries_are_bounded(self):
+        from botocore.exceptions import EndpointConnectionError
+        aws=Mock()
+        reader=aws.return_value.filter_log_events
+        reader.side_effect=EndpointConnectionError(endpoint_url="https://logs.ap-southeast-2.amazonaws.com/")
+        with patch.object(run.time,"sleep"), patch("builtins.print"):
+            with self.assertRaises(EndpointConnectionError):
+                run.get_logs(aws,{"WorkerA":"worker-a"},run.now())
+        self.assertEqual(reader.call_count,4)
+
+    def test_new_window_preserves_evidence_start_and_submits_only_next_wave(self):
+        self.expired_comparison()
+        self.plan["baseline"]={}
+        dump(self.root/"submission_manifest.json",self.plan)
+        dump(self.root/"prepared.json",{"image":"image"})
+        run.checkpoint(self.state)
+        aws=Mock()
+        aws.table.return_value.get_item.return_value={}
+        scheduled=[]
+
+        def submit_case(aws, plan, outputs, state, case):
+            scheduled.append(case["name"])
+            state["cases"][case["name"]]["stage"]="SUBMITTED"
+            if len(scheduled)==2:
+                (self.root/"pause").touch()
+
+        # Pause after the first scheduled wave without waiting on a real AWS service.
+        resources={"TableA":"table-a","TableB":"table-b"}
+        with (
+            run.locked() as lock,
+            patch.object(run,"AWS",return_value=aws),
+            patch.object(run,"original",return_value={}),
+            patch.object(run,"verify_ready",return_value={"outputs":resources}),
+            patch.object(run,"confirm_object",return_value=None),
+            patch.object(run,"get_logs",return_value={}) as get_logs,
+            patch.object(run,"observe"),
+            patch.object(run,"submit",side_effect=submit_case),
+            patch("report.generate"),
+            patch("builtins.print"),
+        ):
+            run.worker(lock.fileno(),new_window=True)
+
+        resumed=load(self.root/"checkpoint.json")
+        self.assertEqual(get_logs.call_args.args[-1],self.state["started_utc"])
+        self.assertEqual(resumed["started_utc"],self.state["started_utc"])
+        self.assertIn("window_started_utc",resumed)
+        self.assertEqual(scheduled,["B1-R03","B1-R04"])
+        self.assertEqual(resumed["cases"]["A1-R05"],self.state["cases"]["A1-R05"])
+
     def test_matrix_and_bounded_waves(self):
         self.assertEqual(len({c['id'] for c in self.plan["cases"]}),14)
         self.assertEqual([c["name"] for c in run.next_cases(self.plan,self.state["cases"])],["A-Baseline","B-Baseline"])
@@ -220,6 +321,31 @@ class EvidenceTests(unittest.TestCase):
         result=case_metrics(case,{"status":"COMPLETED","completedAt":"2026-12-03T08:00:03+00:00"},
                             data,platform(data)[0])
         self.assertEqual(result["finding"],"DUPLICATE_CONCURRENT_AND_AFTER")
+
+    def test_timeout_waits_for_all_three_reports_before_finalizing(self):
+        case=self.plan["cases"][-2]
+        data=execution(0,120,trace(0,"delivery",case),trace(0,"attempt",case),
+                       trace(1,"timeout_injected",case),status=" Status: timeout")
+        data+=execution(180,181,trace(180,"delivery",case))
+        destination={"key":"failure", "record":{"requestContext":{"requestId":"req",
+                     "condition":"RetriesExhausted","approximateInvokeCount":3}}}
+        item={"status":"PROCESSING"}
+        self.assertIsNone(case_metrics(case,item,data,platform(data)[0],destination)["finding"])
+        data+=execution(300,301,trace(300,"delivery",case))
+        result=case_metrics(case,item,data,platform(data)[0],destination)
+        self.assertEqual(result["finding"],"TIMEOUT_FAILURE_CAPTURED")
+
+    def test_post_completion_replay_does_not_claim_overlap(self):
+        case=self.plan["cases"][-1]
+        data=execution(0,2,trace(0,"delivery",case),trace(0,"attempt",case))
+        data+=execution(4,5,trace(4,"delivery",case,request="final",replay="after"),
+                        trace(4,"duplicate_skip",case,request="final",replay="after",status="COMPLETED"),
+                        request="final")
+        item={"status":"COMPLETED","completedAt":"2026-12-03T08:00:02+00:00"}
+        self.assertIsNone(case_metrics(case,item,data,platform(data)[0])["finding"])
+        result=case_metrics(case,item,data,platform(data)[0],post_completion_only=True)
+        self.assertEqual(result["finding"],"DUPLICATE_POST_COMPLETION_ONLY")
+        self.assertFalse(result["duplicate_overlap"])
 
     def test_missing_samples_are_not_estimated(self):
         b=summarize([])[1]

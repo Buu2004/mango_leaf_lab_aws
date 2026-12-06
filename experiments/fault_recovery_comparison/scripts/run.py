@@ -13,7 +13,9 @@ import time
 import traceback
 from uuid import uuid4
 
-from botocore.exceptions import ClientError
+from botocore.exceptions import (
+    ClientError, ConnectionClosedError, ConnectTimeoutError, EndpointConnectionError, ReadTimeoutError,
+)
 
 from cloud import (
     ACCOUNT, PREFIX, ROOT, AWS, cli, configure_stack, delta, deploy, dump, head,
@@ -28,6 +30,9 @@ TERMINAL = {"VERIFIED", "FINDING", "INCOMPLETE", "FAILED", "UNCERTAIN"}
 WINDOW = {"baseline":450,"single": {"A":450,"B":1040},"timeout":850,"duplicate":450}
 LIMIT = 28
 SESSION_LIMIT = 85*60
+DEADLINE_REACHED = "Global observation deadline reached"
+READ_RETRY_DELAYS = (2, 4, 8)
+READ_CONNECTION_ERRORS = (ConnectionClosedError, ConnectTimeoutError, EndpointConnectionError, ReadTimeoutError)
 
 
 def make_cases(suffix):
@@ -67,6 +72,7 @@ def progress(plan, state):
     dump(RUN/"progress.json",{"run":plan["run"],"runner_state":state["state"],
          "current_phase":min((x["phase"] for x in pending),default=None),"remaining_cases":len(pending),
          "elapsed_seconds":round(delta(state["started_utc"],now()),1) if state["started_utc"] else 0,
+         "window_started_utc":state.get("window_started_utc",state["started_utc"]),
          "auth":state.get("auth","not_checked"),"error":state.get("error"),"updated_utc":now(),"cases":items})
 
 
@@ -139,7 +145,45 @@ def datetime_tag():
     return datetime.now().strftime("%y%m%d%H%M") + uuid4().hex[:5]
 
 
-def launch(resume, caffeinate=False):
+def pending_for_new_window(plan, state):
+    closed = state["state"]=="INCOMPLETE" and state.get("halt_reason")==DEADLINE_REACHED
+    window_start=state.get("window_started_utc")
+    # Older checkpoints could lose the deadline marker after a read timed out.
+    error=state.get("error") or ""
+    expired_read_block = (state["state"] in {"BLOCKED","INCOMPLETE"} and not state.get("halt_reason") and window_start
+                          and any(f"https://{service}.ap-southeast-2.amazonaws.com/" in error
+                                  for service in ("logs","dynamodb"))
+                          and delta(window_start,now())>SESSION_LIMIT)
+    require((closed or expired_read_block) and state.get("started_utc"),
+            "A new window requires an expired observation window with no unresolved cases.")
+    pending=[]
+    for case in plan["cases"]:
+        entry=state["cases"][case["name"]]
+        if entry["stage"]=="NEW":
+            require(not (entry.get("upload_intent_utc") or entry.get("upload_ack_utc") or entry.get("replays")),
+                    f"{case['name']} has an unresolved submission.")
+            pending.append(case)
+        else:
+            require(entry["stage"] in {"VERIFIED","FINDING"} and entry.get("metrics",{}).get("finding"),
+                    f"{case['name']} is unresolved; review evidence before opening a new window.")
+    require(pending,"No unsubmitted predictions remain.")
+    return pending
+
+
+def validate_final_duplicate(plan,state):
+    require(state["state"] in {"BLOCKED","INCOMPLETE","PAUSED"},
+            "Final duplicate verification requires an inactive, interrupted run.")
+    entry=state["cases"]["A-Duplicate"]
+    require(entry["stage"]=="SUBMITTED" and not entry["replays"],
+            "Final duplicate verification requires the existing upload and no previous replay intent.")
+    require(all(e["stage"] in {"VERIFIED","FINDING"} for name,e in state["cases"].items()
+                if name!="A-Duplicate"),"Other predictions must already have verified outcomes.")
+    require(state.get("halt_reason") in {None,DEADLINE_REACHED,"A-HardTimeout received more deliveries than expected or finalized"},
+            "An unrelated safety condition blocked the run.")
+    return next(case for case in plan["cases"] if case["name"]=="A-Duplicate")
+
+
+def launch(resume, caffeinate=False, new_window=False, finalize_duplicate=False):
     with locked() as lock:
         require(all((RUN/name).is_file() for name in ("submission_manifest.json", "checkpoint.json", "prepared.json")),
                 "Run ./run.sh prepare successfully before starting or resuming.")
@@ -147,11 +191,20 @@ def launch(resume, caffeinate=False):
         ready=load(RUN/"prepared.json")
         state=load(RUN/"checkpoint.json")
         require(ready["run"]==plan["run"]==state["run"],"Prepared state mismatch")
-        require(state["state"] in ({"PAUSED","BLOCKED","RUNNING"} if resume else {"READY"}),
-                "Use resume only for an interrupted run. Review report for a finished run.")
+        if finalize_duplicate:
+            validate_final_duplicate(plan,state)
+        elif new_window:
+            pending_for_new_window(plan,state)
+        else:
+            require(state["state"] in ({"PAUSED","BLOCKED","RUNNING"} if resume else {"READY"}),
+                    "Use resume for an interrupted run, or resume --new-window after an expired window.")
         (RUN/"pause").unlink(missing_ok=True)
         fd=lock.fileno()
         command=[sys.executable,str(Path(__file__).resolve()),"worker","--lock-fd",str(fd)]
+        if new_window:
+            command.append("--new-window")
+        if finalize_duplicate:
+            command.append("--finalize-duplicate")
         if caffeinate:
             require(sys.platform=="darwin" and shutil.which("caffeinate"),"caffeinate requires macOS")
             command=["/usr/bin/caffeinate","-i",*command]
@@ -291,12 +344,36 @@ def dlq_observation(aws, outputs):
     return {"observed_utc":now(),"counts":attrs,"messages":messages}
 
 
+def retry_read(operation, label, *args, **kwargs):
+    for delay in (*READ_RETRY_DELAYS,None):
+        try:
+            return operation(*args,**kwargs)
+        except READ_CONNECTION_ERRORS:
+            if delay is None:
+                raise
+            print(f"{label} connection interrupted; retrying in {delay}s.",flush=True)
+            time.sleep(delay)
+
+
 def get_logs(aws, outputs, started):
     from datetime import datetime
     start=int(datetime.fromisoformat(started).timestamp()*1000)
-    return {letter:[item for page in aws("logs").get_paginator("filter_log_events").paginate(
-        logGroupName="/aws/lambda/"+outputs["Worker"+letter],startTime=start)
-        for item in page.get("events",[])] for letter in "AB"}
+    logs=aws("logs")
+    events={}
+    for letter in "AB":
+        params={"logGroupName":"/aws/lambda/"+outputs["Worker"+letter],
+                "startTime":start,"endTime":int(datetime.fromisoformat(now()).timestamp()*1000)}
+        rows=[]
+        while True:
+            page=retry_read(logs.filter_log_events,f"CloudWatch for Option {letter}",**params)
+            rows.extend(page.get("events",[]))
+            token=page.get("nextToken")
+            if not token:
+                break
+            require(token!=params.get("nextToken"),"CloudWatch pagination token did not advance")
+            params["nextToken"]=token
+        events[letter]=rows
+    return events
 
 
 def observe(aws,plan,outputs,state,events):
@@ -335,7 +412,8 @@ def observe(aws,plan,outputs,state,events):
             continue
         letter=case["architecture"]
         ident=case["id"]
-        item=aws.table(outputs["Table"+letter]).get_item(Key={"predictionId":ident},ConsistentRead=True).get("Item",{})
+        item=retry_read(aws.table(outputs["Table"+letter]).get_item,f"DynamoDB for {case['name']}",
+                        Key={"predictionId":ident},ConsistentRead=True).get("Item",{})
         observed=traces(events[letter],ident)
         if entry["stage"]=="UNCERTAIN" and confirm_object(aws,outputs,plan,case):
             require(check_seed(item,plan,case),"Reconciled object does not match its DynamoDB record")
@@ -343,7 +421,8 @@ def observe(aws,plan,outputs,state,events):
         destination=None
         if letter=="A" and (case["mode"]=="timeout" and len(observed)>0 or item.get("status")=="FAILED"):
             destination=find_destination(aws,outputs,case)
-        metrics=case_metrics(case,item,events[letter],logs[letter][0],destination)
+        metrics=case_metrics(case,item,events[letter],logs[letter][0],destination,
+                             post_completion_only=entry.get("post_completion_only",False))
         entry["metrics"]=metrics
         if letter=="B":
             from urllib.parse import unquote_plus
@@ -364,9 +443,9 @@ def observe(aws,plan,outputs,state,events):
             dump(case_dir/"destination.json",destination)
         if (not state.get("halt_reason") and case["mode"]=="duplicate" and item.get("sourceEvent")
             and entry["stage"]=="SUBMITTED"):
-            if item["status"]=="PROCESSING":
+            if item["status"]=="PROCESSING" and not entry.get("post_completion_only"):
                 replay_once(aws,outputs,state,entry,ident,"during",item,observed)
-            elif item["status"]=="COMPLETED" and "during" in entry["replays"]:
+            elif item["status"]=="COMPLETED" and (entry.get("post_completion_only") or "during" in entry["replays"]):
                 terminal={k:item.get(k) for k in ("label","confidence","top3","completedAt")}
                 encoded=json.dumps(terminal,default=str,sort_keys=True).encode()
                 terminal_hash=hashlib.sha256(encoded).hexdigest()
@@ -376,8 +455,9 @@ def observe(aws,plan,outputs,state,events):
                     checkpoint(state)
                 require(entry["duplicate_terminal_sha256"]==terminal_hash,
                         "Prediction result changed during duplicate replay")
-                replay_once(aws,outputs,state,entry,ident,"during",item,observed)
-                if entry["replays"].get("during")=="SEEN":
+                if not entry.get("post_completion_only"):
+                    replay_once(aws,outputs,state,entry,ident,"during",item,observed)
+                if entry.get("post_completion_only") or entry["replays"].get("during")=="SEEN":
                     replay_once(aws,outputs,state,entry,ident,"after",item,observed)
         if metrics["finding"] and case["mode"]=="duplicate":
             require(bool(entry.get("duplicate_terminal_sha256")),"Missing before-replay result fingerprint")
@@ -390,7 +470,7 @@ def observe(aws,plan,outputs,state,events):
             stage="VERIFIED" if metrics["finding"]=="VERIFIED" else "FINDING"
             mark(state,entry,stage,finished_utc=now())
             print(case["name"],metrics["finding"],flush=True)
-        elif delta(entry.get("upload_intent_utc",entry["created_utc"]),now()) > case_window(case):
+        elif delta(entry.get("observation_started_utc") or entry.get("upload_intent_utc",entry["created_utc"]),now()) > case_window(case):
             mark(state,entry,"INCOMPLETE" if item.get("status")!="FAILED" else "FAILED",finished_utc=now(),
                  problem="Observation window expired without enough correlated evidence")
     dump(directory/"cloudwatch-all.json",events)
@@ -404,32 +484,83 @@ def is_auth(error):
                                             "not locate credentials","credential process","custom-process"))
 
 
-def worker(lock_fd):
+def open_final_duplicate(aws,plan,outputs,state,duplicate):
+    hard=next(case for case in plan["cases"] if case["mode"]=="timeout")
+    table=aws.table(outputs["TableA"])
+    hard_item=retry_read(table.get_item,"Hard-timeout DynamoDB",Key={"predictionId":hard["id"]},
+                         ConsistentRead=True).get("Item",{})
+    hard_entry=state["cases"][hard["name"]]
+    if hard_entry["metrics"]["finding"]=="TIMEOUT_FAILURE_CAPTURED":
+        logs=get_logs(aws,outputs,state["started_utc"])["A"]
+        destination=retry_read(find_destination,"Hard-timeout S3 destination",aws,outputs,hard)
+        metrics=case_metrics(hard,hard_item,logs,platform(logs)[0],destination)
+        require(metrics["finding"]=="TIMEOUT_FAILURE_CAPTURED" and metrics["deliveries"]<=3,
+                "Timeout deliveries have not fully matched their S3 failure record.")
+        directory=EVIDENCE/plan["run"]/hard["name"]
+        dump(directory/"summary.json",metrics)
+        dump(directory/"prediction.json",hard_item)
+        dump(directory/"destination.json",destination)
+        hard_entry["metrics"]=metrics
+    require(retry_read(confirm_object,"Duplicate S3 upload",aws,outputs,plan,duplicate),
+            "Original duplicate-test upload is missing.")
+    item=retry_read(table.get_item,"Duplicate DynamoDB",Key={"predictionId":duplicate["id"]},
+                    ConsistentRead=True).get("Item",{})
+    require(check_seed(item,plan,duplicate) and item.get("status")=="COMPLETED" and item.get("sourceEvent"),
+            "The original duplicate-test prediction must be completed with its captured S3 event.")
+    started=now()
+    state["cases"][duplicate["name"]].update(post_completion_only=True,observation_started_utc=started)
+    state.update(state="RUNNING",error=None,window_started_utc=started)
+    state.pop("halt_reason",None)
+    persist(plan,state)
+    print("Reconciled final evidence. Post-completion duplicate replay only.",flush=True)
+
+
+def worker(lock_fd, new_window=False, finalize_duplicate=False):
     require(lock_fd is not None,"Internal worker must inherit the runner lock")
     # The parent owns the lock before spawn; the inherited open description keeps it held.
     fcntl.flock(lock_fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
     (RUN/"runner.pid").write_text(str(os.getpid())+"\n")
     plan=load_plan()
     state=load(RUN/"checkpoint.json")
-    state.update(state="RUNNING",error=None)
-    state["started_utc"]=state["started_utc"] or now()
-    persist(plan,state)
+    opening_window=new_window
+    pending=[]
     try:
+        pending=pending_for_new_window(plan,state) if opening_window else []
+        duplicate=validate_final_duplicate(plan,state) if finalize_duplicate else None
+        if not opening_window and not duplicate:
+            state.update(state="RUNNING",error=None)
+            state["started_utc"]=state["started_utc"] or now()
+            persist(plan,state)
         aws=AWS()
-        require(original(aws)==plan["baseline"],"The original SQS architecture/model changed since prepare")
+        require(retry_read(original,"Baseline preflight",aws)==plan["baseline"],"The original SQS architecture/model changed since prepare")
         image=load(RUN/"prepared.json")["image"]
-        config=verify_ready(aws,plan,image)
+        config=retry_read(verify_ready,"Isolated preflight",aws,plan,image)
         outputs=config["outputs"]
         state["auth"]="verified"
+        if duplicate:
+            open_final_duplicate(aws,plan,outputs,state,duplicate)
+        if opening_window:
+            for case in pending:
+                letter=case["architecture"]
+                item=retry_read(aws.table(outputs["Table"+letter]).get_item,f"DynamoDB for {case['name']}",
+                                Key={"predictionId":case["id"]},ConsistentRead=True).get("Item")
+                require(item is None and not retry_read(confirm_object,f"S3 for {case['name']}",aws,outputs,plan,case),
+                        f"{case['name']} already exists on AWS; review evidence before continuing.")
+            state.update(state="RUNNING",error=None,window_started_utc=now())
+            state.pop("halt_reason",None)
+            persist(plan,state)
+            opening_window=False
+            print(f"Opened a new observation window for {len(pending)} unsubmitted cases.",flush=True)
         for case in plan["cases"]:
             if state["cases"][case["name"]]["stage"]=="SUBMITTED":
-                require(confirm_object(aws,outputs,plan,case),"Previously accepted object is missing; preserve evidence")
+                require(retry_read(confirm_object,f"S3 for {case['name']}",aws,outputs,plan,case),
+                        "Previously accepted object is missing; preserve evidence")
         while True:
             if (RUN/"pause").exists():
                 state["state"]="PAUSED"
                 break
-            expired=delta(state["started_utc"],now())>SESSION_LIMIT
-            aws.identity()
+            expired=delta(state.get("window_started_utc",state["started_utc"]),now())>SESSION_LIMIT
+            retry_read(aws.identity,"STS identity check")
             state["auth"]="verified"
             # Reconcile intents and seeds before considering any fresh prediction.
             for case in plan["cases"]:
@@ -438,8 +569,9 @@ def worker(lock_fd):
                     and not (RUN/"pause").exists()):
                     submit(aws,plan,outputs,state,case)
             events=get_logs(aws,outputs,state["started_utc"])
+            expired=delta(state.get("window_started_utc",state["started_utc"]),now())>SESSION_LIMIT
             if expired:
-                state["halt_reason"]="Global observation deadline reached"
+                state["halt_reason"]=DEADLINE_REACHED
             observe(aws,plan,outputs,state,events)
             entries=state["cases"]
             if expired:
@@ -469,7 +601,9 @@ def worker(lock_fd):
                     break
                 time.sleep(1)
     except Exception as error:
-        state.update(state="PAUSED" if is_auth(error) else "BLOCKED",
+        if opening_window and pending:
+            state.setdefault("halt_reason",DEADLINE_REACHED)
+        state.update(state="INCOMPLETE" if opening_window else "PAUSED" if is_auth(error) else "BLOCKED",
                      auth="expired_or_unavailable" if is_auth(error) else state.get("auth","unknown"),
                      error=str(error))
         traceback.print_exc()
@@ -576,9 +710,17 @@ def main():
         commands.add_parser(name)
     commands.add_parser("logs").add_argument("--tail",type=int,default=40)
     commands.add_parser("prepare").add_argument("--image",type=Path)
-    for command in ("start","resume"):
-        commands.add_parser(command).add_argument("--caffeinate",action="store_true")
-    commands.add_parser("worker").add_argument("--lock-fd",type=int,required=True)
+    start=commands.add_parser("start")
+    start.add_argument("--caffeinate",action="store_true")
+    resume=commands.add_parser("resume")
+    resume.add_argument("--caffeinate",action="store_true")
+    continuation=resume.add_mutually_exclusive_group()
+    continuation.add_argument("--new-window",action="store_true",help="Continue untouched cases after an expired window")
+    continuation.add_argument("--finalize-duplicate",action="store_true",help="Verify one replay of the existing completed duplicate-test object")
+    worker_parser=commands.add_parser("worker")
+    worker_parser.add_argument("--lock-fd",type=int,required=True)
+    worker_parser.add_argument("--new-window",action="store_true")
+    worker_parser.add_argument("--finalize-duplicate",action="store_true")
     args=parser.parse_args()
     action=args.command
     if action=="preflight":
@@ -587,9 +729,10 @@ def main():
     elif action=="prepare":
         prepare(args)
     elif action in {"start","resume"}:
-        launch(action=="resume",args.caffeinate)
+        launch(action=="resume",args.caffeinate,getattr(args,"new_window",False),
+               getattr(args,"finalize_duplicate",False))
     elif action=="worker":
-        worker(args.lock_fd)
+        worker(args.lock_fd,args.new_window,args.finalize_duplicate)
     elif action=="status":
         status()
     elif action=="pause":

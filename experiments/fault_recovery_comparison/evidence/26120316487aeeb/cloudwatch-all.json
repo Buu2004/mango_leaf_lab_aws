@@ -573,6 +573,216 @@
       "message": "REPORT RequestId: 1d90a0e4-3885-43fb-92be-45b392355885\tDuration: 282.28 ms\tBilled Duration: 283 ms\tMemory Size: 3008 MB\tMax Memory Used: 870 MB\t\n",
       "ingestionTime": 1796288454047,
       "eventId": "40058570922123727048293058561656836037633611744655507461"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796541921409,
+      "message": "START RequestId: 778fed98-712f-4d6a-8d06-2bfb42bf2d4f Version: $LATEST\n",
+      "ingestionTime": 1796541924798,
+      "eventId": "40064223627820736864392544979455561295771817538886696960"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796541921411,
+      "message": "[INFO]\t2026-12-06T07:25:21.410Z\t778fed98-712f-4d6a-8d06-2bfb42bf2d4f\tCMP {\"kind\":\"delivery\",\"utc\":\"2026-12-06T07:25:21.410519+00:00\",\"architecture\":\"A\",\"request\":\"778fed98-712f-4d6a-8d06-2bfb42bf2d4f\",\"stream\":\"2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7\",\"id\":\"5b5a3463-d56e-4dd8-a40b-05e2931714e1\",\"key\":\"uploads/comparison/5b5a3463-d56e-4dd8-a40b-05e2931714e1.jpg\",\"sequencer\":\"006B150DDA9EC1732B\",\"event_utc\":\"2026-12-06T07:25:15.105Z\",\"message\":null,\"receive\":null,\"replay\":null}\n",
+      "ingestionTime": 1796541924798,
+      "eventId": "40064223627865338354789606225738632732317114261898657793"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796541921597,
+      "message": "[INFO]\t2026-12-06T07:25:21.597Z\t778fed98-712f-4d6a-8d06-2bfb42bf2d4f\tCMP {\"kind\":\"attempt\",\"utc\":\"2026-12-06T07:25:21.597613+00:00\",\"architecture\":\"A\",\"request\":\"778fed98-712f-4d6a-8d06-2bfb42bf2d4f\",\"stream\":\"2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7\",\"attempt\":1,\"id\":\"5b5a3463-d56e-4dd8-a40b-05e2931714e1\",\"key\":\"uploads/comparison/5b5a3463-d56e-4dd8-a40b-05e2931714e1.jpg\",\"sequencer\":\"006B150DDA9EC1732B\",\"event_utc\":\"2026-12-06T07:25:15.105Z\",\"message\":null,\"receive\":null,\"replay\":null}\n",
+      "ingestionTime": 1796541924798,
+      "eventId": "40064223632013276961716302130064276331029709502011015170"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796541921597,
+      "message": "[INFO]\t2026-12-06T07:25:21.597Z\t778fed98-712f-4d6a-8d06-2bfb42bf2d4f\tCMP {\"kind\":\"timeout_injected\",\"utc\":\"2026-12-06T07:25:21.597832+00:00\",\"architecture\":\"A\",\"request\":\"778fed98-712f-4d6a-8d06-2bfb42bf2d4f\",\"stream\":\"2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7\",\"attempt\":1,\"id\":\"5b5a3463-d56e-4dd8-a40b-05e2931714e1\",\"key\":\"uploads/comparison/5b5a3463-d56e-4dd8-a40b-05e2931714e1.jpg\",\"sequencer\":\"006B150DDA9EC1732B\",\"event_utc\":\"2026-12-06T07:25:15.105Z\",\"message\":null,\"receive\":null,\"replay\":null}\n",
+      "ingestionTime": 1796541924798,
+      "eventId": "40064223632013276961716302130064276331029709502011015171"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542041439,
+      "message": "END RequestId: 778fed98-712f-4d6a-8d06-2bfb42bf2d4f\n",
+      "ingestionTime": 1796542050458,
+      "eventId": "40064226304579183044023240809901085496357118869710110720"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542041439,
+      "message": "REPORT RequestId: 778fed98-712f-4d6a-8d06-2bfb42bf2d4f\tDuration: 120000.00 ms\tBilled Duration: 124610 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 4609.83 ms\tStatus: timeout\n",
+      "ingestionTime": 1796542050458,
+      "eventId": "40064226304579183044023240809901085496357118869710110721"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542108852,
+      "message": "START RequestId: 778fed98-712f-4d6a-8d06-2bfb42bf2d4f Version: $LATEST\n",
+      "ingestionTime": 1796542117872,
+      "eventId": "40064227807939319112568138731747323761661436862090313728"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542108853,
+      "message": "[INFO]\t2026-12-06T07:28:28.852Z\t778fed98-712f-4d6a-8d06-2bfb42bf2d4f\tCMP {\"kind\":\"delivery\",\"utc\":\"2026-12-06T07:28:28.852826+00:00\",\"architecture\":\"A\",\"request\":\"778fed98-712f-4d6a-8d06-2bfb42bf2d4f\",\"stream\":\"2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7\",\"id\":\"5b5a3463-d56e-4dd8-a40b-05e2931714e1\",\"key\":\"uploads/comparison/5b5a3463-d56e-4dd8-a40b-05e2931714e1.jpg\",\"sequencer\":\"006B150DDA9EC1732B\",\"event_utc\":\"2026-12-06T07:25:15.105Z\",\"message\":null,\"receive\":null,\"replay\":null}\n",
+      "ingestionTime": 1796542117872,
+      "eventId": "40064227807961619857766669354888859479934085223596294145"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542109009,
+      "message": "[WARNING]\t2026-12-06T07:28:29.009Z\t778fed98-712f-4d6a-8d06-2bfb42bf2d4f\tNATIVE_DUPLICATE ignored prediction=5b5a3463-d56e-4dd8-a40b-05e2931714e1 status=PROCESSING\n",
+      "ingestionTime": 1796542117872,
+      "eventId": "40064227811440536108737446564968431530467229618529239042"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542109014,
+      "message": "[ERROR] TypeError: Object of type Decimal is not JSON serializable\rTraceback (most recent call last):\r\u00a0\u00a0File \"/var/task/backend/worker/comparison.py\", line 99, in handler\r\u00a0\u00a0\u00a0\u00a0process(record, ctx, replay=event.get(\"comparisonReplay\"))\r\u00a0\u00a0File \"/var/task/backend/worker/comparison.py\", line 47, in process\r\u00a0\u00a0\u00a0\u00a0trace(decision, ctx, status=status, lease=item.get(\"leaseUntil\"), **details)\r\u00a0\u00a0File \"/var/task/backend/worker/comparison.py\", line 19, in trace\r\u00a0\u00a0\u00a0\u00a0logger.info(\"CMP %s\", json.dumps({\r\u00a0\u00a0File \"/var/lang/lib/python3.14/json/__init__.py\", line 242, in dumps\r\u00a0\u00a0\u00a0\u00a0**kw).encode(obj)\r\u00a0\u00a0File \"/var/lang/lib/python3.14/json/encoder.py\", line 202, in encode\r\u00a0\u00a0\u00a0\u00a0chunks = self.iterencode(o, _one_shot=True)\r\u00a0\u00a0File \"/var/lang/lib/python3.14/json/encoder.py\", line 263, in iterencode\r\u00a0\u00a0\u00a0\u00a0return _iterencode(o, 0)\r\u00a0\u00a0File \"/var/lang/lib/python3.14/json/encoder.py\", line 182, in default\r\u00a0\u00a0\u00a0\u00a0raise TypeError(f'Object of type {o.__class__.__name__} '\n",
+      "ingestionTime": 1796542117872,
+      "eventId": "40064227811552039834730099680676110121830471426059141123"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542109016,
+      "message": "END RequestId: 778fed98-712f-4d6a-8d06-2bfb42bf2d4f\n",
+      "ingestionTime": 1796542117872,
+      "eventId": "40064227811596641325127160926959181558375768149071101956"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542109016,
+      "message": "REPORT RequestId: 778fed98-712f-4d6a-8d06-2bfb42bf2d4f\tDuration: 2449.67 ms\tBilled Duration: 2450 ms\tMemory Size: 3008 MB\tMax Memory Used: 713 MB\t\n",
+      "ingestionTime": 1796542117872,
+      "eventId": "40064227811596641325127160926959181558375768149071101957"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542242165,
+      "message": "START RequestId: 778fed98-712f-4d6a-8d06-2bfb42bf2d4f Version: $LATEST\n",
+      "ingestionTime": 1796542251183,
+      "eventId": "40064230780918563764281101760461462928097140784415440896"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542242166,
+      "message": "[INFO]\t2026-12-06T07:30:42.166Z\t778fed98-712f-4d6a-8d06-2bfb42bf2d4f\tCMP {\"kind\":\"delivery\",\"utc\":\"2026-12-06T07:30:42.165990+00:00\",\"architecture\":\"A\",\"request\":\"778fed98-712f-4d6a-8d06-2bfb42bf2d4f\",\"stream\":\"2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7\",\"id\":\"5b5a3463-d56e-4dd8-a40b-05e2931714e1\",\"key\":\"uploads/comparison/5b5a3463-d56e-4dd8-a40b-05e2931714e1.jpg\",\"sequencer\":\"006B150DDA9EC1732B\",\"event_utc\":\"2026-12-06T07:25:15.105Z\",\"message\":null,\"receive\":null,\"replay\":null}\n",
+      "ingestionTime": 1796542251183,
+      "eventId": "40064230780940864509479632383602998646369789145921421313"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542242203,
+      "message": "[WARNING]\t2026-12-06T07:30:42.203Z\t778fed98-712f-4d6a-8d06-2bfb42bf2d4f\tNATIVE_DUPLICATE ignored prediction=5b5a3463-d56e-4dd8-a40b-05e2931714e1 status=PROCESSING\n",
+      "ingestionTime": 1796542251183,
+      "eventId": "40064230781765992081825265439839820222457778521642696706"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542242207,
+      "message": "[ERROR] TypeError: Object of type Decimal is not JSON serializable\rTraceback (most recent call last):\r\u00a0\u00a0File \"/var/task/backend/worker/comparison.py\", line 99, in handler\r\u00a0\u00a0\u00a0\u00a0process(record, ctx, replay=event.get(\"comparisonReplay\"))\r\u00a0\u00a0File \"/var/task/backend/worker/comparison.py\", line 47, in process\r\u00a0\u00a0\u00a0\u00a0trace(decision, ctx, status=status, lease=item.get(\"leaseUntil\"), **details)\r\u00a0\u00a0File \"/var/task/backend/worker/comparison.py\", line 19, in trace\r\u00a0\u00a0\u00a0\u00a0logger.info(\"CMP %s\", json.dumps({\r\u00a0\u00a0File \"/var/lang/lib/python3.14/json/__init__.py\", line 242, in dumps\r\u00a0\u00a0\u00a0\u00a0**kw).encode(obj)\r\u00a0\u00a0File \"/var/lang/lib/python3.14/json/encoder.py\", line 202, in encode\r\u00a0\u00a0\u00a0\u00a0chunks = self.iterencode(o, _one_shot=True)\r\u00a0\u00a0File \"/var/lang/lib/python3.14/json/encoder.py\", line 263, in iterencode\r\u00a0\u00a0\u00a0\u00a0return _iterencode(o, 0)\r\u00a0\u00a0File \"/var/lang/lib/python3.14/json/encoder.py\", line 182, in default\r\u00a0\u00a0\u00a0\u00a0raise TypeError(f'Object of type {o.__class__.__name__} '\n",
+      "ingestionTime": 1796542251183,
+      "eventId": "40064230781855195062619387932405963095548371967666618371"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542242209,
+      "message": "END RequestId: 778fed98-712f-4d6a-8d06-2bfb42bf2d4f\n",
+      "ingestionTime": 1796542251183,
+      "eventId": "40064230781899796553016449178689034532093668690678579204"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542242209,
+      "message": "REPORT RequestId: 778fed98-712f-4d6a-8d06-2bfb42bf2d4f\tDuration: 43.88 ms\tBilled Duration: 44 ms\tMemory Size: 3008 MB\tMax Memory Used: 713 MB\t\n",
+      "ingestionTime": 1796542251183,
+      "eventId": "40064230781899796553016449178689034532093668690678579205"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542254493,
+      "message": "START RequestId: 88d0dbca-1f50-4e9a-9448-fbbfb815e4e5 Version: $LATEST\n",
+      "ingestionTime": 1796542263508,
+      "eventId": "40064231055842150571766623864214097460196361519608823808"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542254493,
+      "message": "[INFO]\t2026-12-06T07:30:54.493Z\t88d0dbca-1f50-4e9a-9448-fbbfb815e4e5\tCMP {\"kind\":\"delivery\",\"utc\":\"2026-12-06T07:30:54.493722+00:00\",\"architecture\":\"A\",\"request\":\"88d0dbca-1f50-4e9a-9448-fbbfb815e4e5\",\"stream\":\"2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7\",\"id\":\"07a91713-a5f4-42ab-a57e-7c9753ce90a4\",\"key\":\"uploads/comparison/07a91713-a5f4-42ab-a57e-7c9753ce90a4.jpg\",\"sequencer\":\"006B150F2D39693050\",\"event_utc\":\"2026-12-06T07:30:53.700Z\",\"message\":null,\"receive\":null,\"replay\":null}\n",
+      "ingestionTime": 1796542263508,
+      "eventId": "40064231055842150571766623864214097460196361519608823809"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542254502,
+      "message": "[INFO]\t2026-12-06T07:30:54.502Z\t88d0dbca-1f50-4e9a-9448-fbbfb815e4e5\tCMP {\"kind\":\"attempt\",\"utc\":\"2026-12-06T07:30:54.502040+00:00\",\"architecture\":\"A\",\"request\":\"88d0dbca-1f50-4e9a-9448-fbbfb815e4e5\",\"stream\":\"2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7\",\"attempt\":1,\"id\":\"07a91713-a5f4-42ab-a57e-7c9753ce90a4\",\"key\":\"uploads/comparison/07a91713-a5f4-42ab-a57e-7c9753ce90a4.jpg\",\"sequencer\":\"006B150F2D39693050\",\"event_utc\":\"2026-12-06T07:30:53.700Z\",\"message\":null,\"receive\":null,\"replay\":null}\n",
+      "ingestionTime": 1796542263508,
+      "eventId": "40064231056042857278553399472487918924650196773162647554"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542328946,
+      "message": "[INFO]\t2026-12-06T07:32:08.946Z\t88d0dbca-1f50-4e9a-9448-fbbfb815e4e5\tCMP {\"kind\":\"completed\",\"utc\":\"2026-12-06T07:32:08.946529+00:00\",\"architecture\":\"A\",\"request\":\"88d0dbca-1f50-4e9a-9448-fbbfb815e4e5\",\"stream\":\"2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7\",\"attempt\":1,\"id\":\"07a91713-a5f4-42ab-a57e-7c9753ce90a4\",\"key\":\"uploads/comparison/07a91713-a5f4-42ab-a57e-7c9753ce90a4.jpg\",\"sequencer\":\"006B150F2D39693050\",\"event_utc\":\"2026-12-06T07:30:53.700Z\",\"message\":null,\"receive\":null,\"replay\":null}\n",
+      "ingestionTime": 1796542337964,
+      "eventId": "40064232716199532837967108710984139126354821391132917760"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542328948,
+      "message": "END RequestId: 88d0dbca-1f50-4e9a-9448-fbbfb815e4e5\n",
+      "ingestionTime": 1796542337964,
+      "eventId": "40064232716244134328364169957267210562900118114144878593"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]8908211d0e154cbd939b881ef4a727c7",
+      "timestamp": 1796542328948,
+      "message": "REPORT RequestId: 88d0dbca-1f50-4e9a-9448-fbbfb815e4e5\tDuration: 74455.08 ms\tBilled Duration: 74456 ms\tMemory Size: 3008 MB\tMax Memory Used: 861 MB\t\n",
+      "ingestionTime": 1796542337964,
+      "eventId": "40064232716244134328364169957267210562900118114144878594"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]95660f0e77034023a74c3dd760fe63b4",
+      "timestamp": 1796548049930,
+      "message": "START RequestId: 3157e1a1-0af3-45af-b03f-7c0b46417966 Version: $LATEST\n",
+      "ingestionTime": 1796548059029,
+      "eventId": "40064360298406001708485618382907212670292489718843310080"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]95660f0e77034023a74c3dd760fe63b4",
+      "timestamp": 1796548049931,
+      "message": "[INFO]\t2026-12-06T09:07:29.931Z\t3157e1a1-0af3-45af-b03f-7c0b46417966\tCMP {\"kind\":\"delivery\",\"utc\":\"2026-12-06T09:07:29.931191+00:00\",\"architecture\":\"A\",\"request\":\"3157e1a1-0af3-45af-b03f-7c0b46417966\",\"stream\":\"2026/12/06/[$LATEST]95660f0e77034023a74c3dd760fe63b4\",\"id\":\"07a91713-a5f4-42ab-a57e-7c9753ce90a4\",\"key\":\"uploads/comparison/07a91713-a5f4-42ab-a57e-7c9753ce90a4.jpg\",\"sequencer\":\"006B150F2D39693050\",\"event_utc\":\"2026-12-06T07:30:53.700Z\",\"message\":null,\"receive\":null,\"replay\":\"after\"}\n",
+      "ingestionTime": 1796548059029,
+      "eventId": "40064360298428302453684149006048748388565138080349290497"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]95660f0e77034023a74c3dd760fe63b4",
+      "timestamp": 1796548050136,
+      "message": "[WARNING]\t2026-12-06T09:07:30.136Z\t3157e1a1-0af3-45af-b03f-7c0b46417966\tNATIVE_DUPLICATE ignored different delivery identity prediction=07a91713-a5f4-42ab-a57e-7c9753ce90a4\n",
+      "ingestionTime": 1796548059029,
+      "eventId": "40064360302999955219382926750063570634458052189075275778"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]95660f0e77034023a74c3dd760fe63b4",
+      "timestamp": 1796548050140,
+      "message": "[INFO]\t2026-12-06T09:07:30.140Z\t3157e1a1-0af3-45af-b03f-7c0b46417966\tCMP {\"kind\":\"duplicate_skip\",\"utc\":\"2026-12-06T09:07:30.140322+00:00\",\"architecture\":\"A\",\"request\":\"3157e1a1-0af3-45af-b03f-7c0b46417966\",\"stream\":\"2026/12/06/[$LATEST]95660f0e77034023a74c3dd760fe63b4\",\"status\":\"COMPLETED\",\"lease\":null,\"id\":\"07a91713-a5f4-42ab-a57e-7c9753ce90a4\",\"key\":\"uploads/comparison/07a91713-a5f4-42ab-a57e-7c9753ce90a4.jpg\",\"sequencer\":\"006B150F2D39693050\",\"event_utc\":\"2026-12-06T07:30:53.700Z\",\"message\":null,\"receive\":null,\"replay\":\"after\"}\n",
+      "ingestionTime": 1796548059029,
+      "eventId": "40064360303089158200177049242629713507548645635099197443"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]95660f0e77034023a74c3dd760fe63b4",
+      "timestamp": 1796548050142,
+      "message": "END RequestId: 3157e1a1-0af3-45af-b03f-7c0b46417966\n",
+      "ingestionTime": 1796548059029,
+      "eventId": "40064360303133759690574110488912784944093942358111158276"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]95660f0e77034023a74c3dd760fe63b4",
+      "timestamp": 1796548050142,
+      "message": "REPORT RequestId: 3157e1a1-0af3-45af-b03f-7c0b46417966\tDuration: 211.62 ms\tBilled Duration: 5594 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 5382.08 ms\t\n",
+      "ingestionTime": 1796548059029,
+      "eventId": "40064360303133759690574110488912784944093942358111158277"
     }
   ],
   "B": [
@@ -911,6 +1121,468 @@
       "message": "REPORT RequestId: 1a174143-d84f-5a23-be11-22c8eb996d87\tDuration: 19116.86 ms\tBilled Duration: 19117 ms\tMemory Size: 3008 MB\tMax Memory Used: 864 MB\t\n",
       "ingestionTime": 1796288951224,
       "eventId": "40058582127779873660762044698433126043297177831683194885"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529252318,
+      "message": "INIT_REPORT Init Duration: 10000.58 ms\tPhase: init\tStatus: timeout\n",
+      "ingestionTime": 1796529252380,
+      "eventId": "40063941097650448866861662837547672796782591807199313920"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529254705,
+      "message": "INIT_REPORT Init Duration: 9999.83 ms\tPhase: init\tStatus: timeout\n",
+      "ingestionTime": 1796529254810,
+      "eventId": "40063941150882327655754260279331170347021568128923402240"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261695,
+      "message": "START RequestId: d7d74c2f-ff5e-5803-b31a-2fa121ce7654 Version: $LATEST\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941306764536593483316057889984079088099363697721344"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261696,
+      "message": "[INFO]\t2026-12-06T03:54:21.696Z\td7d74c2f-ff5e-5803-b31a-2fa121ce7654\tCMP {\"kind\":\"delivery\",\"utc\":\"2026-12-06T03:54:21.696149+00:00\",\"architecture\":\"B\",\"request\":\"d7d74c2f-ff5e-5803-b31a-2fa121ce7654\",\"stream\":\"2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621\",\"id\":\"29dcc499-9b56-4d14-b6c8-db9c98db844b\",\"key\":\"uploads/comparison/29dcc499-9b56-4d14-b6c8-db9c98db844b.jpg\",\"sequencer\":\"006B14DC5BC9F0EC5E\",\"event_utc\":\"2026-12-06T03:54:04.051Z\",\"message\":\"a5fc5258-9b85-4027-8038-f60648f21074\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941306786837338681846681031519797360747725203701761"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261701,
+      "message": "START RequestId: 46fc4422-e321-55f4-a6e7-27ac3dac7925 Version: $LATEST\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941306898341064674499796746724200308777683457277952"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261702,
+      "message": "[INFO]\t2026-12-06T03:54:21.702Z\t46fc4422-e321-55f4-a6e7-27ac3dac7925\tCMP {\"kind\":\"delivery\",\"utc\":\"2026-12-06T03:54:21.702489+00:00\",\"architecture\":\"B\",\"request\":\"46fc4422-e321-55f4-a6e7-27ac3dac7925\",\"stream\":\"2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149\",\"id\":\"99f3eec7-e86d-4b97-8cda-7fbce103f979\",\"key\":\"uploads/comparison/99f3eec7-e86d-4b97-8cda-7fbce103f979.jpg\",\"sequencer\":\"006B14DC58D2DB068D\",\"event_utc\":\"2026-12-06T03:54:01.300Z\",\"message\":\"4f508aa3-0ca0-4e2e-97eb-fdde32db3ade\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941306920641809873030419888259918581426044963258369"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261875,
+      "message": "[INFO]\t2026-12-06T03:54:21.875Z\td7d74c2f-ff5e-5803-b31a-2fa121ce7654\tCMP {\"kind\":\"attempt\",\"utc\":\"2026-12-06T03:54:21.875036+00:00\",\"architecture\":\"B\",\"request\":\"d7d74c2f-ff5e-5803-b31a-2fa121ce7654\",\"stream\":\"2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621\",\"attempt\":1,\"id\":\"29dcc499-9b56-4d14-b6c8-db9c98db844b\",\"key\":\"uploads/comparison/29dcc499-9b56-4d14-b6c8-db9c98db844b.jpg\",\"sequencer\":\"006B14DC5BC9F0EC5E\",\"event_utc\":\"2026-12-06T03:54:04.051Z\",\"message\":\"a5fc5258-9b85-4027-8038-f60648f21074\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310778670729218828223366413368164804434774196226"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261875,
+      "message": "[INFO]\t2026-12-06T03:54:21.875Z\td7d74c2f-ff5e-5803-b31a-2fa121ce7654\tCMP {\"kind\":\"fault\",\"utc\":\"2026-12-06T03:54:21.875248+00:00\",\"architecture\":\"B\",\"request\":\"d7d74c2f-ff5e-5803-b31a-2fa121ce7654\",\"stream\":\"2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621\",\"attempt\":1,\"id\":\"29dcc499-9b56-4d14-b6c8-db9c98db844b\",\"key\":\"uploads/comparison/29dcc499-9b56-4d14-b6c8-db9c98db844b.jpg\",\"sequencer\":\"006B14DC5BC9F0EC5E\",\"event_utc\":\"2026-12-06T03:54:04.051Z\",\"message\":\"a5fc5258-9b85-4027-8038-f60648f21074\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310778670729218828223366413368164804434774196227"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261881,
+      "message": "[INFO]\t2026-12-06T03:54:21.881Z\td7d74c2f-ff5e-5803-b31a-2fa121ce7654\tCMP {\"kind\":\"failure_written\",\"utc\":\"2026-12-06T03:54:21.881320+00:00\",\"architecture\":\"B\",\"request\":\"d7d74c2f-ff5e-5803-b31a-2fa121ce7654\",\"stream\":\"2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621\",\"attempt\":1,\"status\":\"RETRYING\",\"id\":\"29dcc499-9b56-4d14-b6c8-db9c98db844b\",\"key\":\"uploads/comparison/29dcc499-9b56-4d14-b6c8-db9c98db844b.jpg\",\"sequencer\":\"006B14DC5BC9F0EC5E\",\"event_utc\":\"2026-12-06T03:54:04.051Z\",\"message\":\"a5fc5258-9b85-4027-8038-f60648f21074\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310912475200410011962215627677800694603810078724"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261882,
+      "message": "[ERROR]\t2026-12-06T03:54:21.881Z\td7d74c2f-ff5e-5803-b31a-2fa121ce7654\tComparison SQS record failed message=a5fc5258-9b85-4027-8038-f60648f21074\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310934775945608542585357163396073342965316059141"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261882,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310934775945608542585357163396073342965316059142"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261882,
+      "message": "File \"/var/task/backend/worker/comparison.py\", line 109, in handler\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310934775945608542585357163396073342965316059143"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261882,
+      "message": "process(record, ctx, message=message)\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310934775945608542585357163396073342965316059144"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261882,
+      "message": "~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310934775945608542585357163396073342965316059145"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261882,
+      "message": "File \"/var/task/backend/worker/comparison.py\", line 74, in process\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310934775945608542585357163396073342965316059146"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261882,
+      "message": "raise RuntimeError(\"ControlledSingleFault\")\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310934775945608542585357163396073342965316059147"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261882,
+      "message": "RuntimeError: ControlledSingleFault",
+      "ingestionTime": 1796529597825,
+      "eventId": "40063941310934775945608542980812366295933560999226114048"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261884,
+      "message": "END RequestId: d7d74c2f-ff5e-5803-b31a-2fa121ce7654\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310979377436005603831640234832618639688328019980"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]48b82ca4ab2046438d0231072f924621",
+      "timestamp": 1796529261884,
+      "message": "REPORT RequestId: d7d74c2f-ff5e-5803-b31a-2fa121ce7654\tDuration: 7122.29 ms\tBilled Duration: 7123 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\t\n",
+      "ingestionTime": 1796529270712,
+      "eventId": "40063941310979377436005603831640234832618639688328019981"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261890,
+      "message": "[INFO]\t2026-12-06T03:54:21.890Z\t46fc4422-e321-55f4-a6e7-27ac3dac7925\tCMP {\"kind\":\"attempt\",\"utc\":\"2026-12-06T03:54:21.890347+00:00\",\"architecture\":\"B\",\"request\":\"46fc4422-e321-55f4-a6e7-27ac3dac7925\",\"stream\":\"2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149\",\"attempt\":1,\"id\":\"99f3eec7-e86d-4b97-8cda-7fbce103f979\",\"key\":\"uploads/comparison/99f3eec7-e86d-4b97-8cda-7fbce103f979.jpg\",\"sequencer\":\"006B14DC58D2DB068D\",\"event_utc\":\"2026-12-06T03:54:01.300Z\",\"message\":\"4f508aa3-0ca0-4e2e-97eb-fdde32db3ade\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311113181907196787570496974953839318008087576578"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261890,
+      "message": "[INFO]\t2026-12-06T03:54:21.890Z\t46fc4422-e321-55f4-a6e7-27ac3dac7925\tCMP {\"kind\":\"fault\",\"utc\":\"2026-12-06T03:54:21.890572+00:00\",\"architecture\":\"B\",\"request\":\"46fc4422-e321-55f4-a6e7-27ac3dac7925\",\"stream\":\"2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149\",\"attempt\":1,\"id\":\"99f3eec7-e86d-4b97-8cda-7fbce103f979\",\"key\":\"uploads/comparison/99f3eec7-e86d-4b97-8cda-7fbce103f979.jpg\",\"sequencer\":\"006B14DC58D2DB068D\",\"event_utc\":\"2026-12-06T03:54:01.300Z\",\"message\":\"4f508aa3-0ca0-4e2e-97eb-fdde32db3ade\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311113181907196787570496974953839318008087576579"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261896,
+      "message": "[INFO]\t2026-12-06T03:54:21.896Z\t46fc4422-e321-55f4-a6e7-27ac3dac7925\tCMP {\"kind\":\"failure_written\",\"utc\":\"2026-12-06T03:54:21.896334+00:00\",\"architecture\":\"B\",\"request\":\"46fc4422-e321-55f4-a6e7-27ac3dac7925\",\"stream\":\"2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149\",\"attempt\":1,\"status\":\"RETRYING\",\"id\":\"99f3eec7-e86d-4b97-8cda-7fbce103f979\",\"key\":\"uploads/comparison/99f3eec7-e86d-4b97-8cda-7fbce103f979.jpg\",\"sequencer\":\"006B14DC58D2DB068D\",\"event_utc\":\"2026-12-06T03:54:01.300Z\",\"message\":\"4f508aa3-0ca0-4e2e-97eb-fdde32db3ade\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311246986378387971309346189263475208177123459076"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261897,
+      "message": "[ERROR]\t2026-12-06T03:54:21.896Z\t46fc4422-e321-55f4-a6e7-27ac3dac7925\tComparison SQS record failed message=4f508aa3-0ca0-4e2e-97eb-fdde32db3ade\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311269287123586501932487724981747856538629439493"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261897,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311269287123586501932487724981747856538629439494"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261897,
+      "message": "File \"/var/task/backend/worker/comparison.py\", line 109, in handler\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311269287123586501932487724981747856538629439495"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261897,
+      "message": "process(record, ctx, message=message)\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311269287123586501932487724981747856538629439496"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261897,
+      "message": "~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311269287123586501932487724981747856538629439497"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261897,
+      "message": "File \"/var/task/backend/worker/comparison.py\", line 74, in process\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311269287123586501932487724981747856538629439498"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261897,
+      "message": "raise RuntimeError(\"ControlledSingleFault\")\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311269287123586501932487724981747856538629439499"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261897,
+      "message": "RuntimeError: ControlledSingleFault",
+      "ingestionTime": 1796529897819,
+      "eventId": "40063941311269287123586502690606091295311374891152441344"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261899,
+      "message": "END RequestId: 46fc4422-e321-55f4-a6e7-27ac3dac7925\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311313888613983563178770796418293153261641400332"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c722974284ff46628d4c02db774ca149",
+      "timestamp": 1796529261899,
+      "message": "REPORT RequestId: 46fc4422-e321-55f4-a6e7-27ac3dac7925\tDuration: 9564.26 ms\tBilled Duration: 9565 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\t\n",
+      "ingestionTime": 1796529270718,
+      "eventId": "40063941311313888613983563178770796418293153261641400333"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]4f133cae3982401cb73a7b4e335cb720",
+      "timestamp": 1796529969319,
+      "message": "START RequestId: 525e72af-beaa-5eee-b71d-11215fcdccff Version: $LATEST\n",
+      "ingestionTime": 1796529978373,
+      "eventId": "40063957087307056958516986819470987026569878515099303936"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]4f133cae3982401cb73a7b4e335cb720",
+      "timestamp": 1796529969320,
+      "message": "[INFO]\t2026-12-06T04:06:09.320Z\t525e72af-beaa-5eee-b71d-11215fcdccff\tCMP {\"kind\":\"delivery\",\"utc\":\"2026-12-06T04:06:09.320171+00:00\",\"architecture\":\"B\",\"request\":\"525e72af-beaa-5eee-b71d-11215fcdccff\",\"stream\":\"2026/12/06/[$LATEST]4f133cae3982401cb73a7b4e335cb720\",\"id\":\"29dcc499-9b56-4d14-b6c8-db9c98db844b\",\"key\":\"uploads/comparison/29dcc499-9b56-4d14-b6c8-db9c98db844b.jpg\",\"sequencer\":\"006B14DC5BC9F0EC5E\",\"event_utc\":\"2026-12-06T03:54:04.051Z\",\"message\":\"a5fc5258-9b85-4027-8038-f60648f21074\",\"receive\":2,\"replay\":null}\n",
+      "ingestionTime": 1796529978373,
+      "eventId": "40063957087329357703715517442612522744842526876605284353"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]4f133cae3982401cb73a7b4e335cb720",
+      "timestamp": 1796529969501,
+      "message": "[INFO]\t2026-12-06T04:06:09.501Z\t525e72af-beaa-5eee-b71d-11215fcdccff\tCMP {\"kind\":\"attempt\",\"utc\":\"2026-12-06T04:06:09.500983+00:00\",\"architecture\":\"B\",\"request\":\"525e72af-beaa-5eee-b71d-11215fcdccff\",\"stream\":\"2026/12/06/[$LATEST]4f133cae3982401cb73a7b4e335cb720\",\"attempt\":2,\"id\":\"29dcc499-9b56-4d14-b6c8-db9c98db844b\",\"key\":\"uploads/comparison/29dcc499-9b56-4d14-b6c8-db9c98db844b.jpg\",\"sequencer\":\"006B14DC5BC9F0EC5E\",\"event_utc\":\"2026-12-06T03:54:04.051Z\",\"message\":\"a5fc5258-9b85-4027-8038-f60648f21074\",\"receive\":2,\"replay\":null}\n",
+      "ingestionTime": 1796529978373,
+      "eventId": "40063957091365792584649560231230487752191880309187739650"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]0482e2eda61f4333bb54ae9c88876bea",
+      "timestamp": 1796529972348,
+      "message": "INIT_REPORT Init Duration: 10000.19 ms\tPhase: init\tStatus: timeout\n",
+      "ingestionTime": 1796529972454,
+      "eventId": "40063957154856014164866244308026796347191096624669786112"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]4f133cae3982401cb73a7b4e335cb720",
+      "timestamp": 1796529973948,
+      "message": "[INFO]\t2026-12-06T04:06:13.948Z\t525e72af-beaa-5eee-b71d-11215fcdccff\tCMP {\"kind\":\"completed\",\"utc\":\"2026-12-06T04:06:13.948242+00:00\",\"architecture\":\"B\",\"request\":\"525e72af-beaa-5eee-b71d-11215fcdccff\",\"stream\":\"2026/12/06/[$LATEST]4f133cae3982401cb73a7b4e335cb720\",\"attempt\":2,\"id\":\"29dcc499-9b56-4d14-b6c8-db9c98db844b\",\"key\":\"uploads/comparison/29dcc499-9b56-4d14-b6c8-db9c98db844b.jpg\",\"sequencer\":\"006B14DC5BC9F0EC5E\",\"event_utc\":\"2026-12-06T03:54:04.051Z\",\"message\":\"a5fc5258-9b85-4027-8038-f60648f21074\",\"receive\":2,\"replay\":null}\n",
+      "ingestionTime": 1796529978373,
+      "eventId": "40063957190537206482515241341639826910659143926282649603"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]4f133cae3982401cb73a7b4e335cb720",
+      "timestamp": 1796529973950,
+      "message": "END RequestId: 525e72af-beaa-5eee-b71d-11215fcdccff\n",
+      "ingestionTime": 1796529978373,
+      "eventId": "40063957190581807972912302587922898347204440649294610436"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]4f133cae3982401cb73a7b4e335cb720",
+      "timestamp": 1796529973950,
+      "message": "REPORT RequestId: 525e72af-beaa-5eee-b71d-11215fcdccff\tDuration: 4630.57 ms\tBilled Duration: 9117 ms\tMemory Size: 3008 MB\tMax Memory Used: 862 MB\tInit Duration: 4485.44 ms\t\n",
+      "ingestionTime": 1796529978373,
+      "eventId": "40063957190581807972912302587922898347204440649294610437"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]0482e2eda61f4333bb54ae9c88876bea",
+      "timestamp": 1796529986714,
+      "message": "START RequestId: 32592151-c664-5400-9016-42df270dbb2a Version: $LATEST\n",
+      "ingestionTime": 1796529995777,
+      "eventId": "40063957475228519686957176387524466147241111655864598528"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]0482e2eda61f4333bb54ae9c88876bea",
+      "timestamp": 1796529986716,
+      "message": "[INFO]\t2026-12-06T04:06:26.715Z\t32592151-c664-5400-9016-42df270dbb2a\tCMP {\"kind\":\"delivery\",\"utc\":\"2026-12-06T04:06:26.715606+00:00\",\"architecture\":\"B\",\"request\":\"32592151-c664-5400-9016-42df270dbb2a\",\"stream\":\"2026/12/06/[$LATEST]0482e2eda61f4333bb54ae9c88876bea\",\"id\":\"99f3eec7-e86d-4b97-8cda-7fbce103f979\",\"key\":\"uploads/comparison/99f3eec7-e86d-4b97-8cda-7fbce103f979.jpg\",\"sequencer\":\"006B14DC58D2DB068D\",\"event_utc\":\"2026-12-06T03:54:01.300Z\",\"message\":\"4f508aa3-0ca0-4e2e-97eb-fdde32db3ade\",\"receive\":2,\"replay\":null}\n",
+      "ingestionTime": 1796529995777,
+      "eventId": "40063957475273121177354237633807537583786408378876559361"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]0482e2eda61f4333bb54ae9c88876bea",
+      "timestamp": 1796529986916,
+      "message": "[INFO]\t2026-12-06T04:06:26.916Z\t32592151-c664-5400-9016-42df270dbb2a\tCMP {\"kind\":\"attempt\",\"utc\":\"2026-12-06T04:06:26.916491+00:00\",\"architecture\":\"B\",\"request\":\"32592151-c664-5400-9016-42df270dbb2a\",\"stream\":\"2026/12/06/[$LATEST]0482e2eda61f4333bb54ae9c88876bea\",\"attempt\":2,\"id\":\"99f3eec7-e86d-4b97-8cda-7fbce103f979\",\"key\":\"uploads/comparison/99f3eec7-e86d-4b97-8cda-7fbce103f979.jpg\",\"sequencer\":\"006B14DC58D2DB068D\",\"event_utc\":\"2026-12-06T03:54:01.300Z\",\"message\":\"4f508aa3-0ca0-4e2e-97eb-fdde32db3ade\",\"receive\":2,\"replay\":null}\n",
+      "ingestionTime": 1796529995777,
+      "eventId": "40063957479733270217060362262114681238316080680072642562"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]0482e2eda61f4333bb54ae9c88876bea",
+      "timestamp": 1796529991029,
+      "message": "[INFO]\t2026-12-06T04:06:31.029Z\t32592151-c664-5400-9016-42df270dbb2a\tCMP {\"kind\":\"completed\",\"utc\":\"2026-12-06T04:06:31.029286+00:00\",\"architecture\":\"B\",\"request\":\"32592151-c664-5400-9016-42df270dbb2a\",\"stream\":\"2026/12/06/[$LATEST]0482e2eda61f4333bb54ae9c88876bea\",\"attempt\":2,\"id\":\"99f3eec7-e86d-4b97-8cda-7fbce103f979\",\"key\":\"uploads/comparison/99f3eec7-e86d-4b97-8cda-7fbce103f979.jpg\",\"sequencer\":\"006B14DC58D2DB068D\",\"event_utc\":\"2026-12-06T03:54:01.300Z\",\"message\":\"4f508aa3-0ca0-4e2e-97eb-fdde32db3ade\",\"receive\":2,\"replay\":null}\n",
+      "ingestionTime": 1796529995777,
+      "eventId": "40063957571456235218616815243251090493718791554170093571"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]0482e2eda61f4333bb54ae9c88876bea",
+      "timestamp": 1796529991031,
+      "message": "END RequestId: 32592151-c664-5400-9016-42df270dbb2a\n",
+      "ingestionTime": 1796529995777,
+      "eventId": "40063957571500836709013876489534161930264088277182054404"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]0482e2eda61f4333bb54ae9c88876bea",
+      "timestamp": 1796529991031,
+      "message": "REPORT RequestId: 32592151-c664-5400-9016-42df270dbb2a\tDuration: 18634.76 ms\tBilled Duration: 18635 ms\tMemory Size: 3008 MB\tMax Memory Used: 861 MB\t\n",
+      "ingestionTime": 1796529995777,
+      "eventId": "40063957571500836709013876489534161930264088277182054405"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177314,
+      "message": "START RequestId: bf5a24ab-806d-5b27-8033-47248d4580d1 Version: $LATEST\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207033947738363748517578882814678093489550443872256"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177315,
+      "message": "[INFO]\t2026-12-06T07:12:57.315Z\tbf5a24ab-806d-5b27-8033-47248d4580d1\tCMP {\"kind\":\"delivery\",\"utc\":\"2026-12-06T07:12:57.315283+00:00\",\"architecture\":\"B\",\"request\":\"bf5a24ab-806d-5b27-8033-47248d4580d1\",\"stream\":\"2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a\",\"id\":\"6ea64203-bc9a-4ff3-85e9-1800f11f63d0\",\"key\":\"uploads/comparison/6ea64203-bc9a-4ff3-85e9-1800f11f63d0.jpg\",\"sequencer\":\"006B150AF23D026678\",\"event_utc\":\"2026-12-06T07:12:51.702Z\",\"message\":\"a593d7de-47f0-44f3-a378-2644c6a69dc0\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207033970039108947048202024350396366137911949852673"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177498,
+      "message": "[INFO]\t2026-12-06T07:12:57.498Z\tbf5a24ab-806d-5b27-8033-47248d4580d1\tCMP {\"kind\":\"attempt\",\"utc\":\"2026-12-06T07:12:57.498621+00:00\",\"architecture\":\"B\",\"request\":\"bf5a24ab-806d-5b27-8033-47248d4580d1\",\"stream\":\"2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a\",\"attempt\":1,\"id\":\"6ea64203-bc9a-4ff3-85e9-1800f11f63d0\",\"key\":\"uploads/comparison/6ea64203-bc9a-4ff3-85e9-1800f11f63d0.jpg\",\"sequencer\":\"006B150AF23D026678\",\"event_utc\":\"2026-12-06T07:12:51.702Z\",\"message\":\"a593d7de-47f0-44f3-a378-2644c6a69dc0\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038051075480278152236925386840260788067544268802"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177498,
+      "message": "[INFO]\t2026-12-06T07:12:57.498Z\tbf5a24ab-806d-5b27-8033-47248d4580d1\tCMP {\"kind\":\"fault\",\"utc\":\"2026-12-06T07:12:57.498857+00:00\",\"architecture\":\"B\",\"request\":\"bf5a24ab-806d-5b27-8033-47248d4580d1\",\"stream\":\"2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a\",\"attempt\":1,\"id\":\"6ea64203-bc9a-4ff3-85e9-1800f11f63d0\",\"key\":\"uploads/comparison/6ea64203-bc9a-4ff3-85e9-1800f11f63d0.jpg\",\"sequencer\":\"006B150AF23D026678\",\"event_utc\":\"2026-12-06T07:12:51.702Z\",\"message\":\"a593d7de-47f0-44f3-a378-2644c6a69dc0\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038051075480278152236925386840260788067544268803"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177504,
+      "message": "[INFO]\t2026-12-06T07:12:57.504Z\tbf5a24ab-806d-5b27-8033-47248d4580d1\tCMP {\"kind\":\"failure_written\",\"utc\":\"2026-12-06T07:12:57.504574+00:00\",\"architecture\":\"B\",\"request\":\"bf5a24ab-806d-5b27-8033-47248d4580d1\",\"stream\":\"2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a\",\"attempt\":1,\"status\":\"RETRYING\",\"id\":\"6ea64203-bc9a-4ff3-85e9-1800f11f63d0\",\"key\":\"uploads/comparison/6ea64203-bc9a-4ff3-85e9-1800f11f63d0.jpg\",\"sequencer\":\"006B150AF23D026678\",\"event_utc\":\"2026-12-06T07:12:51.702Z\",\"message\":\"a593d7de-47f0-44f3-a378-2644c6a69dc0\",\"receive\":1,\"replay\":null}\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038184879951469335975774601149896678236580151300"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177505,
+      "message": "[ERROR]\t2026-12-06T07:12:57.504Z\tbf5a24ab-806d-5b27-8033-47248d4580d1\tComparison SQS record failed message=a593d7de-47f0-44f3-a378-2644c6a69dc0\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038207180696667866598916136868169326598086131717"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177505,
+      "message": "Traceback (most recent call last):\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038207180696667866598916136868169326598086131718"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177505,
+      "message": "File \"/var/task/backend/worker/comparison.py\", line 109, in handler\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038207180696667866598916136868169326598086131719"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177505,
+      "message": "process(record, ctx, message=message)\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038207180696667866598916136868169326598086131720"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177505,
+      "message": "~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038207180696667866598916136868169326598086131721"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177505,
+      "message": "File \"/var/task/backend/worker/comparison.py\", line 74, in process\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038207180696667866598916136868169326598086131722"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177505,
+      "message": "raise RuntimeError(\"ControlledSingleFault\")\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038207180696667866598916136868169326598086131723"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177505,
+      "message": "RuntimeError: ControlledSingleFault",
+      "ingestionTime": 1796541514806,
+      "eventId": "40064207038207180696667867002818368883639708994571665408"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177507,
+      "message": "END RequestId: bf5a24ab-806d-5b27-8033-47248d4580d1\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038251782187064927845199208304714623321098092556"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]c5a1951c52b0417ca881b3fa355a760a",
+      "timestamp": 1796541177508,
+      "message": "REPORT RequestId: bf5a24ab-806d-5b27-8033-47248d4580d1\tDuration: 192.78 ms\tBilled Duration: 4996 ms\tMemory Size: 3008 MB\tMax Memory Used: 712 MB\tInit Duration: 4802.94 ms\t\n",
+      "ingestionTime": 1796541180706,
+      "eventId": "40064207038274082932263458468340744022987271682604072973"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]11d4f49e41b54ed78d72fe311fcc7a53",
+      "timestamp": 1796541896141,
+      "message": "START RequestId: 4a9bd08e-ff30-53bd-b2f0-b301f0c9ade8 Version: $LATEST\n",
+      "ingestionTime": 1796541897800,
+      "eventId": "40064223064325507187920759406492143662650111793981620224"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]11d4f49e41b54ed78d72fe311fcc7a53",
+      "timestamp": 1796541896142,
+      "message": "[INFO]\t2026-12-06T07:24:56.142Z\t4a9bd08e-ff30-53bd-b2f0-b301f0c9ade8\tCMP {\"kind\":\"delivery\",\"utc\":\"2026-12-06T07:24:56.142250+00:00\",\"architecture\":\"B\",\"request\":\"4a9bd08e-ff30-53bd-b2f0-b301f0c9ade8\",\"stream\":\"2026/12/06/[$LATEST]11d4f49e41b54ed78d72fe311fcc7a53\",\"id\":\"6ea64203-bc9a-4ff3-85e9-1800f11f63d0\",\"key\":\"uploads/comparison/6ea64203-bc9a-4ff3-85e9-1800f11f63d0.jpg\",\"sequencer\":\"006B150AF23D026678\",\"event_utc\":\"2026-12-06T07:12:51.702Z\",\"message\":\"a593d7de-47f0-44f3-a378-2644c6a69dc0\",\"receive\":2,\"replay\":null}\n",
+      "ingestionTime": 1796541897800,
+      "eventId": "40064223064347807933119290029633679380922760155487600641"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]11d4f49e41b54ed78d72fe311fcc7a53",
+      "timestamp": 1796541896294,
+      "message": "[INFO]\t2026-12-06T07:24:56.294Z\t4a9bd08e-ff30-53bd-b2f0-b301f0c9ade8\tCMP {\"kind\":\"attempt\",\"utc\":\"2026-12-06T07:24:56.294103+00:00\",\"architecture\":\"B\",\"request\":\"4a9bd08e-ff30-53bd-b2f0-b301f0c9ade8\",\"stream\":\"2026/12/06/[$LATEST]11d4f49e41b54ed78d72fe311fcc7a53\",\"attempt\":2,\"id\":\"6ea64203-bc9a-4ff3-85e9-1800f11f63d0\",\"key\":\"uploads/comparison/6ea64203-bc9a-4ff3-85e9-1800f11f63d0.jpg\",\"sequencer\":\"006B150AF23D026678\",\"event_utc\":\"2026-12-06T07:12:51.702Z\",\"message\":\"a593d7de-47f0-44f3-a378-2644c6a69dc0\",\"receive\":2,\"replay\":null}\n",
+      "ingestionTime": 1796541897800,
+      "eventId": "40064223067737521203295944747147108558365311104396623874"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]11d4f49e41b54ed78d72fe311fcc7a53",
+      "timestamp": 1796541899104,
+      "message": "[INFO]\t2026-12-06T07:24:59.104Z\t4a9bd08e-ff30-53bd-b2f0-b301f0c9ade8\tCMP {\"kind\":\"completed\",\"utc\":\"2026-12-06T07:24:59.104286+00:00\",\"architecture\":\"B\",\"request\":\"4a9bd08e-ff30-53bd-b2f0-b301f0c9ade8\",\"stream\":\"2026/12/06/[$LATEST]11d4f49e41b54ed78d72fe311fcc7a53\",\"attempt\":2,\"id\":\"6ea64203-bc9a-4ff3-85e9-1800f11f63d0\",\"key\":\"uploads/comparison/6ea64203-bc9a-4ff3-85e9-1800f11f63d0.jpg\",\"sequencer\":\"006B150AF23D026678\",\"event_utc\":\"2026-12-06T07:12:51.702Z\",\"message\":\"a593d7de-47f0-44f3-a378-2644c6a69dc0\",\"receive\":2,\"replay\":null}\n",
+      "ingestionTime": 1796541908120,
+      "eventId": "40064223130402615211166995787338683442177588831735382016"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]11d4f49e41b54ed78d72fe311fcc7a53",
+      "timestamp": 1796541899106,
+      "message": "END RequestId: 4a9bd08e-ff30-53bd-b2f0-b301f0c9ade8\n",
+      "ingestionTime": 1796541908120,
+      "eventId": "40064223130447216701564057033621754878722885554747342849"
+    },
+    {
+      "logStreamName": "2026/12/06/[$LATEST]11d4f49e41b54ed78d72fe311fcc7a53",
+      "timestamp": 1796541899106,
+      "message": "REPORT RequestId: 4a9bd08e-ff30-53bd-b2f0-b301f0c9ade8\tDuration: 2964.54 ms\tBilled Duration: 6624 ms\tMemory Size: 3008 MB\tMax Memory Used: 861 MB\tInit Duration: 3659.17 ms\t\n",
+      "ingestionTime": 1796541908120,
+      "eventId": "40064223130447216701564057033621754878722885554747342850"
     }
   ]
 }
